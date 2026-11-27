@@ -370,3 +370,9 @@ html[data-season="holiday"] .yp-footer .yp-logo .yp-yang { color: #ff6a5e; }
 @keyframes yp-fall-c { from { transform: translate(0, 0); } to { transform: translate(-60px, 50%); } }
 @media (max-width: 767px) { .yp-snow-heavy i:nth-child(3) { background-size: 300px 300px; } }
 @media (prefers-reduced-motion: reduce) { .yp-snow-heavy i { animation: none; } }
+
+/* 로고: 다홍 바탕(홈 히어로 제목) 전용 — 모양은 그대로, 색만 흰색·금색 + 짙은 다홍 그림자 (2026-11-28) */
+.yp-logo--onred { text-shadow: 0.06em 0.06em 0 #6e0b1b; letter-spacing: 0; }
+.yp-logo--onred .yp-yang { color: #ffffff; }
+.yp-logo--onred .yp-pang { color: #ffd88a; }
+html[data-season="holiday"] .yp-logo--onred .yp-yang i:first-child::before { display: none; }

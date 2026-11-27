@@ -12,7 +12,7 @@ import { categoryVisual, exhibitionPhotos, forLink } from "@/lib/visuals";
 import { forYou } from "@/lib/reco";
 import { sql } from "@/lib/db";
 import { currentSeason, daysUntilChristmas } from "@/lib/season";
-import { giftGuide } from "@/lib/holiday";
+import { giftGuide, heroGiftPicks } from "@/lib/holiday";
 import { HolidayHero } from "@/components/holiday/HolidayHero";
 import { GiftGuide } from "@/components/holiday/GiftGuide";
 import { num } from "@/lib/format";
@@ -35,7 +35,7 @@ export default async function HomePage() {
   const adult = me?.adultVerified ?? false;
   const sections = await homeSections();
   const holiday = (await currentSeason()) === "holiday";
-  const [guide, xmas] = holiday ? await Promise.all([giftGuide(10), daysUntilChristmas()]) : [null, null];
+  const [guide, xmas, heroGifts] = holiday ? await Promise.all([giftGuide(10), daysUntilChristmas(), heroGiftPicks()]) : [null, null, []];
   const kinds = new Set(sections.map((s) => s.kind));
 
   const [banners, deals, endsIn, exhibitions, ranking, fresh, best, fy, recent] = await Promise.all([
@@ -60,7 +60,7 @@ export default async function HomePage() {
   return (
     <main className="flex-1">
       {holiday && xmas && (
-        <HolidayHero pics={[guide?.[1]?.cards[0], guide?.[2]?.cards[0], guide?.[0]?.cards[0]].filter((c) => c != null).map((c) => c!.imageUrl)} days={xmas.days} millis={xmas.christmasAt.getTime() - xmas.now.getTime()} />
+        <HolidayHero gifts={heroGifts} days={xmas.days} millis={xmas.christmasAt.getTime() - xmas.now.getTime()} />
       )}
       <div className={holiday ? "pt-8 md:pt-12" : "pt-4 md:pt-8"}>
       {sections.map((s) => {

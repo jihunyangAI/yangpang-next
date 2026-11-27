@@ -1,6 +1,7 @@
 import "server-only";
 import { categoryRoots, selfAndDescendantIds } from "./categories";
 import { searchProducts, type ProductCard } from "./catalog";
+import { sql } from "./db";
 
 /**
  * 홀리데이 선물 가이드 (design_yangpang.md 5.2). 새 데이터 없이 기존 상품을
@@ -28,4 +29,24 @@ export async function giftGuide(perTab: number): Promise<{ key: GiftTabKey; labe
       return { key: t.key, label: t.label, note: t.note, cards: r.cards };
     }),
   );
+}
+
+/**
+ * 홈 히어로에 쌓아 둘 선물 상품 (2026-11-28 사용자 요청: 향수·화장품 같은 선물로 빈 공간 채우기).
+ * 향수 사진은 없어서 화장품(립스틱·쿠션·토너·크림) + 선물 단골(지갑·무선이어폰·와인)에서 판매량 1위씩.
+ */
+const HERO_GIFT_CATEGORIES = ["립스틱", "쿠션팩트", "토너", "크림", "지갑", "무선이어폰", "전통주·와인"];
+
+export async function heroGiftPicks(): Promise<ProductCard[]> {
+  const rows = await sql`select id, name from category where name in ${sql(HERO_GIFT_CATEGORIES)}`;
+  const byName = new Map(rows.map((r) => [r.name as string, r.id as number]));
+  const picks = await Promise.all(
+    HERO_GIFT_CATEGORIES.map(async (n) => {
+      const id = byName.get(n);
+      if (!id) return null;
+      const r = await searchProducts({ categoryIds: [id], excludeSoldOut: true }, "SALES", 1, 1);
+      return r.cards[0] ?? null;
+    }),
+  );
+  return picks.filter((c): c is ProductCard => c != null);
 }
