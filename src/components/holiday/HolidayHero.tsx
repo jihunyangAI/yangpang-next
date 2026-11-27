@@ -11,6 +11,10 @@ import { SantaSleigh } from "./SantaSleigh";
 export function HolidayHero({ pics, days, millis }: { pics: string[]; days: number; millis: number }) {
   return (
     <section className="yp-hero-red relative isolate overflow-hidden text-white" aria-labelledby="holiday-hero">
+      {/* 극장 커튼: 양옆에서 천천히 닫혔다 열림 (내용보다 뒤) */}
+      <div className="yp-curtain yp-curtain-l" aria-hidden="true" />
+      <div className="yp-curtain yp-curtain-r" aria-hidden="true" />
+      <div className="yp-valance" aria-hidden="true" />
       <div className="yp-snow" aria-hidden="true" />
       <div className="yp-sleigh" aria-hidden="true">
         <div className="yp-sleigh-bob">
@@ -18,7 +22,7 @@ export function HolidayHero({ pics, days, millis }: { pics: string[]; days: numb
         </div>
       </div>
 
-      <div className="container-page relative z-10 grid items-center gap-10 pb-10 pt-24 md:grid-cols-[1.1fr_1fr] md:py-16 md:pt-16">
+      <div className="container-page relative z-10 grid items-center gap-10 pb-24 pt-24 md:grid-cols-[1.1fr_1fr] md:py-16 md:pb-24 md:pt-16">
         <div>
           <p className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-holly md:text-[13px]">
             <span aria-hidden="true">✦</span> HOLIDAY EDITION 2026
