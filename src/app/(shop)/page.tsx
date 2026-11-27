@@ -60,7 +60,7 @@ export default async function HomePage() {
   return (
     <main className="flex-1">
       {holiday && xmas && (
-        <HolidayHero gifts={heroGifts} days={xmas.days} millis={xmas.christmasAt.getTime() - xmas.now.getTime()} />
+        <HolidayHero gifts={heroGifts} days={xmas.days} millis={xmas.christmasAt.getTime() - xmas.now.getTime()} year={xmas.year} />
       )}
       <div className={holiday ? "pt-8 md:pt-12" : "pt-4 md:pt-8"}>
       {sections.map((s) => {

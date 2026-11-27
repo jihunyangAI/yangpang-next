@@ -10,7 +10,7 @@ import type { ProductCard } from "@/lib/catalog";
  * 하늘에서 달려 내려오는 산타 썰매(SantaSleigh).
  * 오른쪽에는 화장품·선물 상품 7개를 선물 더미처럼 쌓고(일부는 금색 리본), 모바일은 가로 줄로 보여 준다. 눈 내림은 CSS(.yp-snow), reduced-motion이면 멈춤.
  */
-export function HolidayHero({ gifts, days, millis }: { gifts: ProductCard[]; days: number; millis: number }) {
+export function HolidayHero({ gifts, days, millis, year }: { gifts: ProductCard[]; days: number; millis: number; year: number }) {
   return (
     <section className="yp-hero-red relative isolate overflow-hidden text-white" aria-labelledby="holiday-hero">
       {/* 극장 커튼: 양옆에서 천천히 닫혔다 열림 (내용보다 뒤) */}
@@ -28,7 +28,7 @@ export function HolidayHero({ gifts, days, millis }: { gifts: ProductCard[]; day
       <div className="container-page relative z-10 grid items-center gap-10 pb-6 pt-24 md:pt-16 lg:grid-cols-[1fr_540px] lg:pb-24">
         <div>
           <p className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-holly md:text-[13px]">
-            <span aria-hidden="true">✦</span> HOLIDAY EDITION 2026
+            <span aria-hidden="true">✦</span> HOLIDAY EDITION {year}
           </p>
           <h1 id="holiday-hero" className="mt-4 text-[34px] font-extrabold leading-[1.15] tracking-tight md:text-[56px]">
             올해의 선물,

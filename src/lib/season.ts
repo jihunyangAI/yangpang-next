@@ -20,11 +20,15 @@ export async function currentSeason(): Promise<Season> {
   return t >= from && t < to ? "holiday" : null;
 }
 
-/** 크리스마스(12/25)까지 남은 날 (지났으면 0) — 시뮬레이션 시계 기준 */
-export async function daysUntilChristmas(): Promise<{ days: number; christmasAt: Date; now: Date }> {
+/**
+ * 다가오는 크리스마스(12/25)까지 남은 날 — 시뮬레이션 시계 기준.
+ * 시즌 장식을 계속 켜 두는 경우(SEASON_THEME=1)를 위해, 12/25가 지나면 다음 해 크리스마스를 센다. 당일은 D-0.
+ */
+export async function daysUntilChristmas(): Promise<{ days: number; christmasAt: Date; now: Date; year: number }> {
   const t = await now();
   const today = kstDate(t);
-  const year = Number(today.slice(0, 4));
+  let year = Number(today.slice(0, 4));
+  if (today > `${year}-12-25`) year += 1;
   const xmas = `${year}-12-25`;
-  return { days: Math.max(0, diffDays(today, xmas)), christmasAt: atKst(xmas, 0), now: t };
+  return { days: Math.max(0, diffDays(today, xmas)), christmasAt: atKst(xmas, 0), now: t, year };
 }
