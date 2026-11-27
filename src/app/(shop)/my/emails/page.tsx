@@ -18,13 +18,13 @@ export default async function EmailsPage() {
       <div className="container-page py-4 md:flex md:gap-10 md:py-8">
         <MyNav active="emails" />
         <section className="min-w-0 flex-1 text-sm">
-          <h1 className="text-xl font-bold">메일함 <span className="text-base font-normal text-gray-500">(모의)</span></h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">메일함 <span className="text-base font-normal text-gray-500">(모의)</span></h1>
           <p className="mb-4 mt-1 text-xs text-gray-500">
             YangPang이 보낸 것처럼 기록한 이메일이에요. 실제 메일은 보내지 않아요. 받을지 말지는 <Link href="/my/notifications" className="underline">알림 설정</Link>에서 바꿀 수 있어요.
             {unread > 0 && <span className="font-bold text-brand-700">{" · 안 읽은 메일 " + unread + "통"}</span>}
           </p>
-          {mails.length === 0 && <p className="rounded-lg border border-gray-200 py-12 text-center text-gray-500">받은 메일이 없어요</p>}
-          <ul className="divide-y divide-gray-100 overflow-hidden rounded-lg border border-gray-200 bg-white">
+          {mails.length === 0 && <p className="card py-12 text-center text-gray-500">받은 메일이 없어요</p>}
+          <ul className="divide-y divide-gray-100 overflow-hidden card">
             {mails.map((m) => {
               const read = m.read_at != null;
               return (

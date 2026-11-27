@@ -29,7 +29,7 @@ export default async function ImageSearchPage({ searchParams }: PageProps<"/sear
   return (
     <main className="flex-1">
       <div className="container-page py-6 md:py-8">
-        <h1 className="text-xl font-bold md:text-2xl">📷 이미지로 찾기</h1>
+        <h1 className="text-xl font-extrabold tracking-tight md:text-2xl">이미지로 찾기</h1>
         <p className="mt-1 text-sm text-gray-500">
           사진의 <b>색 분포</b>가 비슷한 상품을 찾아요. 연구용 단순 유사도라 무엇이 찍혔는지는 알아보지 못하고 색만 봐요. 올린 사진은 저장하지 않아요.
         </p>
@@ -37,7 +37,7 @@ export default async function ImageSearchPage({ searchParams }: PageProps<"/sear
 
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <ImageUpload />
-          <div className="rounded-3xl bg-white p-5">
+          <div className="card p-5">
             <p className="font-bold">사진이 없으면 색으로</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {Object.entries(COLORS).map(([name, rgb]) => (
@@ -62,7 +62,7 @@ export default async function ImageSearchPage({ searchParams }: PageProps<"/sear
                 </span>
               ))}
             </div>
-            {results.length === 0 && <p className="mt-8 rounded-3xl bg-white py-12 text-center text-gray-400">색이 비슷한 상품을 찾지 못했어요</p>}
+            {results.length === 0 && <p className="mt-8 card py-12 text-center text-gray-400">색이 비슷한 상품을 찾지 못했어요</p>}
             <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:grid-cols-5">
               {results.map((r) => (
                 <div key={r.card.productId} className="relative">

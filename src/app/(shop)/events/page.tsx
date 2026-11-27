@@ -21,18 +21,18 @@ export default async function EventsPage() {
   return (
     <main className="flex-1">
       <div className="container-page py-6">
-        <h1 className="text-2xl font-black">🎪 기획전</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight">기획전</h1>
         <p className="mt-1 text-sm text-gray-500">테마별로 골라 모은 상품과 전용 쿠폰</p>
         {/* 상시 이벤트 */}
         <div className="mt-5 grid gap-4 md:grid-cols-2">
-          <Link href="/attendance" className="block rounded-xl bg-gradient-to-r from-yellow-300 to-orange-300 p-6 transition hover:opacity-95">
+          <Link href="/attendance" className="yp-lift block rounded-xl bg-brand-50 p-6 ring-1 ring-brand-100">
             <p className="text-xs font-semibold text-gray-700">매일 · 상시</p>
-            <h2 className="mt-1 text-xl font-black">📅 출석체크</h2>
+            <h2 className="mt-1 text-xl font-extrabold tracking-tight">📅 출석체크</h2>
             <p className="mt-1 text-sm text-gray-800">하루 한 번 {num(policy.ATTENDANCE_DAILY_CASH)}원, 7일 연속이면 보너스</p>
           </Link>
-          <Link href="/my/invite" className="block rounded-xl bg-gradient-to-r from-sky-300 to-indigo-300 p-6 transition hover:opacity-95">
+          <Link href="/my/invite" className="yp-lift block rounded-xl bg-sea-50 p-6 ring-1 ring-sea-100">
             <p className="text-xs font-semibold text-gray-700">상시</p>
-            <h2 className="mt-1 text-xl font-black">💌 친구초대</h2>
+            <h2 className="mt-1 text-xl font-extrabold tracking-tight">💌 친구초대</h2>
             <p className="mt-1 text-sm text-gray-800">친구도 나도 {num(policy.INVITE_REWARD_CASH)}원씩 양팡캐시</p>
           </Link>
         </div>
@@ -43,13 +43,13 @@ export default async function EventsPage() {
             return (
               <li key={e.id}>
                 <Link href={`/events/${e.slug}`}
-                  className={`relative flex min-h-[176px] flex-col overflow-hidden rounded-3xl bg-gradient-to-r p-6 text-white transition hover:-translate-y-0.5 hover:shadow-lg sm:flex-row sm:items-center ${themeGradient(e.theme)}`}>
+                  className={`relative flex min-h-[176px] flex-col overflow-hidden rounded-xl bg-gradient-to-r p-6 text-white yp-lift sm:flex-row sm:items-center ${themeGradient(e.theme)}`}>
                   {/* 모바일: 위쪽 사진 띠 / 넓은 화면: 오른쪽 펼친 사진 */}
                   <div className="-mx-6 -mt-6 mb-4 sm:hidden"><Strip urls={pics} height="h-28" /></div>
                   <div className="absolute right-2 top-1/2 hidden -translate-y-1/2 scale-90 sm:block"><Fan urls={pics} size="md" /></div>
                   <div className="relative sm:max-w-[58%]">
                     <p className="text-xs font-semibold opacity-80">{fmtDate(e.startsAt)} ~ {fmtDate(e.endsAt)}</p>
-                    <h2 className="mt-1 text-xl font-black">{e.title}</h2>
+                    <h2 className="mt-1 text-xl font-extrabold tracking-tight">{e.title}</h2>
                     <p className="mt-1 text-sm opacity-90">{e.subtitle}</p>
                     <p className="mt-3 text-xs font-bold">
                       <span>상품 {countOf.get(e.id) ?? 0}개</span>

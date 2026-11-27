@@ -9,6 +9,7 @@ import { diffDays, kstDate } from "@/lib/kst";
 import { num } from "@/lib/format";
 import { MyNav, OrderCard } from "@/components/MyNav";
 import { ReorderButton } from "@/components/client/ReorderButton";
+import { EmptyState } from "@/components/EmptyState";
 
 export const metadata = { title: "마이양팡 - YangPang" };
 
@@ -38,27 +39,37 @@ export default async function MyHomePage() {
       <div className="container-page py-4 md:flex md:gap-10 md:py-8">
         <MyNav active="home" />
         <section className="min-w-0 flex-1 space-y-6">
-          <div className="rounded-lg bg-brand-50 p-5">
-            <p className="text-lg"><b>{me.name}</b>님, 안녕하세요</p>
-            <p className="mt-1 text-sm text-gray-600">
-              <span>{me.email}</span> · <span>{me.isPlus ? "양팡플러스 회원" : "일반 회원"}</span>
-            </p>
+          <div className="card flex items-center gap-4 p-5 md:p-6">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gray-900 text-xl font-extrabold text-white" aria-hidden="true">
+              {me.name.slice(0, 1)}
+            </span>
+            <div className="min-w-0">
+              <p className="text-xl font-extrabold tracking-tight">{me.name}님, 안녕하세요</p>
+              <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-gray-500">
+                <span>{me.email}</span>
+                {me.isPlus ? (
+                  <span className="badge border border-gold text-gold">양팡플러스</span>
+                ) : (
+                  <span className="badge bg-gray-100 text-gray-600">일반 회원</span>
+                )}
+              </p>
+            </div>
           </div>
 
           {reorderCards.length > 0 && (
             <div>
-              <h2 className="mb-1 font-bold">다시 살 때가 됐어요</h2>
-              <p className="mb-2 text-xs text-gray-500">같은 상품을 여러 번 샀으면 내 구매 간격으로, 아니면 분류별 소모 주기로 계산했어요</p>
+              <h2 className="mb-1 text-lg font-extrabold tracking-tight">다시 살 때가 됐어요</h2>
+              <p className="mb-3 text-xs text-gray-500">같은 상품을 여러 번 샀으면 내 구매 간격으로, 아니면 분류별 소모 주기로 계산했어요</p>
               <ul className="space-y-2">
                 {reorderCards.map((r) => (
-                  <li key={r.card.productId} className="flex items-center gap-3 rounded-2xl bg-white p-3">
-                    <Link href={`/products/${r.card.productId}`} className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-gray-100">
+                  <li key={r.card.productId} className="card flex items-center gap-3 p-3">
+                    <Link href={`/products/${r.card.productId}`} className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-gray-100 ring-1 ring-black/[0.04]">
                       <img src={r.card.imageUrl} alt="" className="h-full w-full object-cover" />
                     </Link>
                     <div className="min-w-0 flex-1">
                       <Link href={`/products/${r.card.productId}`} className="line-clamp-1 text-sm hover:underline">{r.card.name}</Link>
                       <p className={`text-xs ${r.overdue ? "text-brand-700" : "text-sea-700"}`}>{r.note}</p>
-                      <p className="text-xs text-gray-500">{num(r.card.salePrice)}원</p>
+                      <p className="price text-sm">{num(r.card.salePrice)}원</p>
                     </div>
                     <ReorderButton vendorItemId={r.lastVendorItemId} soldOut={r.card.soldOut} />
                   </li>
@@ -68,28 +79,28 @@ export default async function MyHomePage() {
           )}
 
           <div>
-            <h2 className="mb-2 font-bold">최근 3개월 주문</h2>
-            <div className="grid grid-cols-3 divide-x divide-gray-200 rounded-lg border border-gray-200 text-center">
-              <Link href="/my/orders?status=ONGOING" className="py-4 hover:bg-gray-50">
-                <p className="text-2xl font-extrabold text-arrival">{ongoing}</p><p className="text-xs text-gray-500">진행중</p>
+            <h2 className="mb-3 text-lg font-extrabold tracking-tight">최근 3개월 주문</h2>
+            <div className="card grid grid-cols-3 divide-x divide-gray-100 overflow-hidden text-center">
+              <Link href="/my/orders?status=ONGOING" className="py-5 transition-colors hover:bg-gray-50">
+                <p className="text-2xl font-extrabold tabular-nums text-arrival">{ongoing}</p><p className="mt-1 text-xs text-gray-500">진행중</p>
               </Link>
-              <Link href="/my/orders?status=DONE" className="py-4 hover:bg-gray-50">
-                <p className="text-2xl font-extrabold">{done}</p><p className="text-xs text-gray-500">배송완료</p>
+              <Link href="/my/orders?status=DONE" className="py-5 transition-colors hover:bg-gray-50">
+                <p className="text-2xl font-extrabold tabular-nums">{done}</p><p className="mt-1 text-xs text-gray-500">배송완료</p>
               </Link>
-              <Link href="/my/orders?status=CANCELED" className="py-4 hover:bg-gray-50">
-                <p className="text-2xl font-extrabold text-gray-400">{canceled}</p><p className="text-xs text-gray-500">취소·반품</p>
+              <Link href="/my/orders?status=CANCELED" className="py-5 transition-colors hover:bg-gray-50">
+                <p className="text-2xl font-extrabold tabular-nums text-gray-400">{canceled}</p><p className="mt-1 text-xs text-gray-500">취소·반품</p>
               </Link>
             </div>
           </div>
 
           <div>
-            <div className="mb-2 flex items-center justify-between">
-              <h2 className="font-bold">최근 주문</h2>
-              <Link href="/my/orders" className="text-sm text-gray-500 hover:underline">전체보기</Link>
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-lg font-extrabold tracking-tight">최근 주문</h2>
+              <Link href="/my/orders" className="text-sm font-medium text-gray-600 hover:text-gray-900">전체 보기 ›</Link>
             </div>
             <div className="space-y-3">
               {recent.map((o) => <OrderCard key={o.id} o={o} />)}
-              {recent.length === 0 && <p className="rounded-lg bg-gray-50 p-8 text-center text-sm text-gray-500">최근 주문이 없어요</p>}
+              {recent.length === 0 && <EmptyState action={{ href: "/", label: "쇼핑하러 가기" }}>최근 주문이 없어요</EmptyState>}
             </div>
           </div>
         </section>

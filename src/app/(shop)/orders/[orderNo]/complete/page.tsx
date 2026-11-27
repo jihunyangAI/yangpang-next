@@ -28,11 +28,11 @@ export default async function OrderCompletePage({ params }: PageProps<"/orders/[
   return (
     <main className="flex-1 py-10">
       <div className="mx-auto w-full max-w-xl px-4 text-sm">
-        <div className="rounded-3xl bg-white p-6 text-center">
+        <div className="card p-6 text-center">
           {o.status === "PENDING_PAYMENT" ? (
             <>
               <p className="text-4xl">🏦</p>
-              <h1 className="mt-3 text-xl font-bold">입금을 기다리고 있어요</h1>
+              <h1 className="mt-3 text-xl font-extrabold tracking-tight">입금을 기다리고 있어요</h1>
               {payment?.virtual_account && (
                 <p className="mt-2 text-gray-500">
                   <b className="text-gray-900">{payment.virtual_account}</b>
@@ -44,7 +44,7 @@ export default async function OrderCompletePage({ params }: PageProps<"/orders/[
           ) : (
             <>
               <p className="text-4xl">🎉</p>
-              <h1 className="mt-3 text-xl font-bold">주문이 완료되었어요</h1>
+              <h1 className="mt-3 text-xl font-extrabold tracking-tight">주문이 완료되었어요</h1>
               {!o.gift_waiting ? (
                 <p className="mt-2 font-semibold text-arrival">{fmtDay(items[0]?.promised_date)} 도착 예정</p>
               ) : (
@@ -69,7 +69,7 @@ export default async function OrderCompletePage({ params }: PageProps<"/orders/[
                 </div>
               </div>
             )}
-            <div className="flex justify-between"><dt className="text-gray-500">결제금액</dt><dd className="font-bold">{num(o.paid_amount)}원</dd></div>
+            <div className="flex justify-between"><dt className="text-gray-500">결제금액</dt><dd className="price text-brand-600">{num(o.paid_amount)}원</dd></div>
           </dl>
 
           <ul className="mt-4 divide-y divide-gray-100 text-left">

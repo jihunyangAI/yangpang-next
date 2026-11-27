@@ -5,6 +5,7 @@ import { benefitText, specOf, usableCoupons } from "@/lib/coupons";
 import { num } from "@/lib/format";
 import { fmtDate } from "@/lib/kst";
 import { MyNav } from "@/components/MyNav";
+import { EmptyState } from "@/components/EmptyState";
 
 export const metadata = { title: "쿠폰함 - YangPang" };
 
@@ -22,13 +23,13 @@ export default async function MyCouponsPage() {
         <MyNav active="coupons" />
         <section className="min-w-0 flex-1 text-sm">
           <div className="mb-4 flex items-center justify-between">
-            <h1 className="text-xl font-bold">쿠폰함 <span className="text-base font-normal text-gray-500">{available.length + "장"}</span></h1>
+            <h1 className="text-2xl font-extrabold tracking-tight">쿠폰함 <span className="text-base font-normal text-gray-500">{available.length + "장"}</span></h1>
             <Link href="/coupons" className="text-brand-700 hover:underline">쿠폰존 가기 ›</Link>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {available.map((m) => (
-              <li key={m.mc_id} className="rounded-lg border border-gray-200 p-4">
-                <p className="text-lg font-black text-brand-700">{benefitText(specOf(m))}</p>
+              <li key={m.mc_id} className="card p-4">
+                <p className="text-lg font-extrabold text-brand-700">{benefitText(specOf(m))}</p>
                 <p className="font-bold">{m.name}</p>
                 <p className="text-xs text-gray-500">
                   {(m.coupon_type === "CART" ? "장바구니 쿠폰" : "상품 쿠폰") + (m.min_order_amount > 0 ? ` · ${num(m.min_order_amount)}원 이상` : "") + " · " + fmtDate(m.expires_at) + "까지"}
@@ -36,7 +37,7 @@ export default async function MyCouponsPage() {
               </li>
             ))}
           </ul>
-          {available.length === 0 && <p className="rounded-lg bg-gray-50 p-10 text-center text-gray-500">쓸 수 있는 쿠폰이 없어요</p>}
+          {available.length === 0 && <EmptyState icon="ticket" action={{ href: "/coupons", label: "쿠폰존 가기" }}>쓸 수 있는 쿠폰이 없어요</EmptyState>}
 
           {ended.length > 0 && (
             <details className="mt-6">

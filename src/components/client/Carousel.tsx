@@ -32,7 +32,7 @@ export function Carousel({ count, children }: { count: number; children: React.R
   }, [paused, count]);
 
   return (
-    <div className="relative overflow-hidden rounded-xl md:rounded-xl" data-carousel onPointerEnter={() => setPaused(true)}>
+    <div className="relative overflow-hidden rounded-xl" data-carousel onPointerEnter={() => setPaused(true)}>
       <div ref={track} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto scroll-smooth" data-carousel-track>
         {children}
       </div>

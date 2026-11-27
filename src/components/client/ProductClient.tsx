@@ -20,7 +20,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
       <div className="mt-3 flex gap-2">
         {images.map((img, i) => (
           <button key={i} type="button" onClick={() => setMain(img)}
-            className={`h-16 w-16 overflow-hidden rounded-2xl border-2 md:h-20 md:w-20 ${img === main ? "border-brand-600" : "border-transparent"}`}>
+            className={`h-16 w-16 overflow-hidden rounded-xl border-2 md:h-20 md:w-20 ${img === main ? "border-brand-600" : "border-transparent"}`}>
             <img src={img} alt="" className="h-full w-full object-cover" />
           </button>
         ))}
@@ -58,7 +58,7 @@ export function WishButton({ productId, initial }: { productId: number; initial:
   return (
     <button type="button" aria-pressed={wished} title={wished ? "찜 해제" : "찜하기"}
       onClick={() => exec(() => toggleWishAction(productId, back()), (d) => setWished(d.wished))}
-      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border bg-white text-xl ${wished ? "border-brand-300 text-brand-600" : "border-gray-200 text-gray-500 hover:text-brand-600"}`}>
+      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border bg-white text-xl ${wished ? "border-brand-300 text-brand-600" : "border-gray-200 text-gray-500 hover:text-brand-600"}`}>
       {wished ? "♥" : "♡"}
     </button>
   );
@@ -77,11 +77,11 @@ export function BuyForm({ productId, vendorItemId, maxQuantity, stock, soldOut, 
       <form id="buy-form" action="/checkout/direct" method="post" className="mt-5">
         <input type="hidden" name="vendorItemId" value={vendorItemId} />
         {soldOut ? (
-          <div className="rounded-full bg-gray-100 py-3.5 text-center font-bold text-gray-600">일시품절된 옵션입니다</div>
+          <div className="rounded-lg bg-gray-100 py-3.5 text-center font-bold text-gray-600">일시품절된 옵션입니다</div>
         ) : (
           <>
             <div className="flex items-center gap-3">
-              <div className="flex h-12 items-center rounded-full border border-gray-200 bg-white" data-qty>
+              <div className="flex h-12 items-center rounded-lg border border-gray-200 bg-white" data-qty>
                 <button type="button" className="h-full w-11 text-lg text-gray-700" aria-label="수량 줄이기" onClick={() => setQty(clamp(qty - 1))}>−</button>
                 <input type="number" name="quantity" value={qty} min={1} max={maxQuantity} onChange={(e) => setQty(clamp(Number(e.target.value)))}
                   className="h-full w-10 bg-transparent text-center text-sm font-bold outline-none" aria-label="수량" />
@@ -159,7 +159,7 @@ export function CouponCard({ c }: { c: CouponCardData }) {
 export function ProductCoupons({ productId }: { productId: number }) {
   const [coupons, setCoupons] = useState<CouponCardData[] | null>(null);
   return (
-    <details className="mt-4 rounded-2xl border border-dashed border-brand-400 bg-white px-4 py-3 text-sm"
+    <details className="mt-4 rounded-xl border border-dashed border-brand-400 bg-white px-4 py-3 text-sm"
       onToggle={(e) => {
         if ((e.target as HTMLDetailsElement).open && coupons == null) downloadableCoupons(productId).then(setCoupons);
       }}>

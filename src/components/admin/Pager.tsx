@@ -14,7 +14,7 @@ export function Pager({ totalPages, page, href }: { totalPages: number; page: nu
   return (
     <nav className="mt-4 flex flex-wrap gap-1">
       {pageNumbers(totalPages, page).map((n) => (
-        <Link key={n} href={href(n)} className={`min-w-8 rounded px-2.5 py-1.5 text-center ${n === page ? "bg-gray-900 text-white" : "bg-white hover:bg-gray-50"}`}>
+        <Link key={n} href={href(n)} className={`min-w-8 rounded-lg px-2.5 py-1.5 text-center tabular-nums ${n === page ? "bg-gray-900 font-bold text-white" : "bg-white ring-1 ring-gray-200 hover:bg-gray-50"}`}>
           {n}
         </Link>
       ))}

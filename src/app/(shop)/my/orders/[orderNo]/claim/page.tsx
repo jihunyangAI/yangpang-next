@@ -39,14 +39,14 @@ export default async function ClaimFormPage({ params, searchParams }: PageProps<
       <div className="container-page py-4 md:flex md:gap-10 md:py-8">
         <MyNav active="claims" />
         <section className="min-w-0 max-w-2xl flex-1 text-sm">
-          <h1 className="mb-1 text-xl font-bold">{label + " 신청"}</h1>
+          <h1 className="mb-1 text-2xl font-extrabold tracking-tight">{label + " 신청"}</h1>
           <p className="mb-4 text-gray-500">주문번호 <span className="font-mono">{d.order.order_no}</span></p>
 
           <form action={claimAction.bind(null, d.order.order_no)} className="space-y-5">
             <input type="hidden" name="type" value={type} />
 
             {d.pendingPayment && (
-              <div className="rounded-md bg-yellow-50 p-3 text-yellow-800">입금 전 주문이라 주문 전체가 취소되고 차감된 재고가 돌아갑니다. 환불할 금액은 없어요.</div>
+              <div className="rounded-lg bg-gold/10 p-3 text-gray-800">입금 전 주문이라 주문 전체가 취소되고 차감된 재고가 돌아갑니다. 환불할 금액은 없어요.</div>
             )}
 
             {/* 상품 선택 */}
@@ -56,7 +56,7 @@ export default async function ClaimFormPage({ params, searchParams }: PageProps<
                 <label key={i.id} className="flex items-center gap-3 border-b border-gray-50 px-4 py-3 last:border-0">
                   <input type={ex ? "radio" : "checkbox"} name="items" value={i.id} defaultChecked={preselected == null || preselected === i.id || ex}
                     disabled={d!.pendingPayment} className="h-4 w-4 accent-brand-600" />
-                  <img src={i.image_url ?? ""} alt="" className="h-12 w-12 rounded object-cover" />
+                  <img src={i.image_url ?? ""} alt="" className="h-12 w-12 rounded-md object-cover" />
                   <span className="min-w-0 flex-1">
                     <span className="line-clamp-1">{i.product_name}</span>
                     <span className="text-xs text-gray-500">{(i.option_text ?? "단일 상품") + " · " + i.quantity + "개 · " + (DELIVERY_LABEL[i.delivery_type as DeliveryType] ?? i.delivery_type)}</span>
@@ -68,11 +68,11 @@ export default async function ClaimFormPage({ params, searchParams }: PageProps<
 
             {/* 교환 옵션 */}
             {ex && (
-              <div className="rounded-lg border border-gray-200 p-4">
+              <div className="card p-4">
                 <p className="mb-2 font-bold">교환받을 옵션 <span className="font-normal text-gray-500">{"(현재: " + (d.exchangeItem!.option_text ?? "단일 상품") + ")"}</span></p>
                 <div className="flex flex-wrap gap-2">
                   {d.exchangeOptions.map((o) => (
-                    <label key={o.vendorItemId} className={`flex items-center gap-1.5 rounded-md border border-gray-200 px-3 py-2 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 ${o.soldOut ? "opacity-40" : ""}`}>
+                    <label key={o.vendorItemId} className={`flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 ${o.soldOut ? "opacity-40" : ""}`}>
                       <input type="radio" name="exchangeVendorItemId" value={o.vendorItemId} disabled={o.soldOut} className="accent-brand-600" />
                       <span>{o.optionText + (o.soldOut ? " (품절)" : "")}</span>
                     </label>
@@ -83,11 +83,11 @@ export default async function ClaimFormPage({ params, searchParams }: PageProps<
             )}
 
             {/* 사유 */}
-            <div className="rounded-lg border border-gray-200 p-4">
+            <div className="card p-4">
               <p className="mb-2 font-bold">사유</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 {reasons.map(([k, rl, fault], idx) => (
-                  <label key={k} className="flex items-center gap-2 rounded-md border border-gray-200 px-3 py-2 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
+                  <label key={k} className="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
                     <input type="radio" name="reason" value={k} defaultChecked={idx === 0} className="accent-brand-600" />
                     <span>{rl}</span>
                     {type !== "CANCEL" && (
@@ -101,11 +101,11 @@ export default async function ClaimFormPage({ params, searchParams }: PageProps<
 
             {/* 회수 방법 */}
             {type !== "CANCEL" && (
-              <div className="rounded-lg border border-gray-200 p-4">
+              <div className="card p-4">
                 <p className="mb-2 font-bold">회수 방법</p>
                 <div className="flex gap-2">
                   {Object.entries(PICKUP_LABEL).map(([k, pl], idx) => (
-                    <label key={k} className="flex items-center gap-2 rounded-md border border-gray-200 px-3 py-2 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
+                    <label key={k} className="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
                       <input type="radio" name="pickup" value={k} defaultChecked={idx === 0} className="accent-brand-600" />
                       <span>{pl}</span>
                     </label>
@@ -115,7 +115,7 @@ export default async function ClaimFormPage({ params, searchParams }: PageProps<
               </div>
             )}
 
-            <div className="rounded-md bg-gray-50 p-4 text-xs leading-relaxed text-gray-600">
+            <div className="rounded-lg bg-gray-50 p-4 text-xs leading-relaxed text-gray-600">
               {type === "CANCEL" ? (
                 <p>출고 전 상품은 바로 취소되고 결제 금액이 환불돼요. 주문의 모든 상품을 취소하면 배송비도 함께 환불돼요.</p>
               ) : (

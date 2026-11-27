@@ -11,12 +11,12 @@ export default async function AdminProductNewPage() {
   const leaves = await categoryLeaves();
   return (
     <main className="max-w-2xl">
-      <h1 className="mb-1 text-xl font-bold">직매입 상품 등록</h1>
+      <h1 className="mb-1 text-2xl font-extrabold tracking-tight">직매입 상품 등록</h1>
       <p className="mb-6 text-xs text-gray-500">
         양팡 직매입(1P) 상품을 등록합니다. 판매자 상품 등록은 셀러센터(M3)에서 추가됩니다. 이미지는 자동으로 가짜 이미지가 붙습니다.
       </p>
 
-      <form action={createProductAction} className="space-y-5 rounded-lg bg-white p-6">
+      <form action={createProductAction} className="space-y-5 card p-6">
         <label className="block">
           <span className="mb-1 block font-semibold">카테고리 (소분류)</span>
           <select name="categoryId" required className="input" defaultValue="">
@@ -54,7 +54,7 @@ export default async function AdminProductNewPage() {
           <textarea name="description" rows={4} className="input"></textarea>
         </label>
 
-        <fieldset className="rounded-md border border-gray-200 p-4">
+        <fieldset className="rounded-lg border border-gray-200 p-4">
           <legend className="px-1 font-semibold">
             옵션 <span className="font-normal text-gray-400">(비우면 단일 상품)</span>
           </legend>

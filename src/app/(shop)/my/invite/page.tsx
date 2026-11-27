@@ -20,19 +20,19 @@ export default async function InvitePage() {
       <div className="container-page py-4 md:flex md:gap-10 md:py-8">
         <MyNav active="invite" />
         <section className="min-w-0 flex-1 space-y-4 text-sm">
-          <div className="rounded-3xl bg-gradient-to-br from-sky-200 to-indigo-200 p-6">
-            <h1 className="text-xl font-black">💌 친구초대</h1>
-            <p className="mt-1 text-gray-800">
+          <div className="rounded-xl bg-sea-600 p-6 text-white">
+            <h1 className="text-2xl font-extrabold tracking-tight">친구초대</h1>
+            <p className="mt-2 text-white/80">
               {`친구가 내 코드로 가입하면 친구에게 ${r}원, 친구가 처음 주문을 결제하면 나에게도 ${r}원 (양팡캐시, 모의). 한 달에 ${p.INVITE_MONTHLY_LIMIT}명까지 받아요.`}
             </p>
-            <p className="mt-4 text-xs text-gray-600">내 초대 코드</p>
-            <p className="font-mono text-3xl font-black tracking-widest">{code}</p>
+            <p className="mt-5 text-xs text-white/60">내 초대 코드</p>
+            <p className="font-mono text-3xl font-extrabold tracking-widest text-gold">{code}</p>
             <div className="mt-3 flex gap-2">
-              <input readOnly value={link} className="input h-10 min-w-0 flex-1 bg-white font-mono text-xs" aria-label="초대 링크" />
+              <input readOnly value={link} className="input h-10 min-w-0 flex-1 border-transparent bg-white font-mono text-xs text-gray-900" aria-label="초대 링크" />
               <CopyButton text={link} className="btn-primary h-10 shrink-0 px-4" />
             </div>
           </div>
-          <div className="rounded-lg border border-gray-200 bg-white">
+          <div className="card">
             <p className="border-b border-gray-100 px-4 py-3 font-bold">{`초대한 친구 ${invited.length}명`}</p>
             {invited.length === 0 && <p className="px-4 py-8 text-center text-gray-400">아직 초대한 친구가 없어요</p>}
             <ul className="divide-y divide-gray-100">
@@ -41,7 +41,7 @@ export default async function InvitePage() {
                   <span>
                     <b>{f.maskedName}</b> <span className="text-xs text-gray-400">{fmtDate(f.joinedAt) + " 가입"}</span>
                   </span>
-                  <span className={`text-xs ${f.status === "REWARDED" ? "font-bold text-emerald-700" : "text-gray-500"}`}>
+                  <span className={`text-xs ${f.status === "REWARDED" ? "font-bold text-fresh" : "text-gray-500"}`}>
                     {f.statusLabel + (f.inviterReward > 0 ? ` · ${num(f.inviterReward)}원` : "")}
                   </span>
                 </li>

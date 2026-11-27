@@ -21,7 +21,7 @@ export function SignupForm({ initialInvite, inviteReward }: { initialInvite: str
   const Err = ({ k }: { k: string }) => (err[k] ? <span className="mt-1 block text-xs text-sale">{err[k]}</span> : null);
 
   return (
-    <form ref={form} action={action} noValidate className="space-y-4 rounded-lg border border-gray-200 bg-white p-5 text-sm" key={state ? JSON.stringify(state.errors) : "new"}>
+    <form ref={form} action={action} noValidate className="space-y-4 card p-5 text-sm" key={state ? JSON.stringify(state.errors) : "new"}>
       <label className="block">
         <span className="mb-1 block font-semibold">이메일(아이디)</span>
         <input type="email" name="email" defaultValue={v?.email} className="input" placeholder="example@example.com" autoComplete="username" />
@@ -84,7 +84,7 @@ export function SignupForm({ initialInvite, inviteReward }: { initialInvite: str
         <Err k="inviteCode" />
       </label>
 
-      <fieldset className="space-y-2 rounded-md bg-gray-50 p-3">
+      <fieldset className="space-y-2 rounded-lg bg-gray-50 p-3">
         <label className="flex items-center gap-2 border-b border-gray-200 pb-2 font-bold">
           <input type="checkbox" className="h-4 w-4 accent-brand-600" checked={allOn}
             onChange={(e) => setAgree(Object.fromEntries(AGREE.map((k) => [k, e.target.checked])))} /> 모두 동의합니다

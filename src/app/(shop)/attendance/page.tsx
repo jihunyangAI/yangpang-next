@@ -21,9 +21,9 @@ export default async function AttendancePage() {
   return (
     <main className="flex-1">
       <div className="mx-auto w-full max-w-xl px-4 py-6 text-sm md:py-8">
-        <div className="rounded-3xl bg-gradient-to-br from-yellow-300 to-orange-300 p-6 text-center">
+        <div className="rounded-xl bg-brand-50 p-6 text-center ring-1 ring-brand-100">
           <p className="text-4xl">📅</p>
-          <h1 className="mt-2 text-2xl font-black">매일 출석체크</h1>
+          <h1 className="mt-2 text-2xl font-extrabold tracking-tight">매일 출석체크</h1>
           <p className="mt-1 text-gray-800">
             하루 한 번 {num(policy.ATTENDANCE_DAILY_CASH)}원, {STREAK_DAYS}일 연속이면 {num(policy.ATTENDANCE_STREAK_BONUS)}원 더 (양팡캐시, 모의)
           </p>
@@ -31,27 +31,27 @@ export default async function AttendancePage() {
             <>
               {!m.checkedToday ? (
                 <form action={checkInAction} className="mt-4">
-                  <button className="h-12 rounded-full bg-gray-900 px-8 text-base font-bold text-white hover:bg-black">오늘 출석하기</button>
+                  <button className="btn-primary h-12 px-8 text-base">오늘 출석하기</button>
                 </form>
               ) : (
-                <p className="mt-4 inline-block rounded-full bg-white/70 px-5 py-2 font-bold">✅ 오늘 출석 완료 · 내일 또 만나요</p>
+                <p className="mt-4 inline-block rounded-lg bg-white px-5 py-2 font-bold shadow-sm">✅ 오늘 출석 완료 · 내일 또 만나요</p>
               )}
               <p className="mt-3 text-xs text-gray-700">지금 {m.streak}일 연속 · 이번 달 {num(m.totalReward)}원 적립</p>
             </>
           ) : (
-            <Link href="/login?continue=/attendance" className="mt-4 inline-block rounded-full bg-gray-900 px-8 py-3 font-bold text-white">로그인하고 출석하기</Link>
+            <Link href="/login?continue=/attendance" className="btn-primary mt-4 h-12 px-8 text-base">로그인하고 출석하기</Link>
           )}
         </div>
 
-        <section className="mt-5 rounded-3xl bg-white p-5">
-          <h2 className="mb-3 text-center font-bold">{m.year}년 {m.month}월</h2>
+        <section className="mt-5 card p-5">
+          <h2 className="mb-3 text-center font-extrabold tracking-tight">{m.year}년 {m.month}월</h2>
           <div className="grid grid-cols-7 gap-1 text-center text-xs">
             {["일", "월", "화", "수", "목", "금", "토"].map((d) => (
               <span key={d} className="pb-1 text-gray-400">{d}</span>
             ))}
             {cells.map((c, i) => (
               <div key={i}
-                className={`flex aspect-square flex-col items-center justify-center rounded-xl ${c.date == null ? "" : c.reward != null ? "bg-yellow-100" : c.today ? "ring-2 ring-orange-400" : "bg-gray-50"}`}>
+                className={`flex aspect-square flex-col items-center justify-center rounded-xl ${c.date == null ? "" : c.reward != null ? "bg-brand-50 text-brand-800" : c.today ? "ring-2 ring-brand-600" : "bg-gray-50"}`}>
                 {c.date != null && (
                   <>
                     <span className={c.future ? "text-gray-300" : ""}>{c.day}</span>

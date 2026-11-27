@@ -12,9 +12,9 @@ export default async function SellerApplyPage() {
   return (
     <main className="flex-1 py-8">
       <div className="mx-auto w-full max-w-lg px-4 text-sm">
-        <h1 className="text-xl font-bold">판매자 입점 신청</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight">판매자 입점 신청</h1>
         <p className="mt-1 text-xs text-gray-500">연구용 데모입니다. 실제 사업자 정보를 넣지 마세요 (가짜 번호 000-00-00000 형식).</p>
-        <form action={applySellerAction} className="mt-4 space-y-4 rounded-lg bg-white p-6">
+        <form action={applySellerAction} className="mt-4 space-y-4 card p-6">
           <label className="block">
             <span className="mb-1 block font-semibold">상호</span>
             <input name="name" required maxLength={100} className="input" placeholder="예: 하늘상회" />

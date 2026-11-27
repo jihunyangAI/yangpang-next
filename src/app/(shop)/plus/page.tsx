@@ -21,11 +21,11 @@ export default async function PlusLandingPage() {
   ];
   return (
     <main className="flex-1">
-      <section className="relative overflow-hidden bg-gradient-to-r from-plus to-indigo-500 py-12 text-white md:py-16">
+      <section className="relative overflow-hidden bg-plus py-12 text-white md:py-16">
         <div className="absolute right-[8%] top-1/2 hidden -translate-y-1/2 lg:block"><Fan urls={pics} size="lg" /></div>
         <div className="container-page relative">
           <p className="text-sm font-semibold opacity-90">양팡플러스 (연구용 데모 · 실제 청구 없음)</p>
-          <h1 className="mt-2 text-3xl font-black md:text-5xl">금액 상관없이 무료배송</h1>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-5xl">금액 상관없이 무료배송</h1>
           <p className="mt-3 opacity-90">
             월 <b>{num(fee)}</b>원 · 첫 달 무료 · 언제든 2단계로 해지
           </p>

@@ -8,12 +8,12 @@ export default async function CategoriesPage() {
   const roots = await categoryRoots();
   return (
     <main className="container-page flex-1 py-6">
-      <h1 className="mb-5 text-2xl font-bold">전체 카테고리</h1>
+      <h1 className="mb-5 text-2xl font-extrabold tracking-tight">전체 카테고리</h1>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {roots.map((top) => (
           <section key={top.id} className="card p-5">
             <Link href={`/category/${top.id}`} className="mb-3 flex items-center justify-between">
-              <h2 className="text-lg font-bold">{top.name}</h2>
+              <h2 className="section-title">{top.name}</h2>
               <span className="text-sm text-gray-500">전체 ›</span>
             </Link>
             <div className="flex flex-wrap gap-2">

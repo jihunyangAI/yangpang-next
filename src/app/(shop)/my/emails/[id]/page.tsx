@@ -21,7 +21,7 @@ export default async function EmailPage({ params }: PageProps<"/my/emails/[id]">
       <div className="mx-auto w-full max-w-xl px-4 py-6 text-sm md:py-8">
         <Link href="/my/emails" className="text-xs text-gray-500 hover:underline">‹ 메일함</Link>
         <p className="mt-2 text-xs text-gray-500">{"받는 사람 " + m.to_email + " · " + fmtDateTime(m.created_at) + " · 모의 발송"}</p>
-        <h1 className="mt-1 text-lg font-bold">{m.subject}</h1>
+        <h1 className="mt-1 text-xl font-extrabold tracking-tight">{m.subject}</h1>
         {/* 메일 본문처럼 보이는 카드 */}
         <div className="mt-4 overflow-hidden rounded-2xl border border-gray-200 bg-white">
           <div className="border-b border-gray-100 px-6 py-4 text-2xl"><Logo /></div>

@@ -15,6 +15,10 @@ import { ReviewsSection } from "@/components/client/ReviewsSection";
 import { InquiriesSection } from "@/components/client/InquiriesSection";
 import { PartnersLinkButton } from "@/components/client/PartnersLink";
 import { ReviewSummaryAI } from "@/components/client/ReviewSummaryAI";
+import { currentSeason } from "@/lib/season";
+import { now } from "@/lib/clock";
+import { arrivalDate } from "@/lib/delivery";
+import { kstDate } from "@/lib/kst";
 
 export async function generateMetadata({ params }: PageProps<"/products/[id]">) {
   const id = Number((await params).id);
@@ -38,7 +42,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
       <main className="flex-1 py-16">
         <div className="mx-auto w-full max-w-md px-4 text-center text-sm">
           <span className="inline-flex h-20 w-20 items-center justify-center rounded-full border-[6px] border-rose-500 text-3xl font-black text-rose-600">19</span>
-          <h1 className="mt-4 text-xl font-black">19세 이상만 볼 수 있는 상품이에요</h1>
+          <h1 className="mt-4 text-xl font-extrabold tracking-tight">19세 이상만 볼 수 있는 상품이에요</h1>
           <p className="mt-2 text-gray-500">청소년 보호를 위해 성인 인증을 한 회원만 상품 정보를 보고 살 수 있어요 (연구용 모의 인증).</p>
           {me ? (
             <Link href={`/adult-verify?continue=${encodeURIComponent("/products/" + id)}`} className="btn-primary mt-6 h-11 px-6">성인 인증하기</Link>
@@ -60,6 +64,9 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
   ]);
   after(() => recordProductView(id, me?.id ?? null)); // 조회 수(랭킹 지표)·최근 본 상품·행동 로그
   const o = p.offer;
+  // 홀리데이 시즌: 수도권 도착 예정일이 12/24 이전이면 "크리스마스 전 도착 보장" (시뮬레이션 시계 기준)
+  const [season, t] = await Promise.all([currentSeason(), now()]);
+  const beforeXmas = season === "holiday" && o.deliveryType !== "INSTALL" && arrivalDate(o.deliveryType, "METRO", t) <= `${kstDate(t).slice(0, 4)}-12-24`;
   const adultOk = me?.adultVerified ?? false;
 
   const optionLink = (itemId: number) => `/products/${p.productId}?item=${itemId}`;
@@ -88,7 +95,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
             {p.brandName && (
               <Link href={`/brands/${p.brandId}`} className="text-sm font-bold text-sea-600 hover:underline">{p.brandName} 브랜드관 ›</Link>
             )}
-            <h1 className="mt-1.5 text-[22px] font-bold leading-snug md:text-[28px]">{p.name}</h1>
+            <h1 className="mt-1.5 text-[22px] font-extrabold tracking-tight leading-snug md:text-[28px]">{p.name}</h1>
             {p.reviewCount > 0 && (
               <a href="#reviews" className="mt-2 flex items-center gap-1.5 text-sm text-gray-500">
                 <span className="stars"><span style={{ width: `${ratingPercent(p.rating)}%` }}></span></span>
@@ -101,28 +108,28 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
             <div className="mt-5 border-b border-gray-200 pb-5">
               {o.deal ? (
                 <>
-                  <Link href="/deals" className="mb-3 flex items-center gap-3 rounded-2xl bg-brand-100 px-4 py-3 text-sm text-brand-700">
+                  <Link href="/deals" className="mb-3 flex items-center gap-3 rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-700 ring-1 ring-brand-100">
                     <b>오늘의 특가</b>
                     <span className="tabular-nums"><Countdown millis={o.deal.endsInMillis} /> 남음</span>
                     <span className="ml-auto text-xs">{o.deal.remaining}개 남음 · 1회 {o.deal.maxPerOrder}개까지</span>
                   </Link>
                   <div className="mb-2">
-                    <del className="text-sm text-gray-500">{num(o.salePrice)}원</del>
-                    <p className="flex items-baseline gap-2.5 text-[28px] font-bold md:text-[32px]">
-                      <span className="text-brand-600">{o.deal.discountRate}%</span>
+                    <del className="text-sm tabular-nums text-gray-400">{num(o.salePrice)}원</del>
+                    <p className="price flex items-baseline gap-2.5 text-[28px] md:text-[32px]">
+                      <span className="text-sale">{o.deal.discountRate}%</span>
                       <span><span>{num(o.deal.dealPrice)}</span>원</span>
                     </p>
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100">
-                      <div className="h-full bg-brand-600" style={{ width: `${o.deal.soldPercent}%` }}></div>
+                      <div className="h-full rounded-full bg-brand-600" style={{ width: `${o.deal.soldPercent}%` }}></div>
                     </div>
                     <p className="mt-1 text-xs text-gray-500">{o.deal.soldPercent}% 판매됨</p>
                   </div>
                 </>
               ) : (
                 <>
-                  {o.discountRate > 0 && <del className="text-sm text-gray-500">{num(o.listPrice)}원</del>}
-                  <p className="flex items-baseline gap-2.5 text-[28px] font-bold md:text-[32px]">
-                    {o.discountRate > 0 && <span className="text-brand-600">{o.discountRate}%</span>}
+                  {o.discountRate > 0 && <del className="text-sm tabular-nums text-gray-400">{num(o.listPrice)}원</del>}
+                  <p className="price flex items-baseline gap-2.5 text-[28px] md:text-[32px]">
+                    {o.discountRate > 0 && <span className="text-sale">{o.discountRate}%</span>}
                     <span><span>{num(o.salePrice)}</span>원</span>
                   </p>
                 </>
@@ -155,6 +162,9 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
                 <span className={`font-bold ${o.deliveryType === "SELLER" ? "text-gray-700" : "text-arrival"}`}>{o.arrivalText}</span>
                 {o.deliveryType === "GLOBAL" && <span className="text-xs text-gray-500">해외 배송</span>}
               </div>
+              {beforeXmas && (
+                <p className="text-xs font-bold text-evergreen-700"><span aria-hidden="true">✦ </span>크리스마스 전 도착 보장</p>
+              )}
               {o.cutoffText && (
                 <p className="text-xs text-gray-500"><b className="text-brand-600">{o.cutoffText}</b></p>
               )}
@@ -179,7 +189,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {p.option1Choices.map((c) => (
-                      <Link key={c.value} href={optionLink(c.itemId)} scroll={false} replace className={`rounded-full border bg-white px-4 py-2.5 text-sm ${optionClass(c.selected, c.soldOut)}`}>
+                      <Link key={c.value} href={optionLink(c.itemId)} scroll={false} replace className={`rounded-lg border bg-white px-4 py-2.5 text-sm ${optionClass(c.selected, c.soldOut)}`}>
                         {c.value}
                       </Link>
                     ))}
@@ -190,7 +200,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
                     <p className="mb-2.5 text-sm font-bold">{p.option2Name}</p>
                     <div className="flex flex-wrap gap-2">
                       {p.option2Choices.map((c) => (
-                        <Link key={c.itemId} href={optionLink(c.itemId)} scroll={false} replace className={`min-w-12 rounded-full border bg-white px-4 py-2.5 text-center text-sm ${optionClass(c.selected, c.soldOut)}`}>
+                        <Link key={c.itemId} href={optionLink(c.itemId)} scroll={false} replace className={`min-w-12 rounded-lg border bg-white px-4 py-2.5 text-center text-sm ${optionClass(c.selected, c.soldOut)}`}>
                           {c.value}
                         </Link>
                       ))}
@@ -206,9 +216,9 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
 
             {/* 정기배송 (P-10): 재구매 주기가 있는 카테고리 상품만 */}
             {canSubscribe && !o.soldOut && (
-              <form action="/subscriptions/new" method="get" className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-sm">
+              <form action="/subscriptions/new" method="get" className="mt-4 rounded-xl border border-fresh/25 bg-fresh/5 p-4 text-sm">
                 <input type="hidden" name="vendorItemId" value={o.vendorItemId} />
-                <p className="font-bold text-emerald-800">
+                <p className="font-bold text-fresh">
                   정기배송 <span className="font-normal">· 상품 금액 {policy.SUBSCRIPTION_DISCOUNT_PERCENT}% 할인, 자동 주문</span>
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -222,7 +232,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
                       <option key={q} value={q}>{q}개</option>
                     ))}
                   </select>
-                  <button className="btn-outline h-9 border-emerald-600 bg-white px-4 text-emerald-700">정기배송 신청</button>
+                  <button className="btn-outline h-9 border-fresh bg-white px-4 text-fresh hover:bg-fresh/5">정기배송 신청</button>
                 </div>
               </form>
             )}
@@ -230,7 +240,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
         </div>
 
         {/* 탭 */}
-        <nav className="sticky top-[112px] z-20 mt-12 grid grid-cols-4 border-b border-gray-200 bg-cream/95 text-center text-sm backdrop-blur md:top-[149px] md:text-base">
+        <nav className="sticky top-[112px] z-20 mt-12 grid grid-cols-4 border-b border-gray-200 bg-white/95 text-center text-sm backdrop-blur md:top-[149px] md:text-base">
           <a href="#detail" className="-mb-px border-b-[3px] border-brand-600 py-3.5 font-bold text-brand-600">상품 정보</a>
           <a href="#reviews" className="py-3.5 text-gray-700 hover:text-gray-900">상품평</a>
           <a href="#qna" className="py-3.5 text-gray-700 hover:text-gray-900">상품문의</a>

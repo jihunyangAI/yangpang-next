@@ -26,12 +26,12 @@ function activeOf(path: string): string {
 export function SellerNav() {
   const active = activeOf(usePathname());
   return (
-    <nav className="no-scrollbar flex overflow-x-auto md:block">
+    <nav className="no-scrollbar flex gap-0.5 overflow-x-auto px-2 py-2 md:block md:space-y-0.5 md:px-3 md:py-1">
       {MENU.map(([key, href, label]) => (
         <Link
           key={key}
           href={href}
-          className={`block shrink-0 px-4 py-2.5 ${active === key ? "bg-indigo-900 font-bold text-white" : "hover:bg-indigo-900 hover:text-white"}`}
+          className={`block shrink-0 rounded-lg px-3 py-2 transition-colors ${active === key ? "bg-white/10 font-bold text-white shadow-[inset_3px_0_0_var(--color-sea-200)]" : "text-sea-100/80 hover:bg-white/5 hover:text-white"}`}
         >
           {label}
         </Link>

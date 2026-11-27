@@ -12,9 +12,9 @@ export default async function AdminCouponsPage() {
   const [coupons, categories] = await Promise.all([adminCoupons(), categoryRoots()]);
   return (
     <main className="space-y-6">
-      <h1 className="text-xl font-bold">쿠폰</h1>
+      <h1 className="text-2xl font-extrabold tracking-tight">쿠폰</h1>
 
-      <form action={createCouponAction} className="grid gap-3 rounded-lg bg-white p-5 md:grid-cols-4">
+      <form action={createCouponAction} className="grid gap-3 card p-5 md:grid-cols-4">
         <label className="md:col-span-2"><span className="mb-1 block font-semibold">이름</span><input name="name" required className="input" placeholder="예: 주방용품 10% 할인" /></label>
         <label>
           <span className="mb-1 block font-semibold">종류</span>
@@ -42,12 +42,12 @@ export default async function AdminCouponsPage() {
         <div className="flex items-end"><button className="btn-primary w-full">쿠폰 만들기</button></div>
       </form>
 
-      <div className="overflow-x-auto rounded-lg bg-white">
+      <div className="card overflow-x-auto">
         <table className="w-full min-w-[820px] text-left">
-          <thead className="border-b border-gray-200 bg-gray-50 text-xs text-gray-500">
+          <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-500">
             <tr>
               <th className="px-4 py-2">번호</th><th className="px-4 py-2">이름</th><th className="px-4 py-2">종류</th><th className="px-4 py-2">혜택</th>
-              <th className="px-4 py-2">조건</th><th className="px-4 py-2 text-right">발급</th><th className="px-4 py-2">상태</th><th></th>
+              <th className="px-4 py-2">조건</th><th className="px-4 py-2 text-right tabular-nums">발급</th><th className="px-4 py-2">상태</th><th></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -63,11 +63,11 @@ export default async function AdminCouponsPage() {
                     (c.targetCategoryId != null ? " · 카테고리 #" + c.targetCategoryId : "") +
                     (c.autoIssue != null ? " · 가입 자동" : "")}
                 </td>
-                <td className="px-4 py-2 text-right">{c.issuedCount + (c.totalQuantity != null ? " / " + c.totalQuantity : "")}</td>
+                <td className="px-4 py-2 text-right tabular-nums">{c.issuedCount + (c.totalQuantity != null ? " / " + c.totalQuantity : "")}</td>
                 <td className="px-4 py-2">
-                  <span className={`badge ${c.active ? "bg-brand-50 text-brand-700" : "bg-gray-100 text-gray-500"}`}>{c.active ? "배포중" : "중지"}</span>
+                  <span className={`badge ${c.active ? "bg-fresh/10 text-fresh" : "bg-gray-100 text-gray-500"}`}>{c.active ? "배포중" : "중지"}</span>
                 </td>
-                <td className="px-4 py-2 text-right">
+                <td className="px-4 py-2 text-right tabular-nums">
                   {c.active && (
                     <form action={deactivateCouponAction.bind(null, c.id)}>
                       <button className="text-xs text-gray-500 hover:underline">배포 중지</button>

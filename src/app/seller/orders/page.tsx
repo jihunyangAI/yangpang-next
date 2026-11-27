@@ -23,27 +23,27 @@ export default async function SellerOrdersPage({ searchParams }: PageProps<"/sel
   const orders = await sellerOrders(seller.id, status === "ALL" ? null : status);
   return (
     <main>
-      <h1 className="mb-1 text-xl font-bold">주문 처리</h1>
+      <h1 className="mb-1 text-2xl font-extrabold tracking-tight">주문 처리</h1>
       <p className="mb-4 text-xs text-gray-500">
         결제완료 → <b>발주 확인</b> → 상품준비중 → <b>송장 등록</b> → 출고완료. 정해진 시간 안에 처리하지 않으면 시뮬레이터(가상 판매자)가 대신 처리합니다.
       </p>
       <nav className="mb-4 flex flex-wrap gap-1">
         {TABS.map(([k, label]) => (
-          <Link key={k} href={`/seller/orders?status=${k}`} className={`rounded-full px-3 py-1.5 ${status === k ? "bg-indigo-700 text-white" : "bg-white hover:bg-gray-50"}`}>
+          <Link key={k} href={`/seller/orders?status=${k}`} className={`rounded-full px-3 py-1.5 ${status === k ? "bg-gray-900 font-semibold text-white" : "bg-white ring-1 ring-gray-200 hover:ring-gray-300"}`}>
             {label}
           </Link>
         ))}
       </nav>
 
       <form action={confirmOrdersAction} id="confirm-form"></form>
-      <div className="overflow-x-auto rounded-lg bg-white">
+      <div className="card overflow-x-auto">
         <table className="w-full min-w-[900px] text-left">
-          <thead className="border-b border-gray-200 bg-gray-50 text-xs text-gray-500">
+          <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-500">
             <tr>
               {status === "PAID" && <th className="w-8 px-3 py-2"></th>}
               <th className="px-3 py-2">주문</th>
               <th className="px-3 py-2">상품</th>
-              <th className="px-3 py-2 text-right">금액</th>
+              <th className="px-3 py-2 text-right tabular-nums">금액</th>
               <th className="px-3 py-2">받는 분</th>
               <th className="px-3 py-2">상태 / 처리</th>
             </tr>
@@ -64,7 +64,7 @@ export default async function SellerOrdersPage({ searchParams }: PageProps<"/sel
                   <span className="line-clamp-1">{o.productName}</span>
                   <span className="text-xs text-gray-400">{(o.optionText ?? "") + " x" + o.quantity}</span>
                 </td>
-                <td className="px-3 py-2 text-right">{num(o.amount) + "원"}</td>
+                <td className="px-3 py-2 text-right tabular-nums">{num(o.amount) + "원"}</td>
                 <td className="px-3 py-2 text-xs">
                   <span>{o.receiver}</span>
                   <span className="block text-gray-400">{o.address}</span>
@@ -93,7 +93,7 @@ export default async function SellerOrdersPage({ searchParams }: PageProps<"/sel
         {orders.length === 0 && <p className="p-8 text-center text-gray-400">해당하는 주문이 없어요</p>}
       </div>
       {status === "PAID" && orders.length > 0 && (
-        <button form="confirm-form" className="btn-primary mt-4 bg-indigo-700 hover:bg-indigo-800">
+        <button form="confirm-form" className="btn-primary mt-4 bg-sea-600 hover:bg-sea-700">
           선택한 주문 발주 확인
         </button>
       )}

@@ -33,7 +33,7 @@ export function ToastProvider({ initial, children }: { initial: string | null; c
       <div id="toast" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 md:bottom-8">
         {message != null &&
           (typeof message === "string" ? (
-            <div className="pointer-events-auto rounded-full bg-gray-900/90 px-5 py-3 text-sm text-white shadow-lg">{message}</div>
+            <div className="pointer-events-auto rounded-lg bg-gray-900/95 px-5 py-3 text-sm font-medium text-white shadow-lg">{message}</div>
           ) : (
             message
           ))}

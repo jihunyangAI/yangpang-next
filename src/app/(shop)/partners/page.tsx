@@ -5,6 +5,7 @@ import { baseUrl } from "@/lib/base-url";
 import { num } from "@/lib/format";
 import { MyNav } from "@/components/MyNav";
 import { SelectOnClick } from "@/components/client/SelectOnClick";
+import { EmptyState } from "@/components/EmptyState";
 
 export const metadata = { title: "양팡 파트너스 - YangPang" };
 
@@ -18,7 +19,7 @@ export default async function PartnersPage() {
         <MyNav active="partners" />
         <section className="min-w-0 flex-1 space-y-6">
           <div>
-            <h1 className="text-2xl font-bold md:text-[28px]">양팡 파트너스</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight md:text-[28px]">양팡 파트너스</h1>
             <p className="mt-1 text-sm text-gray-600">
               상품 상세에서 공유 링크를 만들어 보세요. 링크로 들어온 분이 24시간 안에 주문하면 주문 금액의 <b>3%</b>가 실적으로 쌓이고, 구매확정되면 확정돼요.
             </p>
@@ -26,20 +27,20 @@ export default async function PartnersPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            <div className="card p-4"><p className="text-xs text-gray-500">링크 클릭</p><p className="mt-1 text-2xl font-bold">{num(s.clicks)}</p></div>
-            <div className="card p-4"><p className="text-xs text-gray-500">실적 주문</p><p className="mt-1 text-2xl font-bold">{num(s.orders)}</p></div>
-            <div className="card p-4"><p className="text-xs text-gray-500">확정 예정</p><p className="mt-1 text-2xl font-bold text-sea-700">{num(s.pending)}원</p></div>
+            <div className="card p-4"><p className="text-xs text-gray-500">링크 클릭</p><p className="price mt-1 text-2xl">{num(s.clicks)}</p></div>
+            <div className="card p-4"><p className="text-xs text-gray-500">실적 주문</p><p className="price mt-1 text-2xl">{num(s.orders)}</p></div>
+            <div className="card p-4"><p className="text-xs text-gray-500">확정 예정</p><p className="price mt-1 text-2xl text-sea-700">{num(s.pending)}원</p></div>
             <div className="card p-4">
               <p className="text-xs text-gray-500">이번 달 확정</p>
-              <p className="mt-1 text-2xl font-bold text-brand-700">{num(s.confirmedThisMonth)}원</p>
+              <p className="price mt-1 text-2xl text-brand-700">{num(s.confirmedThisMonth)}원</p>
               <p className="text-xs text-gray-400">누적 {num(s.confirmedTotal)}원</p>
             </div>
           </div>
 
           <div>
-            <h2 className="mb-2 font-bold">내 링크</h2>
+            <h2 className="mb-2 font-extrabold tracking-tight">내 링크</h2>
             {links.length === 0 && (
-              <p className="card p-8 text-center text-sm text-gray-500">아직 만든 링크가 없어요. 상품 상세의 &quot;파트너스 링크&quot;를 눌러 보세요</p>
+              <EmptyState icon="link">아직 만든 링크가 없어요. 상품 상세의 &quot;파트너스 링크&quot;를 눌러 보세요</EmptyState>
             )}
             <ul className="space-y-2">
               {links.map((l) => (
@@ -51,8 +52,8 @@ export default async function PartnersPage() {
                   <dl className="grid shrink-0 grid-cols-4 gap-3 text-center text-xs md:w-80">
                     <div><dt className="text-gray-500">클릭</dt><dd className="font-bold">{l.clicks}</dd></div>
                     <div><dt className="text-gray-500">주문</dt><dd className="font-bold">{l.orders}</dd></div>
-                    <div><dt className="text-gray-500">예정</dt><dd className="font-bold text-sea-700">{num(l.pending)}</dd></div>
-                    <div><dt className="text-gray-500">확정</dt><dd className="font-bold text-brand-700">{num(l.confirmed)}</dd></div>
+                    <div><dt className="text-gray-500">예정</dt><dd className="price text-sea-700">{num(l.pending)}</dd></div>
+                    <div><dt className="text-gray-500">확정</dt><dd className="price text-brand-700">{num(l.confirmed)}</dd></div>
                   </dl>
                 </li>
               ))}

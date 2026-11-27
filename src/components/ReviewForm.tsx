@@ -21,9 +21,9 @@ export function ReviewForm({ action, review, orderItemId, productName, optionTex
       <div className="container-page py-4 md:flex md:gap-10 md:py-8">
         <MyNav active="reviews" />
         <section className="min-w-0 max-w-xl flex-1 text-sm">
-          <h1 className="mb-4 text-xl font-bold">{review == null ? "리뷰 쓰기" : "리뷰 수정"}</h1>
+          <h1 className="mb-4 text-2xl font-extrabold tracking-tight">{review == null ? "리뷰 쓰기" : "리뷰 수정"}</h1>
           <div className="mb-4 flex items-center gap-3 rounded-lg bg-gray-50 p-3">
-            <img src={imageUrl} alt="" className="h-14 w-14 rounded object-cover" />
+            <img src={imageUrl} alt="" className="h-14 w-14 rounded-md object-cover" />
             <div><p>{productName}</p><p className="text-xs text-gray-500">{optionText}</p></div>
           </div>
 

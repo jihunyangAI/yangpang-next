@@ -69,9 +69,9 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           <p className="text-xs font-semibold opacity-80">
             <Link href="/events" className="hover:underline">기획전</Link> › <span>{fmtDate(e.startsAt)} ~ {fmtDate(e.endsAt)}</span>
           </p>
-          <h1 className="mt-2 text-3xl font-black md:text-5xl">{e.title}</h1>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-5xl">{e.title}</h1>
           <p className="mt-2 opacity-90">{e.subtitle}</p>
-          <p className="mt-4 inline-block rounded-full bg-white/20 px-4 py-1.5 text-sm font-bold">
+          <p className="mt-4 inline-block rounded-lg bg-white/15 px-4 py-1.5 ring-1 ring-white/25 text-sm font-bold">
             종료까지 <Countdown millis={Math.max(0, e.endsAt.getTime() - t.getTime())} />
           </p>
         </div>
@@ -96,7 +96,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
 
         {sections.map((s, i) => (
           <section key={i} id={`section-${i}`} className="scroll-mt-16 pb-10">
-            <h2 className="mb-3 text-lg font-bold">{s.title}</h2>
+            <h2 className="mb-3 section-title">{s.title}</h2>
             <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
               {s.cards.map((c) => <ProductCard key={c.productId} card={c} adultVerified={adult} />)}
             </div>

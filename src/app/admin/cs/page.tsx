@@ -15,24 +15,24 @@ export default async function AdminCsPage({ searchParams }: PageProps<"/admin/cs
   return (
     <main className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-bold">1:1 문의</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight">1:1 문의</h1>
         <nav className="flex gap-1 text-xs">
-          <Link href="/admin/cs?status=WAITING" className={`rounded-full px-3 py-1.5 ${status === "WAITING" ? "bg-brand-600 text-white" : "bg-white"}`}>
+          <Link href="/admin/cs?status=WAITING" className={`rounded-full px-3 py-1.5 ${status === "WAITING" ? "bg-gray-900 font-semibold text-white" : "bg-white ring-1 ring-gray-200 hover:ring-gray-300"}`}>
             답변 대기
           </Link>
-          <Link href="/admin/cs?status=ANSWERED" className={`rounded-full px-3 py-1.5 ${status === "ANSWERED" ? "bg-brand-600 text-white" : "bg-white"}`}>
+          <Link href="/admin/cs?status=ANSWERED" className={`rounded-full px-3 py-1.5 ${status === "ANSWERED" ? "bg-gray-900 font-semibold text-white" : "bg-white ring-1 ring-gray-200 hover:ring-gray-300"}`}>
             답변 완료
           </Link>
-          <Link href="/admin/faq" className="rounded-full bg-white px-3 py-1.5">
+          <Link href="/admin/faq" className="rounded-full bg-white px-3 py-1.5 ring-1 ring-gray-200 hover:ring-gray-300">
             FAQ 관리 ›
           </Link>
         </nav>
       </div>
       {inquiries.length === 0 && (
-        <p className="rounded-lg bg-white py-10 text-center text-gray-400">{status === "WAITING" ? "답변을 기다리는 문의가 없어요" : "답변한 문의가 없어요"}</p>
+        <p className="card py-10 text-center text-gray-400">{status === "WAITING" ? "답변을 기다리는 문의가 없어요" : "답변한 문의가 없어요"}</p>
       )}
       {inquiries.map((i) => (
-        <article key={i.id} className="rounded-lg bg-white p-4 text-sm">
+        <article key={i.id} className="card p-4 text-sm">
           <p className="text-xs text-gray-500">
             {`${csCategoryLabel(i.category)} · ${i.member_email} · ${fmtDateTime(i.created_at)}${i.order_no != null ? " · 주문 " + i.order_no : ""}`}
           </p>

@@ -6,9 +6,9 @@ import { approveSellerAction, recomputeScoresAction, recomputeWinnersAction, rej
 export const metadata = { title: "판매자 - YangPang 관리자" };
 
 const STATUS_BADGE: Record<string, [string, string]> = {
-  ACTIVE: ["bg-brand-50 text-brand-700", "승인"],
-  PENDING: ["bg-amber-50 text-amber-700", "심사중"],
-  SUSPENDED: ["bg-rose-600 text-white", "판매 정지"],
+  ACTIVE: ["bg-fresh/10 text-fresh", "승인"],
+  PENDING: ["bg-gold/15 text-[#7a5b12]", "심사중"],
+  SUSPENDED: ["bg-brand-600 text-white", "판매 정지"],
 };
 
 /** 판매자 목록, 입점 승인·반려, 점수·위너 재계산 (Java admin/sellers.html) */
@@ -18,7 +18,7 @@ export default async function AdminSellersPage() {
   return (
     <main>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-bold" title="상호를 누르면 점수·제재·정산을 볼 수 있어요">
+        <h1 className="text-2xl font-extrabold tracking-tight" title="상호를 누르면 점수·제재·정산을 볼 수 있어요">
           판매자 <span className="text-base font-normal text-gray-500">{sellers.length}곳</span>
         </h1>
         <div className="flex gap-2">
@@ -30,16 +30,16 @@ export default async function AdminSellersPage() {
           </form>
         </div>
       </div>
-      <div className="overflow-x-auto rounded-lg bg-white">
+      <div className="card overflow-x-auto">
         <table className="w-full min-w-[900px] text-left">
-          <thead className="border-b border-gray-200 bg-gray-50 text-xs text-gray-500">
+          <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-500">
             <tr>
               <th className="px-3 py-2">번호</th>
               <th className="px-3 py-2">상호 / 유형</th>
               <th className="px-3 py-2">사업자번호 · 대표</th>
               <th className="px-3 py-2">담당 계정</th>
-              <th className="px-3 py-2 text-right">오퍼 (위너)</th>
-              <th className="px-3 py-2 text-right">점수</th>
+              <th className="px-3 py-2 text-right tabular-nums">오퍼 (위너)</th>
+              <th className="px-3 py-2 text-right tabular-nums">점수</th>
               <th className="px-3 py-2">상태</th>
             </tr>
           </thead>
@@ -57,10 +57,10 @@ export default async function AdminSellersPage() {
                   </td>
                   <td className="px-3 py-2 text-xs">{`${s.business_no} · ${s.ceo_name}`}</td>
                   <td className="px-3 py-2 text-xs text-gray-600">{s.accounts ?? "-"}</td>
-                  <td className="px-3 py-2 text-right">{`${s.offers} (${s.winning})`}</td>
-                  <td className="px-3 py-2 text-right">
+                  <td className="px-3 py-2 text-right tabular-nums">{`${s.offers} (${s.winning})`}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">
                     <b>{s.score}</b>
-                    {s.warnings > 0 && <span className="block text-xs text-amber-700">30일 경고 {s.warnings}</span>}
+                    {s.warnings > 0 && <span className="block text-xs text-[#7a5b12]">30일 경고 {s.warnings}</span>}
                   </td>
                   <td className="px-3 py-2">
                     <span className={`badge ${cls}`}>{label}</span>

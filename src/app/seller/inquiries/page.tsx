@@ -14,29 +14,29 @@ export default async function SellerInquiriesPage({ searchParams }: PageProps<"/
   const inquiries = await sellerInquiries(seller.id, !all);
   return (
     <main>
-      <h1 className="mb-1 text-xl font-bold">상품문의</h1>
+      <h1 className="mb-1 text-2xl font-extrabold tracking-tight">상품문의</h1>
       <p className="mb-4 text-xs text-gray-500">
         내가 판매 오퍼를 가진 상품에 달린 문의입니다. 같은 상품을 파는 다른 판매자나 운영자가 먼저 답변하면 답변완료로 바뀝니다. 비밀글도 판매자에게는 보입니다.
       </p>
       <nav className="mb-4 flex flex-wrap gap-1">
-        <Link href="/seller/inquiries" className={`rounded-full px-3 py-1.5 ${!all ? "bg-indigo-700 text-white" : "bg-white hover:bg-gray-50"}`}>
+        <Link href="/seller/inquiries" className={`rounded-full px-3 py-1.5 ${!all ? "bg-gray-900 font-semibold text-white" : "bg-white ring-1 ring-gray-200 hover:ring-gray-300"}`}>
           답변 대기
         </Link>
-        <Link href="/seller/inquiries?all=true" className={`rounded-full px-3 py-1.5 ${all ? "bg-indigo-700 text-white" : "bg-white hover:bg-gray-50"}`}>
+        <Link href="/seller/inquiries?all=true" className={`rounded-full px-3 py-1.5 ${all ? "bg-gray-900 font-semibold text-white" : "bg-white ring-1 ring-gray-200 hover:ring-gray-300"}`}>
           전체
         </Link>
       </nav>
 
-      {inquiries.length === 0 && <p className="rounded-lg bg-white px-4 py-10 text-center text-gray-400">답변을 기다리는 문의가 없어요</p>}
+      {inquiries.length === 0 && <p className="card px-4 py-10 text-center text-gray-400">답변을 기다리는 문의가 없어요</p>}
       <ul className="space-y-3">
         {inquiries.map((q) => (
-          <li key={q.id} className="rounded-lg bg-white p-4">
+          <li key={q.id} className="card p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
               <Link href={`/products/${q.productId}`} className="line-clamp-1 font-medium text-gray-900 hover:underline">
                 {q.productName}
               </Link>
               <span>
-                <span className="badge bg-gray-100 text-gray-600">{q.typeLabel}</span> {q.secret && <span className="badge bg-amber-50 text-amber-700">비밀글</span>}{" "}
+                <span className="badge bg-gray-100 text-gray-600">{q.typeLabel}</span> {q.secret && <span className="badge bg-gold/15 text-[#7a5b12]">비밀글</span>}{" "}
                 <span>{q.asker + " · " + fmtDateTime(q.createdAt)}</span>
               </span>
             </div>

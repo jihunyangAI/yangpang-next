@@ -16,7 +16,7 @@ export default async function SellerOffersPage({ searchParams }: PageProps<"/sel
   return (
     <main>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-bold">
+        <h1 className="text-2xl font-extrabold tracking-tight">
           판매 상품 <span className="text-base font-normal text-gray-500">{offers.length >= 200 ? "200개까지 표시 · 검색으로 좁혀 보세요" : offers.length + "개"}</span>
         </h1>
         <div className="flex gap-2">
@@ -35,13 +35,13 @@ export default async function SellerOffersPage({ searchParams }: PageProps<"/sel
         </label>
         <button className="btn-outline bg-white">검색</button>
       </form>
-      <div className="overflow-x-auto rounded-lg bg-white">
+      <div className="card overflow-x-auto">
         <table className="w-full min-w-[860px] text-left">
-          <thead className="border-b border-gray-200 bg-gray-50 text-xs text-gray-500">
+          <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-500">
             <tr>
               <th className="px-3 py-2">상품 / 옵션</th>
               <th className="px-3 py-2">위너</th>
-              <th className="px-3 py-2 text-right">경쟁 최저가</th>
+              <th className="px-3 py-2 text-right tabular-nums">경쟁 최저가</th>
               <th className="px-3 py-2">정가</th>
               <th className="px-3 py-2">판매가</th>
               <th className="px-3 py-2">재고</th>
@@ -59,7 +59,7 @@ export default async function SellerOffersPage({ searchParams }: PageProps<"/sel
                   <span className="text-xs text-gray-400">{(o.optionText ?? "단일 상품") + " · " + o.deliveryLabel}</span>
                 </td>
                 <td className="px-3 py-2">
-                  {o.winner ? <span className="badge bg-indigo-50 text-indigo-700">위너</span> : <span className="badge bg-gray-100 text-gray-500">-</span>}
+                  {o.winner ? <span className="badge bg-sea-50 text-sea-600">위너</span> : <span className="badge bg-gray-100 text-gray-500">-</span>}
                   {o.competitors > 0 && <span className="block text-xs text-gray-400">{"경쟁 " + o.competitors}</span>}
                 </td>
                 <td className={`px-3 py-2 text-right ${o.lowestOther != null && o.lowestOther < o.salePrice ? "font-bold text-sale" : ""}`}>

@@ -47,10 +47,10 @@ export default async function RefurbPage({ searchParams }: PageProps<"/refurb">)
   const chip = (on: boolean) => `shrink-0 rounded-full px-4 py-1.5 text-sm ${on ? "bg-gray-900 text-white" : "bg-gray-100 hover:bg-gray-200"}`;
   return (
     <main className="flex-1">
-      <section className="relative overflow-hidden bg-gradient-to-r from-gray-900 to-gray-700 py-8 text-white lg:py-14">
+      <section className="relative overflow-hidden bg-gray-900 py-8 text-white lg:py-14">
         <div className="absolute right-[8%] top-1/2 hidden -translate-y-1/2 lg:block"><Fan urls={pics} size="md" /></div>
         <div className="container-page relative">
-          <h1 className="text-2xl font-black md:text-3xl">♻️ 리퍼마켓</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">리퍼마켓</h1>
           <p className="mt-1 text-sm text-gray-300">반품·파손 상품을 양팡이 검수해 등급별로 싸게 팝니다. 수량이 적어 금방 품절돼요</p>
         </div>
       </section>

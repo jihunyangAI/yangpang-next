@@ -18,16 +18,16 @@ export default async function GiftPage({ params }: PageProps<"/gift/[token]">) {
   return (
     <main className="flex-1 py-8">
       <div className="mx-auto w-full max-w-lg px-4 text-sm">
-        <div className="rounded-3xl bg-white p-6">
+        <div className="card p-6">
           <p className="text-center text-4xl">🎁</p>
-          <h1 className="mt-3 text-center text-xl font-bold">{g.recipient_name}님, {g.sender_name}님이 보낸 선물이에요</h1>
-          {g.message != null && <p className="mx-auto mt-3 max-w-sm rounded-2xl bg-rose-50 px-4 py-3 text-center text-rose-900">“{g.message}”</p>}
+          <h1 className="mt-3 text-center text-2xl font-extrabold tracking-tight">{g.recipient_name}님, {g.sender_name}님이 보낸 선물이에요</h1>
+          {g.message != null && <p className="mx-auto mt-3 max-w-sm rounded-2xl bg-brand-50 px-4 py-3 text-center text-brand-800">“{g.message}”</p>}
           <p className="mt-3 text-center text-xs text-gray-400">연구용 가상 쇼핑몰의 모의 선물이에요. 실제로 배송되지 않아요.</p>
 
           <ul className="mt-5 divide-y divide-gray-100 rounded-2xl border border-gray-100">
             {v.items.map((i) => (
               <li key={i.id} className="flex items-center gap-3 p-3">
-                <img src={i.image_url} alt="" className="h-14 w-14 rounded object-cover" />
+                <img src={i.image_url} alt="" className="h-14 w-14 rounded-md object-cover" />
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-2">{i.product_name}</p>
                   <p className="text-xs text-gray-500">
@@ -53,11 +53,11 @@ export default async function GiftPage({ params }: PageProps<"/gift/[token]">) {
           )}
 
           {/* 결제 전 */}
-          {v.unpaid && <div className="mt-5 rounded-2xl bg-yellow-50 p-4 text-center text-yellow-800">보내는 분의 결제가 끝나면 배송지를 입력할 수 있어요.</div>}
+          {v.unpaid && <div className="mt-5 rounded-2xl bg-gold/10 p-4 text-center text-gray-800">보내는 분의 결제가 끝나면 배송지를 입력할 수 있어요.</div>}
 
           {/* 받은 뒤 */}
           {received && (
-            <div className="mt-5 rounded-2xl bg-emerald-50 p-4 text-emerald-800">
+            <div className="mt-5 rounded-2xl bg-fresh/10 p-4 text-fresh">
               <p className="font-bold">배송지를 받았어요</p>
               <p className="mt-1">({o.zipcode}) {o.address1} {o.address2 ?? ""}</p>
             </div>

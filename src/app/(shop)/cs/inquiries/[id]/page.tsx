@@ -15,13 +15,13 @@ export default async function CsInquiryPage({ params }: PageProps<"/cs/inquiries
     <main className="flex-1">
       <div className="mx-auto w-full max-w-2xl px-4 py-6 text-sm md:py-8">
         <Link href="/cs/inquiries" className="text-xs text-gray-500 hover:underline">‹ 1:1 문의 내역</Link>
-        <div className="mt-2 rounded-3xl bg-white p-5">
+        <div className="mt-2 card p-5">
           <p className="text-xs text-gray-500">
-            <span className={`badge ${answered ? "bg-emerald-50 text-emerald-700" : "bg-yellow-100 text-yellow-800"}`}>{answered ? "답변 완료" : "답변 대기"}</span>{" "}
+            <span className={`badge ${answered ? "bg-fresh/10 text-fresh" : "bg-gold/15 text-gray-800"}`}>{answered ? "답변 완료" : "답변 대기"}</span>{" "}
             <span>{csCategoryLabel(i.category) + " · " + fmtDateTime(i.created_at)}</span>
             {i.order_no != null && <Link href={`/my/orders/${i.order_no}`} className="ml-1 font-mono underline">{i.order_no}</Link>}
           </p>
-          <h1 className="mt-2 text-lg font-bold">{i.title}</h1>
+          <h1 className="mt-2 text-xl font-extrabold tracking-tight">{i.title}</h1>
           <p className="mt-2 whitespace-pre-line text-gray-700">{i.content}</p>
         </div>
         {answered ? (

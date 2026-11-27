@@ -19,7 +19,7 @@ export default async function AdminProductDetailPage({ params }: PageProps<"/adm
   return (
     <main className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-bold">{`#${p.id} ${p.name}`}</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight">{`#${p.id} ${p.name}`}</h1>
         <a href={`/products/${p.id}`} target="_blank" className="text-brand-700 hover:underline">
           쇼핑몰에서 보기 ↗
         </a>
@@ -28,7 +28,7 @@ export default async function AdminProductDetailPage({ params }: PageProps<"/adm
       <form
         key={`p-${ver}`}
         action={updateProductAction.bind(null, p.id)}
-        className="grid gap-4 rounded-lg bg-white p-6 md:grid-cols-[1fr_280px_160px_auto] md:items-end"
+        className="grid gap-4 card p-6 md:grid-cols-[1fr_280px_160px_auto] md:items-end"
       >
         <label className="block">
           <span className="mb-1 block font-semibold">상품명</span>
@@ -57,7 +57,7 @@ export default async function AdminProductDetailPage({ params }: PageProps<"/adm
         <button className="btn-primary">저장</button>
       </form>
 
-      <div className="rounded-lg bg-white">
+      <div className="card">
         <p className="border-b border-gray-100 px-6 py-3 font-bold">
           옵션별 판매 오퍼 <span className="font-normal text-gray-500">(가격·재고를 바꾸면 목록 대표가·품절 표시가 자동으로 맞춰집니다)</span>
         </p>

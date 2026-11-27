@@ -27,16 +27,16 @@ export default async function AdminSellerDetailPage({ params }: PageProps<"/admi
         <Link href="/admin/sellers" className="text-xs text-gray-500 hover:underline">
           ‹ 판매자 목록
         </Link>
-        <h1 className="mt-1 text-xl font-bold">
+        <h1 className="mt-1 text-2xl font-extrabold tracking-tight">
           <span>{s.name}</span>
-          <span className={`badge ml-1 align-middle ${suspended ? "bg-rose-600 text-white" : active ? "bg-brand-50 text-brand-700" : "bg-gray-100 text-gray-500"}`}>
+          <span className={`badge ml-1 align-middle ${suspended ? "bg-brand-600 text-white" : active ? "bg-fresh/10 text-fresh" : "bg-gray-100 text-gray-500"}`}>
             {suspended ? "판매 정지" : active ? "판매 중" : s.status}
           </span>
         </h1>
         <p className="text-xs text-gray-500">{`${SELLER_TYPE_LABEL[s.seller_type] ?? s.seller_type} · ${s.business_no} · 대표 ${s.ceo_name}`}</p>
       </div>
 
-      <section className="rounded-lg bg-white p-4">
+      <section className="card p-4">
         <h2 className="mb-2 font-bold">
           판매자 점수{" "}
           <span className="text-xs font-normal text-gray-400">
@@ -48,25 +48,25 @@ export default async function AdminSellerDetailPage({ params }: PageProps<"/admi
         ) : (
           <div className="grid gap-4 md:grid-cols-[160px_1fr]">
             <div className="text-center">
-              <p className="text-4xl font-black">{one(score.score)}</p>
+              <p className="text-4xl font-extrabold">{one(score.score)}</p>
               <p className="text-sm font-bold">{score.grade}</p>
             </div>
             <div>
               <dl className="grid gap-2 text-xs sm:grid-cols-3">
-                <div className="rounded bg-gray-50 p-2">
+                <div className="rounded-lg bg-gray-50 p-2">
                   <dt className="text-gray-500">리뷰 평점</dt>
                   <dd>
                     <b>{one(score.ratingPart)} / 40</b>{" "}
                     <span className="text-gray-400">{score.ratingAvg == null ? "리뷰 없음" : `${score.ratingAvg}점 · ${score.reviewCount}개`}</span>
                   </dd>
                 </div>
-                <div className="rounded bg-gray-50 p-2">
+                <div className="rounded-lg bg-gray-50 p-2">
                   <dt className="text-gray-500">판매자 귀책 반품·교환</dt>
                   <dd>
                     <b>{one(score.claimPart)} / 35</b> <span className="text-gray-400">{`${score.faultClaims}건 / ${score.delivered}개`}</span>
                   </dd>
                 </div>
-                <div className="rounded bg-gray-50 p-2">
+                <div className="rounded-lg bg-gray-50 p-2">
                   <dt className="text-gray-500">문의 48시간 답변</dt>
                   <dd>
                     <b>{one(score.inquiryPart)} / 25</b> <span className="text-gray-400">{`${score.answered48h} / ${score.inquiries}건`}</span>
@@ -85,7 +85,7 @@ export default async function AdminSellerDetailPage({ params }: PageProps<"/admi
         )}
       </section>
 
-      <section className="rounded-lg bg-white p-4">
+      <section className="card p-4">
         <h2 className="mb-3 font-bold">
           제재 <span className="text-xs font-normal text-gray-400">사유 5자 이상 · 판매 정지는 판매 중인 오퍼를 모두 멈추고, 해제하면 그 오퍼만 되살려요</span>
         </h2>
@@ -98,7 +98,7 @@ export default async function AdminSellerDetailPage({ params }: PageProps<"/admi
             {active && (
               <form action={suspendSellerAction.bind(null, s.id)} className="flex gap-2">
                 <input name="reason" required minLength={5} maxLength={300} className="input h-9 min-w-0 flex-1 text-sm" placeholder="판매 정지 사유" aria-label="판매 정지 사유" />
-                <button className="h-9 shrink-0 rounded-full bg-rose-600 px-3 text-sm font-bold text-white">판매 정지</button>
+                <button className="h-9 shrink-0 rounded-lg bg-brand-600 px-3 text-sm font-bold text-white hover:bg-brand-700">판매 정지</button>
               </form>
             )}
             {suspended && (
@@ -114,7 +114,7 @@ export default async function AdminSellerDetailPage({ params }: PageProps<"/admi
           {sanctions.map((x) => (
             <li key={x.id} className="flex gap-3 py-2">
               <span
-                className={`badge shrink-0 ${x.type === "LIFT" ? "bg-emerald-50 text-emerald-700" : x.type === "SUSPEND" ? "bg-rose-600 text-white" : "bg-yellow-100 text-yellow-800"}`}
+                className={`badge shrink-0 ${x.type === "LIFT" ? "bg-fresh/10 text-fresh" : x.type === "SUSPEND" ? "bg-brand-600 text-white" : "bg-gold/15 text-[#7a5b12]"}`}
               >
                 {x.label}
               </span>
@@ -125,8 +125,8 @@ export default async function AdminSellerDetailPage({ params }: PageProps<"/admi
         </ul>
       </section>
 
-      <section className="rounded-lg bg-white">
-        <h2 className="border-b border-gray-100 px-4 py-3 font-bold">최근 정산</h2>
+      <section className="card">
+        <h2 className="border-b border-gray-100 px-5 py-3.5 font-bold">최근 정산</h2>
         <table className="w-full text-left text-xs">
           <tbody className="divide-y divide-gray-100">
             {settlements.length === 0 && (
@@ -137,10 +137,10 @@ export default async function AdminSellerDetailPage({ params }: PageProps<"/admi
             {settlements.map((r) => (
               <tr key={r.id}>
                 <td className="px-4 py-2">{`${mmdd(r.periodStart)} ~ ${mmdd(r.lastDay)}`}</td>
-                <td className="px-4 py-2 text-right">{r.itemCount}개</td>
-                <td className="px-4 py-2 text-right">판매 {num(r.salesAmount)}</td>
-                <td className="px-4 py-2 text-right">수수료 {num(r.commission)}</td>
-                <td className="px-4 py-2 text-right">광고 {num(r.adCost)}</td>
+                <td className="px-4 py-2 text-right tabular-nums">{r.itemCount}개</td>
+                <td className="px-4 py-2 text-right tabular-nums">판매 {num(r.salesAmount)}</td>
+                <td className="px-4 py-2 text-right tabular-nums">수수료 {num(r.commission)}</td>
+                <td className="px-4 py-2 text-right tabular-nums">광고 {num(r.adCost)}</td>
                 <td className="px-4 py-2 text-right font-bold">{num(r.payout)}원</td>
                 <td className="px-4 py-2">{r.paid ? "지급 완료" : "지급 예정"}</td>
               </tr>

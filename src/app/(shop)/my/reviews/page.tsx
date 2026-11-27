@@ -6,6 +6,7 @@ import { statusLabel } from "@/lib/order-status";
 import { fmtDate } from "@/lib/kst";
 import { MyNav } from "@/components/MyNav";
 import { deleteReviewAction } from "@/app/actions/reviews";
+import { EmptyState } from "@/components/EmptyState";
 
 export const metadata = { title: "리뷰 관리 - YangPang" };
 
@@ -21,7 +22,7 @@ export default async function MyReviewsPage({ searchParams }: PageProps<"/my/rev
       <div className="container-page py-4 md:flex md:gap-10 md:py-8">
         <MyNav active="reviews" />
         <section className="min-w-0 flex-1 text-sm">
-          <h1 className="mb-4 text-xl font-bold">리뷰 관리</h1>
+          <h1 className="mb-4 text-2xl font-extrabold tracking-tight">리뷰 관리</h1>
           <div className="mb-4 flex border-b border-gray-200">
             <Link href="/my/reviews?tab=writable" className={tabCls(tab === "writable")}>{"작성 가능한 리뷰 " + writable.length}</Link>
             <Link href="/my/reviews?tab=written" className={tabCls(tab === "written")}>{"작성한 리뷰 " + written.length}</Link>
@@ -30,8 +31,8 @@ export default async function MyReviewsPage({ searchParams }: PageProps<"/my/rev
           {tab === "writable" && (
             <ul className="space-y-2">
               {writable.map((i) => (
-                <li key={i.id} className="flex items-center gap-3 rounded-lg border border-gray-200 p-3">
-                  <img src={i.image_url ?? ""} alt="" className="h-14 w-14 rounded object-cover" />
+                <li key={i.id} className="flex items-center gap-3 card p-3">
+                  <img src={i.image_url ?? ""} alt="" className="h-14 w-14 rounded-md object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-1">{i.product_name}</p>
                     <p className="text-xs text-gray-500">{(i.option_text ?? "단일 상품") + " · " + statusLabel(i.status)}</p>
@@ -39,14 +40,14 @@ export default async function MyReviewsPage({ searchParams }: PageProps<"/my/rev
                   <Link href={`/my/reviews/new?orderItem=${i.id}`} className="btn-primary shrink-0 py-1.5">리뷰 쓰기</Link>
                 </li>
               ))}
-              {writable.length === 0 && <li className="rounded-lg bg-gray-50 p-10 text-center text-gray-500">작성할 리뷰가 없어요</li>}
+              {writable.length === 0 && <EmptyState as="li" icon="star">작성할 리뷰가 없어요</EmptyState>}
             </ul>
           )}
 
           {tab === "written" && (
             <ul className="space-y-3">
               {written.map((r) => (
-                <li key={r.id} className="rounded-lg border border-gray-200 p-4">
+                <li key={r.id} className="card p-4">
                   <div className="flex items-center justify-between">
                     <span className="stars"><span style={{ width: `${r.rating * 20}%` }}></span></span>
                     <span className="text-xs text-gray-400">{fmtDate(r.created_at) + (r.status === "HIDDEN" ? " · 신고로 숨김" : "")}</span>
@@ -63,7 +64,7 @@ export default async function MyReviewsPage({ searchParams }: PageProps<"/my/rev
                   </div>
                 </li>
               ))}
-              {written.length === 0 && <li className="rounded-lg bg-gray-50 p-10 text-center text-gray-500">작성한 리뷰가 없어요</li>}
+              {written.length === 0 && <EmptyState as="li" icon="star">작성한 리뷰가 없어요</EmptyState>}
             </ul>
           )}
         </section>

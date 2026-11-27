@@ -38,12 +38,12 @@ function activeOf(path: string): string {
 export function AdminNav() {
   const active = activeOf(usePathname());
   return (
-    <nav className="no-scrollbar flex overflow-x-auto md:block">
+    <nav className="no-scrollbar flex gap-0.5 overflow-x-auto px-2 py-2 md:block md:space-y-0.5 md:px-3 md:py-3">
       {MENU.map(([href, label]) => (
         <Link
           key={href}
           href={href}
-          className={`block shrink-0 px-4 py-2.5 ${active === href ? "bg-gray-800 font-bold text-white" : "hover:bg-gray-800 hover:text-white"}`}
+          className={`block shrink-0 rounded-lg px-3 py-2 transition-colors ${active === href ? "bg-white/10 font-bold text-white shadow-[inset_3px_0_0_var(--color-brand-500)]" : "text-gray-400 hover:bg-white/5 hover:text-white"}`}
         >
           {label}
         </Link>

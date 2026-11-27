@@ -14,7 +14,7 @@ export default async function CartPage() {
   return (
     <main className="flex-1 pb-36 md:pb-0">
       <div className="container-page py-4 md:py-8">
-        <h1 className="mb-5 text-2xl font-bold md:mb-6 md:text-[32px]">장바구니</h1>
+        <h1 className="mb-5 text-2xl font-extrabold tracking-tight md:mb-6 md:text-[32px]">장바구니</h1>
         <div id="cart" className="md:flex md:items-start md:gap-8">
           {empty ? (
             <div className="card w-full px-4 py-20 text-center">
@@ -23,7 +23,7 @@ export default async function CartPage() {
                 <circle cx="9" cy="20" r="1.5" />
                 <circle cx="18" cy="20" r="1.5" />
               </svg>
-              <p className="mt-3 font-serif text-lg font-bold">장바구니에 담긴 상품이 없어요</p>
+              <p className="mt-3 text-lg font-bold">장바구니에 담긴 상품이 없어요</p>
               <Link href="/" className="btn-primary mt-5">쇼핑 계속하기</Link>
             </div>
           ) : (
@@ -58,7 +58,7 @@ export default async function CartPage() {
                       {g.lines.map((l) => (
                         <li key={l.id} className="flex gap-3 py-5 md:gap-4">
                           <LineCheck id={l.id} checked={l.selected} />
-                          <Link href={`/products/${l.productId}?item=${l.itemId}`} className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-gray-100 md:h-[88px] md:w-[88px]">
+                          <Link href={`/products/${l.productId}?item=${l.itemId}`} className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-gray-100 md:h-[88px] md:w-[88px]">
                             <img src={l.imageUrl} alt="" className="h-full w-full object-cover" />
                           </Link>
                           <div className="min-w-0 flex-1">
@@ -70,7 +70,7 @@ export default async function CartPage() {
                               <LineQty id={l.id} quantity={l.quantity} max={l.maxQuantity} />
                               <div className="text-right">
                                 {l.listPrice > l.salePrice && <del className="block text-xs text-gray-400">{num(l.listPrice * l.quantity)}원</del>}
-                                <b className="text-base">{num(l.lineAmount)}원</b>
+                                <b className="price text-base">{num(l.lineAmount)}원</b>
                               </div>
                             </div>
                           </div>
@@ -114,7 +114,7 @@ export default async function CartPage() {
               {/* 결제 예정 금액 */}
               <aside className="mt-5 md:sticky md:top-44 md:mt-0 md:w-[360px]">
                 <div className="rounded-xl bg-white p-6 text-[15px] md:p-7">
-                  <h2 className="mb-4 text-xl font-bold">결제 예정 금액</h2>
+                  <h2 className="mb-4 text-xl font-extrabold tracking-tight">결제 예정 금액</h2>
                   <dl className="space-y-3">
                     <div className="flex justify-between"><dt className="text-gray-500">상품금액</dt><dd>{num(cart.listAmount)}원</dd></div>
                     <div className="flex justify-between"><dt className="text-gray-500">상품할인</dt><dd className="text-brand-600">-{num(cart.listAmount - cart.productAmount)}원</dd></div>
@@ -122,7 +122,7 @@ export default async function CartPage() {
                   </dl>
                   <div className="mt-4 flex items-baseline justify-between border-t border-gray-200 pt-4">
                     <span className="font-bold">총 결제 예정</span>
-                    <span className="text-[26px] font-bold">{num(cart.totalAmount)}원</span>
+                    <span className="price text-[26px] text-brand-600">{num(cart.totalAmount)}원</span>
                   </div>
                   {!cart.guest ? (
                     <form action={startCheckoutFromCart} className="mt-4 hidden md:block">

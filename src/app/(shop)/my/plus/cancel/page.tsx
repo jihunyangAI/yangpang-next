@@ -13,8 +13,8 @@ export default async function PlusCancelPage() {
   return (
     <main className="flex-1 py-10">
       <div className="mx-auto w-full max-w-md px-4 text-sm">
-        <div className="rounded-3xl bg-white p-6">
-          <h1 className="text-xl font-bold">양팡플러스를 해지할까요?</h1>
+        <div className="card p-6">
+          <h1 className="text-2xl font-extrabold tracking-tight">양팡플러스를 해지할까요?</h1>
           {m && (
             <p className="mt-3 text-gray-600">
               해지해도 <b>{fmtDate(m.currentPeriodEnd)}</b>까지는 무료배송·회원가 혜택이 그대로 유지되고, 그 뒤로는 청구되지 않아요.

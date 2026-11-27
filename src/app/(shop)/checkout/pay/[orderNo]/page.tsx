@@ -23,7 +23,7 @@ export default async function MockPayPage({ params, searchParams }: PageProps<"/
       <div className="mx-auto w-full max-w-md px-4">
         <div className="rounded-lg border-2 border-dashed border-brand-500 bg-white p-6 text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-brand-700">Mock Payment</p>
-          <h1 className="mt-1 text-xl font-bold">연구용 모의 결제</h1>
+          <h1 className="mt-1 text-xl font-extrabold tracking-tight">연구용 모의 결제</h1>
           <p className="mt-2 text-sm text-gray-500">실제 결제는 일어나지 않습니다. 결과를 골라 주세요.</p>
           <dl className="mt-6 space-y-2 rounded-md bg-gray-50 p-4 text-left text-sm">
             <div className="flex justify-between"><dt className="text-gray-500">주문번호</dt><dd className="font-mono">{o.order_no}</dd></div>

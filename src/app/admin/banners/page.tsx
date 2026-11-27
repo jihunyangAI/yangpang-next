@@ -12,14 +12,14 @@ export default async function AdminBannersPage() {
   const banners = await adminBanners();
   return (
     <main className="max-w-5xl space-y-6">
-      <h1 className="text-xl font-bold">전시 관리 · 메인 배너</h1>
+      <h1 className="text-2xl font-extrabold tracking-tight">전시 관리 · 메인 배너</h1>
 
       <div className="space-y-3">
         {banners.map((b) => (
-          <div key={b.id} className="flex flex-wrap items-center gap-4 rounded-lg bg-white p-3">
+          <div key={b.id} className="flex flex-wrap items-center gap-4 card p-3">
             <div className={`flex h-20 w-56 shrink-0 flex-col justify-center rounded bg-gradient-to-r px-4 text-white ${THEMES[b.theme]?.gradient ?? THEMES.BRAND.gradient}${b.showing ? "" : " opacity-40"}`}>
               <p className="text-[10px] opacity-90">{b.caption}</p>
-              <p className="truncate text-sm font-black">{b.title}</p>
+              <p className="truncate text-sm font-extrabold">{b.title}</p>
             </div>
             <div className="min-w-0 flex-1 text-xs text-gray-600">
               <p><b className="text-sm text-gray-900">{b.title}</b></p>
@@ -41,10 +41,10 @@ export default async function AdminBannersPage() {
             </div>
           </div>
         ))}
-        {banners.length === 0 && <p className="rounded-lg bg-white p-6 text-center text-gray-500">배너가 없어요 (홈 배너 영역이 숨겨져요)</p>}
+        {banners.length === 0 && <p className="card p-6 text-center text-gray-500">배너가 없어요 (홈 배너 영역이 숨겨져요)</p>}
       </div>
 
-      <form action={createBannerAction} className="grid gap-3 rounded-lg bg-white p-5 md:grid-cols-3">
+      <form action={createBannerAction} className="grid gap-3 card p-5 md:grid-cols-3">
         <p className="font-bold md:col-span-3">배너 추가</p>
         <label><span className="mb-1 block font-semibold">작은 문구</span><input name="caption" maxLength={40} className="input" placeholder="예: 연말 기획전" /></label>
         <label><span className="mb-1 block font-semibold">제목</span><input name="title" maxLength={60} required className="input" /></label>

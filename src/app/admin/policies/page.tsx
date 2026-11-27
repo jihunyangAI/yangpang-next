@@ -19,7 +19,7 @@ export default async function AdminPoliciesPage() {
   return (
     <main className="space-y-5">
       <div>
-        <h1 className="text-xl font-bold">운영 기준값</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight">운영 기준값</h1>
         <p className="text-xs text-gray-500">
           배송비·반품 기간·적립률·수수료율 등을 바꿀 수 있어요. 바꾼 값은 <b>새로 계산하는 것부터</b> 적용되고,
           이미 만든 주문·결제 금액은 그대로예요 (단, 아직 지급하지 않은 정산은 바로 다음 시뮬레이터 실행 때 새 수수료율로 다시 계산돼요). 바꿀 때마다 이유와 함께 이력이 남아요.
@@ -28,8 +28,8 @@ export default async function AdminPoliciesPage() {
       </div>
 
       {[...groups.entries()].map(([category, list]) => (
-        <section key={category} className="overflow-hidden rounded-lg bg-white">
-          <h2 className="border-b border-gray-100 px-4 py-3 font-bold">{category}</h2>
+        <section key={category} className="overflow-hidden card">
+          <h2 className="border-b border-gray-100 px-5 py-3.5 font-bold">{category}</h2>
           <div className="divide-y divide-gray-100">
             {list.map((s) => (
               <form key={s.key} action={updatePolicyAction.bind(null, s.key)} className="grid items-center gap-2 px-4 py-3 text-sm md:grid-cols-[1fr_190px_1fr_auto]">
@@ -51,8 +51,8 @@ export default async function AdminPoliciesPage() {
         </section>
       ))}
 
-      <section className="rounded-lg bg-white">
-        <h2 className="border-b border-gray-100 px-4 py-3 font-bold">변경 이력</h2>
+      <section className="card">
+        <h2 className="border-b border-gray-100 px-5 py-3.5 font-bold">변경 이력</h2>
         {history.length === 0 && <p className="px-4 py-6 text-center text-sm text-gray-400">아직 바꾼 적이 없어요 (모두 기본값)</p>}
         <ul className="divide-y divide-gray-100 text-xs">
           {history.map((h, i) => (

@@ -28,21 +28,21 @@ export default async function SellerLayout({ children }: { children: React.React
     );
   }
   return (
-    <div className="font-plain min-h-screen bg-gray-100 text-sm md:flex">
-      <aside className="bg-indigo-950 text-indigo-200 md:min-h-screen md:w-56 md:shrink-0">
-        <div className="flex items-center justify-between px-4 py-4 md:block">
-          <Link href="/seller" className="text-lg font-black text-white" aria-label="YangPang 셀러센터">
-            <Logo variant="yp-logo--dark" /> <span className="text-indigo-300">셀러센터</span>
+    <div className="min-h-screen bg-cream text-sm md:flex">
+      <aside className="bg-sea-900 text-sea-100 md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:overflow-y-auto">
+        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 md:block md:py-5">
+          <Link href="/seller" className="text-lg font-extrabold text-white" aria-label="YangPang 셀러센터">
+            <Logo variant="yp-logo--dark" /> <span className="ml-1 align-middle text-sm font-bold text-sea-100">셀러센터</span>
           </Link>
-          <Link href="/" className="text-xs text-indigo-300 hover:text-white md:mt-1 md:block">
+          <Link href="/" className="text-xs text-sea-200 hover:text-white md:mt-1 md:block">
             쇼핑몰로 ›
           </Link>
         </div>
-        <p className="hidden px-4 pb-3 text-xs text-indigo-300 md:block">{seller.name + " · " + seller.sellerTypeLabel}</p>
+        <p className="hidden px-5 py-3 text-xs font-semibold text-sea-200 md:block">{seller.name + " · " + seller.sellerTypeLabel}</p>
         <SellerNav />
-        <p className="hidden px-4 pt-6 text-xs text-indigo-400 md:block">연구용 데모 · 정산·광고비는 모의 금액</p>
+        <p className="hidden px-5 py-6 text-xs leading-relaxed text-sea-200/80 md:block">연구용 데모 · 정산·광고비는 모의 금액</p>
       </aside>
-      <div className="min-w-0 flex-1 p-4 md:p-8">{children}</div>
+      <div className="mx-auto min-w-0 max-w-[1400px] flex-1 p-4 md:p-8">{children}</div>
     </div>
   );
 }

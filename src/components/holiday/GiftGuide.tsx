@@ -14,7 +14,7 @@ export function GiftGuide({ guide, adult, cols = 5, more = true, initial = 0 }: 
       panels={guide.map((g) => (
         <div key={g.key}>
           <p className="mb-4 text-sm text-gray-500">{g.note} · 판매량순</p>
-          <div className={`grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 md:grid-cols-4 md:gap-x-5 ${cols === 6 ? "lg:grid-cols-6" : "lg:grid-cols-5"}`}>
+          <div className={`grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 md:grid-cols-4 md:gap-x-5 ${cols === 6 ? "lg:grid-cols-6" : "lg:grid-cols-5"} ${more ? "max-sm:[&>*:nth-child(n+5)]:hidden" : ""}`}>
             {g.cards.map((c) => (
               <ProductCard key={c.productId} card={c} adultVerified={adult} />
             ))}

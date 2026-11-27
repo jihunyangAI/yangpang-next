@@ -13,20 +13,20 @@ export const metadata = { title: "관리자 - YangPang", robots: { index: false,
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   await requireAdmin();
   return (
-    <div className="font-plain flex-1 bg-gray-100 text-sm md:flex">
-      <aside className="bg-gray-900 text-gray-300 md:min-h-screen md:w-56 md:shrink-0">
-        <div className="flex items-center justify-between px-4 py-4 md:block">
-          <Link href="/admin" className="text-lg font-black text-white" aria-label="YangPang 관리자">
-            <Logo variant="yp-logo--dark" /> <span className="text-brand-500">관리자</span>
+    <div className="flex-1 bg-cream text-sm md:flex">
+      <aside className="bg-gray-900 text-gray-300 md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:overflow-y-auto">
+        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 md:block md:py-5">
+          <Link href="/admin" className="text-lg font-extrabold text-white" aria-label="YangPang 관리자">
+            <Logo variant="yp-logo--dark" /> <span className="ml-1 align-middle text-sm font-bold text-gray-300">관리자</span>
           </Link>
           <Link href="/" className="text-xs text-gray-400 hover:text-white md:mt-1 md:block">
             쇼핑몰로 ›
           </Link>
         </div>
         <AdminNav />
-        <p className="hidden px-4 pt-6 text-xs text-gray-500 md:block">회원·전시·CS 관리는 이후 단계에서 추가됩니다</p>
+        <p className="hidden px-5 py-6 text-xs leading-relaxed text-gray-500 md:block">연구용 데모 · 모든 데이터는 가짜입니다</p>
       </aside>
-      <div className="min-w-0 flex-1 p-4 md:p-8">{children}</div>
+      <div className="mx-auto min-w-0 max-w-[1400px] flex-1 p-4 md:p-8">{children}</div>
     </div>
   );
 }

@@ -14,7 +14,7 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
     <main className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 className="text-xl font-bold">보낸 메일함 <span className="text-base font-normal text-gray-500">(모의)</span></h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">보낸 메일함 <span className="text-base font-normal text-gray-500">(모의)</span></h1>
           <p className="text-xs text-gray-500">{`알림을 보낼 때 이메일도 보낸 것처럼 기록해요 (실제 발송 없음) · 오늘 ${today}통 · 최근 100통`}</p>
         </div>
         <form action="/admin/emails" method="get" className="flex gap-2">
@@ -22,9 +22,9 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
           <button className="btn-outline h-9 bg-white px-4 text-sm">찾기</button>
         </form>
       </div>
-      <div className="overflow-x-auto rounded-lg bg-white">
+      <div className="card overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-xs">
-          <thead className="bg-gray-50 text-gray-500">
+          <thead className="bg-gray-50 text-xs font-semibold text-gray-500">
             <tr>
               <th className="px-3 py-2">보낸 시각</th><th className="px-3 py-2">받는 사람</th>
               <th className="px-3 py-2">종류</th><th className="px-3 py-2">제목 · 본문</th><th className="px-3 py-2">읽음</th>

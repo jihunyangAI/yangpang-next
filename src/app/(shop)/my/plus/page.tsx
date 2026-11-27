@@ -19,7 +19,7 @@ export default async function MyPlusPage() {
       <div className="container-page py-4 md:flex md:gap-10 md:py-8">
         <MyNav active="plus" />
         <section className="min-w-0 max-w-2xl flex-1 space-y-4 text-sm">
-          <h1 className="text-xl font-bold">양팡플러스</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">양팡플러스</h1>
 
           {!active && (
             <div className="rounded-lg bg-plus/10 p-6 text-center">
@@ -30,14 +30,14 @@ export default async function MyPlusPage() {
 
           {active && m && savings && (
             <>
-              <div className="rounded-lg bg-gradient-to-r from-plus to-indigo-500 p-6 text-white">
+              <div className="rounded-xl bg-sea-600 p-6 text-white">
                 <p className="text-sm opacity-90">{MEMBERSHIP_STATUS_LABEL[m.status]}</p>
-                <p className="mt-1 text-2xl font-black">
+                <p className="mt-1 text-2xl font-extrabold">
                   이번 기간 <span>{num(savings.total)}</span>원 아꼈어요
                 </p>
                 <p className="mt-1 text-xs opacity-90">회원가 {num(savings.priceSaving)}원 + 무료배송 {num(savings.shippingSaved)}원</p>
               </div>
-              <dl className="space-y-2 rounded-lg border border-gray-200 p-4">
+              <dl className="space-y-2 card p-4">
                 <div className="flex justify-between"><dt className="text-gray-500">가입일</dt><dd>{fmtDate(m.startedAt)}</dd></div>
                 <div className="flex justify-between">
                   <dt className="text-gray-500">이번 기간</dt>

@@ -66,7 +66,7 @@ export function ChatWidget() {
   return (
     <details id="chat-widget" className="group fixed bottom-24 right-4 z-40 md:bottom-6 md:right-6" onToggle={onToggle}>
       <summary
-        className="ml-auto flex h-14 w-14 cursor-pointer list-none items-center justify-center rounded-full bg-violet-700 text-white shadow-lg hover:bg-violet-800 [&::-webkit-details-marker]:hidden"
+        className="ml-auto flex h-14 w-14 cursor-pointer list-none items-center justify-center rounded-full bg-sea-600 text-white shadow-lg hover:bg-sea-700 [&::-webkit-details-marker]:hidden"
         aria-label="쇼핑 도우미 열기"
       >
         <svg className="h-6 w-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -75,7 +75,7 @@ export function ChatWidget() {
         </svg>
         <span className="hidden text-2xl leading-none group-open:block" aria-hidden="true">×</span>
       </summary>
-      <div className="absolute bottom-16 right-0 flex h-[70vh] max-h-[560px] w-[min(92vw,380px)] flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-2xl">
+      <div className="absolute bottom-16 right-0 flex h-[70vh] max-h-[560px] w-[min(92vw,380px)] flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
         <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
           <p className="font-bold">✨ 쇼핑 도우미</p>
           <button type="button" className="text-xs text-gray-500 hover:text-gray-900" onClick={reset}>새 대화</button>
@@ -85,14 +85,14 @@ export function ChatWidget() {
             <p className="text-xs text-gray-400">불러오는 중...</p>
           ) : (
             <>
-              <div className="rounded-2xl bg-violet-50 px-3 py-2 text-xs text-violet-900">
+              <div className="rounded-2xl bg-sea-50 px-3 py-2 text-xs text-sea-900">
                 안녕하세요! 양팡 쇼핑 도우미예요. 상품 찾기, 배송·반품 규칙, 내 주문 상태를 물어보세요.
-                <span className="block text-violet-700/70">{`Claude가 답해요 · 틀릴 수 있어요 · 연구용 가짜 데이터 · 대화당 질문 ${MAX_QUESTIONS}개`}</span>
+                <span className="block text-sea-600/70">{`Claude가 답해요 · 틀릴 수 있어요 · 연구용 가짜 데이터 · 대화당 질문 ${MAX_QUESTIONS}개`}</span>
               </div>
               {state.turns.map((t, i) => (
                 <div key={i} className={`flex ${t.role === "user" ? "justify-end" : ""}`}>
                   <div
-                    className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${t.role === "user" ? "bg-brand-600 text-white" : t.role === "error" ? "bg-rose-50 text-rose-700" : "bg-gray-100 text-gray-900"}`}
+                    className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${t.role === "user" ? "bg-brand-600 text-white" : t.role === "error" ? "bg-brand-50 text-brand-700" : "bg-gray-100 text-gray-900"}`}
                     // html은 서버에서 이스케이프한 뒤 양팡 안쪽 링크만 살린 값
                     dangerouslySetInnerHTML={{ __html: t.html }}
                   />

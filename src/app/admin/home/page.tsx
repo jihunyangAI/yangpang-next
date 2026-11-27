@@ -11,12 +11,12 @@ export default async function AdminHomePage() {
   return (
     <main className="max-w-3xl">
       <div className="mb-1 flex items-center justify-between">
-        <h1 className="text-xl font-bold">홈 화면 구성</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight">홈 화면 구성</h1>
         <a href="/" target="_blank" className="btn-outline bg-white">홈 보기 ›</a>
       </div>
       <p className="mb-4 text-xs text-gray-500">섹션 순서·노출 여부·제목을 바꿉니다. 내용(배너·기획전·특가)은 각 메뉴에서 관리하고, 내용이 없는 섹션은 저절로 숨겨져요.</p>
 
-      <form action={saveHomeAction} className="rounded-lg bg-white">
+      <form action={saveHomeAction} className="card">
         <ul className="divide-y divide-gray-100">
           {sections.map((s, i) => (
             <li key={s.kind} className="flex flex-wrap items-center gap-3 px-4 py-3">

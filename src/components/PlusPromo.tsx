@@ -17,22 +17,22 @@ export function PlusPromo({ b, pics, fee }: { b: Banner; pics: string[]; fee: nu
       </div>
       <div className="yp-lane pointer-events-none absolute bottom-[46px] right-10 hidden w-[250px] lg:block" aria-hidden="true">
         <svg className="yp-truck" width="58" height="32" viewBox="0 0 200 112" fill="none">
-          <rect x="8" y="10" width="118" height="68" rx="12" fill="#fffdf9" />
-          <rect x="8" y="54" width="118" height="8" fill="#c0573a" />
-          <path d="M126 30h34c6 0 11 3 14 8l14 20c2 3 3 6 3 9v11H126z" fill="#dee5ee" />
-          <path d="M136 38h22c3 0 6 2 7 4l9 13h-38z" fill="#4f6d8f" />
-          <circle cx="46" cy="86" r="15" fill="#1e2f44" stroke="#fffdf9" strokeWidth="5" />
-          <circle cx="158" cy="86" r="15" fill="#1e2f44" stroke="#fffdf9" strokeWidth="5" />
+          <rect x="8" y="10" width="118" height="68" rx="12" fill="#ffffff" />
+          <rect x="8" y="54" width="118" height="8" fill="#d6283b" />
+          <path d="M126 30h34c6 0 11 3 14 8l14 20c2 3 3 6 3 9v11H126z" fill="#dbe5f3" />
+          <path d="M136 38h22c3 0 6 2 7 4l9 13h-38z" fill="#3a5d96" />
+          <circle cx="46" cy="86" r="15" fill="#0d1b33" stroke="#ffffff" strokeWidth="5" />
+          <circle cx="158" cy="86" r="15" fill="#0d1b33" stroke="#ffffff" strokeWidth="5" />
         </svg>
       </div>
       {/* 모바일: 사진 한 장 (다른 슬라이드와 같은 자리) */}
       {pics.length > 0 && (
         <img src={pics[0]} alt="" aria-hidden="true" loading="lazy"
-          className="absolute -right-4 -top-3 h-32 w-32 rotate-6 rounded-xl object-cover opacity-95 shadow-xl ring-4 ring-white/70 lg:hidden" />
+          className="absolute -right-4 -top-3 h-32 w-32 rotate-6 rounded-xl object-cover opacity-95 shadow-lg ring-4 ring-white/70 lg:hidden" />
       )}
       <div className="relative max-w-[62%] lg:max-w-[48%]">
         <p className="text-xs font-medium tracking-[0.15em] opacity-90 md:text-sm">{b.caption ?? "양팡플러스"}</p>
-        <p className="mt-2 break-keep font-serif text-[26px] font-bold leading-snug md:text-[42px]">{b.title}</p>
+        <p className="mt-2 break-keep text-[26px] font-extrabold leading-tight tracking-tight md:text-[42px]">{b.title}</p>
         <p className="yp-fee mt-3 text-sm md:mt-4 md:text-base">
           <span className="opacity-75">배송비</span> <span className="yp-fee-old">{num(fee)}원</span> <span className="yp-fee-new">0원</span>
         </p>

@@ -60,7 +60,7 @@ export function AddressForm({ addressId, initial, continueUrl }: { addressId: nu
         <span className="mb-1 block font-semibold">공동현관 출입 방법</span>
         <div className="flex flex-wrap gap-2">
           {ENTRANCE.map(([t, label]) => (
-            <label key={t} className="flex items-center gap-1.5 rounded-md border border-gray-200 px-3 py-2 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
+            <label key={t} className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
               <input type="radio" name="entranceType" value={t} defaultChecked={v.entranceType === t} className="accent-brand-600" />
               <span>{label}</span>
             </label>

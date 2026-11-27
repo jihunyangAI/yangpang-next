@@ -16,25 +16,25 @@ export default async function SellerClaimsPage({ searchParams }: PageProps<"/sel
   const claims = await sellerClaims(seller.id, CLAIM_TABS.find(([k]) => k === tab)![2]);
   return (
     <main>
-      <h1 className="mb-1 text-xl font-bold">반품·교환 검수</h1>
+      <h1 className="mb-1 text-2xl font-extrabold tracking-tight">반품·교환 검수</h1>
       <p className="mb-4 text-xs text-gray-500">
         판매자배송 상품의 반품·교환은 회수가 끝나면 판매자가 검수해 <b>승인</b>(환불·교환 재출고) 또는 <b>거절</b>합니다. 거절은 고객 귀책 사유(단순 변심·옵션 잘못 선택)만 가능하며, 회수 완료 후 24시간 안에 처리하지 않으면 자동 승인됩니다.
       </p>
       <nav className="mb-4 flex flex-wrap gap-1">
         {CLAIM_TABS.map(([k, label]) => (
-          <Link key={k} href={`/seller/claims?tab=${k}`} className={`rounded-full px-3 py-1.5 ${tab === k ? "bg-indigo-700 text-white" : "bg-white hover:bg-gray-50"}`}>
+          <Link key={k} href={`/seller/claims?tab=${k}`} className={`rounded-full px-3 py-1.5 ${tab === k ? "bg-gray-900 font-semibold text-white" : "bg-white ring-1 ring-gray-200 hover:ring-gray-300"}`}>
             {label}
           </Link>
         ))}
       </nav>
 
-      {claims.length === 0 && <p className="rounded-lg bg-white px-4 py-10 text-center text-gray-400">해당하는 신청이 없어요</p>}
+      {claims.length === 0 && <p className="card px-4 py-10 text-center text-gray-400">해당하는 신청이 없어요</p>}
       <ul className="space-y-3">
         {claims.map((c) => (
-          <li key={c.id} className="rounded-lg bg-white p-4">
+          <li key={c.id} className="card p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p>
-                <span className={`badge ${c.type === "RETURN" ? "bg-rose-50 text-rose-700" : "bg-indigo-50 text-indigo-700"}`}>{CLAIM_TYPE_LABEL[c.type]}</span>
+                <span className={`badge ${c.type === "RETURN" ? "bg-brand-50 text-brand-700" : "bg-sea-50 text-sea-600"}`}>{CLAIM_TYPE_LABEL[c.type]}</span>
                 <span className="ml-1 font-mono text-xs">{c.claimNo}</span>
                 <span className="ml-1 text-xs text-gray-400">{fmtDateTime(c.requestedAt)}</span>
               </p>
@@ -64,7 +64,7 @@ export default async function SellerClaimsPage({ searchParams }: PageProps<"/sel
             {c.decidedBy != null && (
               <p className="text-xs text-gray-500">{c.decidedBy === "SELLER" ? "판매자가 처리" : c.decidedBy === "SYSTEM" ? "기한 초과로 자동 승인" : "운영자가 처리"}</p>
             )}
-            {c.rejectReason != null && <p className="text-xs text-rose-700">{"거절 사유: " + c.rejectReason}</p>}
+            {c.rejectReason != null && <p className="text-xs text-brand-700">{"거절 사유: " + c.rejectReason}</p>}
 
             {c.awaitingSeller && (
               <div className="mt-3 flex flex-wrap items-start gap-2 border-t border-gray-100 pt-3">

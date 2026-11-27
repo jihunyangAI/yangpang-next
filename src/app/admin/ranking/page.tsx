@@ -13,7 +13,7 @@ export default async function AdminRankingPage() {
   return (
     <main>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-bold">양팡 랭킹 가중치</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight">양팡 랭킹 가중치</h1>
         <div className="flex gap-2">
           <a href="/ranking" target="_blank" className="btn-outline bg-white">고객 화면 ›</a>
           <form action={recomputeRankingAction}><button className="btn-outline bg-white">지금 다시 계산</button></form>
@@ -25,7 +25,7 @@ export default async function AdminRankingPage() {
         &quot;양팡 랭킹순&quot; 정렬과 검색 결과(관련도가 같을 때)에 쓰입니다.
       </p>
 
-      <form action={saveRankingAction} className="mb-6 rounded-lg bg-white p-4">
+      <form action={saveRankingAction} className="mb-6 card p-4">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {weights.map((w) => (
             <label key={w.factor} className="block rounded border border-gray-100 p-3">
@@ -41,12 +41,12 @@ export default async function AdminRankingPage() {
         <button className="btn-primary mt-4">저장하고 다시 계산</button>
       </form>
 
-      <div className="overflow-x-auto rounded-lg bg-white">
-        <p className="border-b border-gray-100 px-4 py-3 font-bold">현재 상위 20개 <span className="font-normal text-gray-400">(지표별 백분위)</span></p>
+      <div className="card overflow-x-auto">
+        <p className="border-b border-gray-100 px-5 py-3.5 font-bold">현재 상위 20개 <span className="font-normal text-gray-400">(지표별 백분위)</span></p>
         <table className="w-full min-w-[900px] text-left">
-          <thead className="border-b border-gray-200 bg-gray-50 text-xs text-gray-500">
+          <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-500">
             <tr>
-              <th className="px-3 py-2">순위</th><th className="px-3 py-2">상품</th><th className="px-3 py-2 text-right">점수</th>
+              <th className="px-3 py-2">순위</th><th className="px-3 py-2">상품</th><th className="px-3 py-2 text-right tabular-nums">점수</th>
               {weights.map((w) => (
                 <th key={w.factor} className="px-2 py-2 text-right">{w.label}</th>
               ))}
@@ -57,7 +57,7 @@ export default async function AdminRankingPage() {
               <tr key={t.productId}>
                 <td className="px-3 py-2 font-bold">{i + 1}</td>
                 <td className="max-w-xs px-3 py-2"><Link href={`/products/${t.productId}`} target="_blank" className="line-clamp-1 hover:underline">{t.name}</Link></td>
-                <td className="px-3 py-2 text-right font-bold">{t.score.toFixed(1)}</td>
+                <td className="px-3 py-2 text-right font-bold tabular-nums">{t.score.toFixed(1)}</td>
                 {weights.map((w) => {
                   const v = t.factors[w.factor] ?? 0;
                   return (

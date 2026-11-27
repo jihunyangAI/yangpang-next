@@ -65,11 +65,11 @@ function Filters({ query, brandFacets }: { query: ListingQuery; brandFacets: Bra
           {query.rating != null && <input type="hidden" name="rating" value={query.rating} />}
           {query.excludeSoldOut && <input type="hidden" name="excludeSoldOut" value="true" />}
           <input type="number" name="minPrice" defaultValue={query.minPrice ?? ""} min="0" step="1000" placeholder="최소"
-            className="w-full rounded-xl border border-gray-200 bg-white px-2.5 py-2 text-xs" />
+            className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-xs" />
           <span className="text-gray-400">~</span>
           <input type="number" name="maxPrice" defaultValue={query.maxPrice ?? ""} min="0" step="1000" placeholder="최대"
-            className="w-full rounded-xl border border-gray-200 bg-white px-2.5 py-2 text-xs" />
-          <button type="submit" className="shrink-0 rounded-full bg-gray-900 px-3 py-2 text-xs font-bold text-white">적용</button>
+            className="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-xs" />
+          <button type="submit" className="shrink-0 rounded-lg bg-gray-900 px-3 py-2 text-xs font-bold text-white">적용</button>
         </form>
       </div>
       <div>
@@ -119,7 +119,7 @@ export function ListingView(props: {
           </nav>
         )}
         <div className="mb-4 flex items-baseline gap-2 md:mb-6">
-          <h1 className="text-2xl font-bold md:text-[32px]">{props.pageTitle}</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight md:text-[32px]">{props.pageTitle}</h1>
           <span className="text-sm text-gray-500">{num(result.total)}개</span>
         </div>
 
@@ -179,7 +179,7 @@ export function ListingView(props: {
                   <circle cx="11" cy="11" r="7" />
                   <path d="m20 20-3.5-3.5" />
                 </svg>
-                <p className="mt-3 font-serif text-lg font-bold">조건에 맞는 상품이 없어요</p>
+                <p className="mt-3 text-lg font-bold">조건에 맞는 상품이 없어요</p>
                 <p className="mt-1 text-sm text-gray-500">검색어를 바꾸거나 필터를 줄여 보세요.</p>
                 {props.popular && props.popular.length > 0 && (
                   <div className="mt-4 flex flex-wrap justify-center gap-2 text-sm">
@@ -198,14 +198,14 @@ export function ListingView(props: {
             {/* 페이지 번호 (PC) */}
             {result.totalPages > 1 && (
               <nav className="mt-10 hidden items-center justify-center gap-1 text-sm md:flex">
-                {query.page > 1 && <Link href={withPage(query, query.page - 1)} className="rounded-full px-4 py-2 text-gray-600 hover:bg-white">‹ 이전</Link>}
+                {query.page > 1 && <Link href={withPage(query, query.page - 1)} className="rounded-lg px-4 py-2 text-gray-600 hover:bg-white">‹ 이전</Link>}
                 {pageNumbers(query.page, result.totalPages).map((n) => (
                   <Link key={n} href={withPage(query, n)}
-                    className={`flex h-10 w-10 items-center justify-center rounded-full ${n === query.page ? "bg-brand-600 font-bold text-white" : "text-gray-700 hover:bg-white"}`}>
+                    className={`flex h-10 w-10 items-center justify-center rounded-lg ${n === query.page ? "bg-brand-600 font-bold text-white" : "text-gray-700 hover:bg-white"}`}>
                     {n}
                   </Link>
                 ))}
-                {hasNext && <Link href={withPage(query, query.page + 1)} className="rounded-full px-4 py-2 text-gray-600 hover:bg-white">다음 ›</Link>}
+                {hasNext && <Link href={withPage(query, query.page + 1)} className="rounded-lg px-4 py-2 text-gray-600 hover:bg-white">다음 ›</Link>}
               </nav>
             )}
           </section>

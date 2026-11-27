@@ -47,7 +47,7 @@ export default async function BrandPage({ params, searchParams }: PageProps<"/br
           </span>
           <div>
             <p className="text-xs text-gray-400"><Link href="/brands" className="hover:underline">브랜드관</Link> ›</p>
-            <h1 className="text-2xl font-black">{brand.name}</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight">{brand.name}</h1>
             <p className="mt-1 text-sm text-gray-300">
               상품 {stats.products}개 · 리뷰 {num(stats.reviews)}개{stats.rating != null ? ` · 평균 ★${stats.rating}` : ""}
             </p>

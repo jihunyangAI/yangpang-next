@@ -46,7 +46,7 @@ export default async function NotificationsPage({ searchParams }: PageProps<"/my
         <MyNav active="notifications" />
         <section className="min-w-0 max-w-2xl flex-1 text-sm">
           <div className="mb-3 flex items-center justify-between">
-            <h1 className="text-xl font-bold">알림함</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight">알림함</h1>
             <form action={readAllAction}>
               <input type="hidden" name="tab" value={tab} />
               <button className="text-xs text-gray-500 underline">모두 읽음</button>
@@ -69,9 +69,9 @@ export default async function NotificationsPage({ searchParams }: PageProps<"/my
                   <li key={n.id} className={`flex items-start gap-3 px-4 py-3 ${read ? "" : "bg-brand-50/40"}`}>
                     <Link href={`/my/notifications/${n.id}`} className="flex min-w-0 flex-1 items-start gap-3">
                       {n.image_url != null ? (
-                        <img src={n.image_url} alt="" className="h-12 w-12 shrink-0 rounded bg-gray-50 object-cover" />
+                        <img src={n.image_url} alt="" className="h-12 w-12 shrink-0 rounded-md bg-gray-50 object-cover" />
                       ) : (
-                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded bg-gray-100 text-xl">{TYPE_ICON[n.type]}</span>
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-gray-100 text-xl">{TYPE_ICON[n.type]}</span>
                       )}
                       <span className="min-w-0">
                         <span className="text-xs text-gray-400"><span>{TYPE_LABEL[n.type]}</span> · <span>{fmtDateTime(n.created_at)}</span></span>
@@ -93,7 +93,7 @@ export default async function NotificationsPage({ searchParams }: PageProps<"/my
           {totalPages > 1 && (
             <nav className="mt-4 flex flex-wrap justify-center gap-1">
               {pageNumbers(page, totalPages).map((p) => (
-                <Link key={p} href={`/my/notifications?tab=${tab}&page=${p}`} className={`min-w-8 rounded px-2.5 py-1.5 text-center ${p === page ? "bg-gray-900 text-white" : "bg-gray-100"}`}>{p}</Link>
+                <Link key={p} href={`/my/notifications?tab=${tab}&page=${p}`} className={`min-w-8 rounded-md px-2.5 py-1.5 text-center ${p === page ? "bg-gray-900 text-white" : "bg-gray-100"}`}>{p}</Link>
               ))}
             </nav>
           )}

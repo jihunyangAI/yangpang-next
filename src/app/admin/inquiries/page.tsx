@@ -15,21 +15,21 @@ export default async function AdminInquiriesPage({ searchParams }: PageProps<"/a
   return (
     <main className="max-w-4xl">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-bold">
+        <h1 className="text-2xl font-extrabold tracking-tight">
           상품문의 <span className="text-base font-normal text-gray-500">{r.total}건</span>
         </h1>
         <div className="flex gap-2">
-          <Link href="/admin/inquiries" className={`rounded px-3 py-1.5 ${!all ? "bg-gray-900 text-white" : "bg-white"}`}>
+          <Link href="/admin/inquiries" className={`rounded-full px-3 py-1.5 ${!all ? "bg-gray-900 font-semibold text-white" : "bg-white ring-1 ring-gray-200 hover:ring-gray-300"}`}>
             답변 대기
           </Link>
-          <Link href="/admin/inquiries?all=true" className={`rounded px-3 py-1.5 ${all ? "bg-gray-900 text-white" : "bg-white"}`}>
+          <Link href="/admin/inquiries?all=true" className={`rounded-full px-3 py-1.5 ${all ? "bg-gray-900 font-semibold text-white" : "bg-white ring-1 ring-gray-200 hover:ring-gray-300"}`}>
             전체
           </Link>
         </div>
       </div>
       <ul className="space-y-3">
         {r.inquiries.map((q) => (
-          <li key={q.id} className="rounded-lg bg-white p-4">
+          <li key={q.id} className="card p-4">
             <p className="text-xs text-gray-500">
               <a href={`/products/${q.product_id}#qna`} target="_blank" className="text-brand-700 hover:underline">
                 상품 #{q.product_id}
@@ -49,7 +49,7 @@ export default async function AdminInquiriesPage({ searchParams }: PageProps<"/a
           </li>
         ))}
       </ul>
-      {r.inquiries.length === 0 && <p className="rounded-lg bg-white p-10 text-center text-gray-500">답변을 기다리는 문의가 없어요</p>}
+      {r.inquiries.length === 0 && <p className="card p-10 text-center text-gray-500">답변을 기다리는 문의가 없어요</p>}
     </main>
   );
 }

@@ -18,7 +18,7 @@ export default async function RankingPage({ searchParams }: PageProps<"/ranking"
   return (
     <main className="flex-1">
       <div className="container-page py-6">
-        <h1 className="text-2xl font-black">🏆 양팡 랭킹</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight">양팡 랭킹</h1>
         <p className="mt-1 text-xs text-gray-500">
           판매량·조회·구매 전환·리뷰·가격·배송 속도·반품률을 함께 따져 매긴 순위예요. 10분마다 바뀌어요. 광고비를 받고 순위를 올려 주지 않아요.
         </p>
@@ -31,7 +31,7 @@ export default async function RankingPage({ searchParams }: PageProps<"/ranking"
         <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {cards.map((card, i) => (
             <div key={card.productId} className="relative">
-              <span className={`absolute left-0 top-0 z-10 flex h-8 w-8 items-center justify-center rounded-br-lg rounded-tl-lg text-sm font-black text-white ${i < 3 ? "bg-sale" : "bg-gray-800/80"}`}>
+              <span className={`absolute right-0 top-0 z-10 flex h-8 min-w-8 items-center justify-center rounded-bl-lg rounded-tr-xl px-1.5 text-sm font-extrabold tabular-nums text-white ${i < 3 ? "bg-gold" : "bg-gray-900/75"}`}>
                 {i + 1}
               </span>
               <ProductCard card={card} adultVerified={adult} />

@@ -4,6 +4,7 @@ import { cashBalance, cashExpiringSoon, CASH_TYPES, type CashType } from "@/lib/
 import { num } from "@/lib/format";
 import { fmtDateTime } from "@/lib/kst";
 import { MyNav } from "@/components/MyNav";
+import { EmptyState } from "@/components/EmptyState";
 
 export const metadata = { title: "양팡캐시 - YangPang" };
 
@@ -20,10 +21,10 @@ export default async function MyCashPage() {
       <div className="container-page py-4 md:flex md:gap-10 md:py-8">
         <MyNav active="cash" />
         <section className="min-w-0 max-w-2xl flex-1 text-sm">
-          <h1 className="mb-4 text-xl font-bold">양팡캐시</h1>
+          <h1 className="mb-4 text-2xl font-extrabold tracking-tight">양팡캐시</h1>
           <div className="rounded-lg bg-brand-50 p-5">
             <p className="text-gray-600">사용 가능한 캐시</p>
-            <p className="mt-1 text-3xl font-extrabold text-brand-700">{num(balance) + "원"}</p>
+            <p className="price mt-1 text-3xl text-brand-700">{num(balance) + "원"}</p>
             {expiringSoon > 0 && (
               <p className="mt-1 text-sm font-semibold text-sale">{`30일 안에 소멸 예정 ${num(expiringSoon)}원 · 먼저 적립된 캐시부터 쓰여요`}</p>
             )}
@@ -40,7 +41,7 @@ export default async function MyCashPage() {
               </li>
             ))}
           </ul>
-          {entries.length === 0 && <p className="rounded-lg bg-gray-50 p-10 text-center text-gray-500">캐시 내역이 없어요</p>}
+          {entries.length === 0 && <EmptyState icon="coin" action={{ href: "/attendance", label: "출석체크로 캐시 받기" }}>캐시 내역이 없어요</EmptyState>}
         </section>
       </div>
     </main>

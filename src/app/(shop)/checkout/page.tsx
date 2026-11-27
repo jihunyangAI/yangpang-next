@@ -8,6 +8,7 @@ import { PAYMENT_METHODS } from "@/lib/order-status";
 import { num } from "@/lib/format";
 import { CheckoutForm } from "@/components/client/CheckoutForm";
 import { placeOrderAction } from "@/app/actions/checkout";
+import { currentSeason } from "@/lib/season";
 
 export const metadata = { title: "주문/결제 - YangPang" };
 
@@ -22,12 +23,13 @@ export default async function CheckoutPage({ searchParams }: PageProps<"/checkou
   const addressId = one("addressId") ? Number(one("addressId")) : null;
   const co = await checkoutView(me.id, me.isPlus, draft, addressId, selectionFromSearch(sp));
   const { policy } = await layoutData();
+  const holiday = (await currentSeason()) === "holiday";
   const disabled = co.selectedAddress == null && !gift;
 
   return (
     <main className="flex-1 pb-36 md:pb-0">
       <div className="container-page py-4 md:py-8">
-        <h1 className="mb-4 text-xl font-bold md:text-2xl">주문/결제</h1>
+        <h1 className="mb-4 text-xl font-extrabold tracking-tight md:text-2xl">주문/결제</h1>
         <CheckoutForm key={JSON.stringify(sp)} action={placeOrderAction} className="md:flex md:items-start md:gap-6">
           {co.selectedAddress && <input type="hidden" name="addressId" value={co.selectedAddress.id} />}
           <input type="hidden" name="manual" value="true" />
@@ -39,8 +41,8 @@ export default async function CheckoutPage({ searchParams }: PageProps<"/checkou
 
           <div className="min-w-0 flex-1 space-y-4 text-sm">
             {/* 구매자 */}
-            <section className="rounded-3xl bg-white p-5">
-              <h2 className="mb-3 text-base font-bold">구매자 정보</h2>
+            <section className="card p-5">
+              <h2 className="mb-3 text-base font-extrabold tracking-tight">구매자 정보</h2>
               <dl className="grid grid-cols-[80px_1fr] gap-y-1.5">
                 <dt className="text-gray-500">이름</dt><dd>{co.buyerName}</dd>
                 <dt className="text-gray-500">이메일</dt><dd>{co.buyerEmail}</dd>
@@ -49,21 +51,28 @@ export default async function CheckoutPage({ searchParams }: PageProps<"/checkou
             </section>
 
             {/* 받는 사람 / 배송지 */}
-            <section className="rounded-3xl bg-white p-5">
+            <section className="card p-5">
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-base font-bold">받는 사람 정보</h2>
+                <h2 className="text-base font-extrabold tracking-tight">받는 사람 정보</h2>
                 {!gift && <Link href="/my/addresses/new?continue=/checkout" className="text-xs text-brand-700 underline">+ 새 배송지</Link>}
               </div>
-              {/* 내가 받기 / 선물하기 */}
-              <div className="mb-4 grid grid-cols-2 gap-1 rounded-full bg-gray-100 p-1 text-center">
-                <Link href="/checkout" className={`rounded-full py-2 ${!gift ? "bg-white font-bold shadow-sm" : "text-gray-500"}`}>내가 받기</Link>
-                <Link href="/checkout?gift=true" className={`rounded-full py-2 ${gift ? "bg-white font-bold shadow-sm" : "text-gray-500"}`}>🎁 선물하기</Link>
+              {/* 내가 받기 / 선물하기 (홀리데이 시즌에는 선물하기를 눈에 띄게) */}
+              {holiday && !gift && (
+                <Link href="/checkout?gift=true" className="mb-3 flex items-center gap-3 rounded-lg bg-evergreen-100 px-4 py-3 text-sm text-evergreen-900 ring-1 ring-evergreen-700/15 hover:ring-evergreen-700/30">
+                  <span className="text-lg" aria-hidden="true">🎁</span>
+                  <span className="flex-1"><b>크리스마스 선물인가요?</b> 받는 분 주소를 몰라도 선물하기로 보낼 수 있어요</span>
+                  <span className="text-xs font-bold text-evergreen-700">선물하기 ›</span>
+                </Link>
+              )}
+              <div className={`mb-4 grid grid-cols-2 gap-1 rounded-lg p-1 text-center ${holiday ? "bg-evergreen-100" : "bg-gray-100"}`}>
+                <Link href="/checkout" className={`rounded-md py-2 ${!gift ? "bg-white font-bold shadow-sm" : "text-gray-500"}`}>내가 받기</Link>
+                <Link href="/checkout?gift=true" className={`rounded-md py-2 ${gift ? "bg-white font-bold shadow-sm" : "text-gray-500"}`}>🎁 선물하기</Link>
               </div>
 
               {gift ? (
                 <div className="space-y-3">
                   <input type="hidden" name="gift" value="true" />
-                  <p className="rounded-md bg-rose-50 p-3 text-xs text-rose-800">
+                  <p className={`rounded-lg p-3 text-xs ${holiday ? "bg-evergreen-100 text-evergreen-900" : "bg-brand-50 text-brand-800"}`}>
                     받는 분의 이름과 휴대폰 번호만 입력하세요. 결제가 끝나면 받는 분께 선물 링크가 가고(모의 문자, 실제로 보내지 않아요), 받는 분이 링크에서 배송지를 입력하면 출고돼요. 5일 안에 입력하지 않으면 자동으로 취소·환불돼요.
                   </p>
                   <label className="block">
@@ -118,8 +127,8 @@ export default async function CheckoutPage({ searchParams }: PageProps<"/checkou
 
             {/* 방문 설치일 (양팡설치) */}
             {co.installDates.length > 0 && (
-              <section className="rounded-3xl bg-white p-5">
-                <h2 className="mb-1 text-base font-bold">🔧 방문 설치일</h2>
+              <section className="card p-5">
+                <h2 className="mb-1 text-base font-extrabold tracking-tight">🔧 방문 설치일</h2>
                 <p className="mb-3 text-xs text-gray-500">양팡설치 상품은 고른 날 기사님이 방문해 조립·설치해요 (설치비 무료, 일요일 제외, 모의).</p>
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                   {co.installDates.map((d, i) => (
@@ -134,8 +143,8 @@ export default async function CheckoutPage({ searchParams }: PageProps<"/checkou
 
             {/* 개인통관고유부호 (양팡직구) */}
             {co.needsCustomsCode && (
-              <section className="rounded-3xl bg-white p-5">
-                <h2 className="mb-1 text-base font-bold">🌏 개인통관고유부호</h2>
+              <section className="card p-5">
+                <h2 className="mb-1 text-base font-extrabold tracking-tight">🌏 개인통관고유부호</h2>
                 <p className="mb-3 text-xs text-gray-500">양팡직구(해외 배송) 상품이 있어 필요해요. P로 시작하는 13자리, 연구용이라 형식만 확인하는 가짜 번호예요. 다음 주문에 자동으로 채워요.</p>
                 <input name="customsCode" required maxLength={15} className="input font-mono" placeholder="P123456789012"
                   defaultValue={one("customsCode") ?? co.savedCustomsCode ?? ""} pattern="[Pp][0-9]{12}" aria-label="개인통관고유부호" />
@@ -144,8 +153,8 @@ export default async function CheckoutPage({ searchParams }: PageProps<"/checkou
             )}
 
             {/* 배송 상품 */}
-            <section className="rounded-3xl bg-white p-5">
-              <h2 className="mb-3 text-base font-bold">배송 상품 <span className="text-gray-400">{co.itemCount}</span></h2>
+            <section className="card p-5">
+              <h2 className="mb-3 text-base font-extrabold tracking-tight">배송 상품 <span className="text-gray-400">{co.itemCount}</span></h2>
               {co.groups.map((g, gi) => (
                 <div key={gi} className="mb-4 last:mb-0">
                   <div className="mb-2 flex items-center justify-between rounded bg-gray-50 px-3 py-2">
@@ -165,7 +174,7 @@ export default async function CheckoutPage({ searchParams }: PageProps<"/checkou
                             </p>
                           </div>
                           <div className="shrink-0 text-right">
-                            <b>{num(l.lineAmount)}원</b>
+                            <b className="price">{num(l.lineAmount)}원</b>
                             {l.couponDiscount > 0 && <p className="text-xs text-sale">-{num(l.couponDiscount)}원</p>}
                           </div>
                         </div>
@@ -190,8 +199,8 @@ export default async function CheckoutPage({ searchParams }: PageProps<"/checkou
             </section>
 
             {/* 할인 · 양팡캐시 */}
-            <section className="rounded-3xl bg-white p-5">
-              <h2 className="mb-3 text-base font-bold">할인 · 양팡캐시</h2>
+            <section className="card p-5">
+              <h2 className="mb-3 text-base font-extrabold tracking-tight">할인 · 양팡캐시</h2>
               <label className="block">
                 <span className="mb-1 block font-semibold">장바구니 쿠폰</span>
                 <select name="cartCoupon" className="recalc input" defaultValue={co.chosenCartCoupon ?? ""}>
@@ -221,8 +230,8 @@ export default async function CheckoutPage({ searchParams }: PageProps<"/checkou
             </section>
 
             {/* 결제 수단 (모두 모의) */}
-            <section className="rounded-3xl bg-white p-5">
-              <h2 className="mb-1 text-base font-bold">결제 수단</h2>
+            <section className="card p-5">
+              <h2 className="mb-1 text-base font-extrabold tracking-tight">결제 수단</h2>
               <p className="mb-3 text-xs text-gray-500">연구용 모의 결제입니다. 실제로 돈이 나가지 않으며 카드 정보도 받지 않습니다.</p>
               <div className="grid grid-cols-2 gap-2">
                 {PAYMENT_METHODS.map(([k, label], i) => (
@@ -237,7 +246,7 @@ export default async function CheckoutPage({ searchParams }: PageProps<"/checkou
 
           {/* 결제 금액 */}
           <aside className="mt-4 md:sticky md:top-40 md:mt-0 md:w-80">
-            <div className="rounded-3xl bg-white p-5 text-sm">
+            <div className="card p-5 text-sm">
               <p className="mb-3 font-bold">결제 금액</p>
               <dl className="space-y-2">
                 <div className="flex justify-between"><dt className="text-gray-500">상품금액</dt><dd>{num(co.listAmount)}원</dd></div>
@@ -248,7 +257,7 @@ export default async function CheckoutPage({ searchParams }: PageProps<"/checkou
               </dl>
               <div className="mt-4 flex items-baseline justify-between border-t border-gray-200 pt-4">
                 <span className="font-bold">최종 결제금액</span>
-                <span className="text-xl font-extrabold text-brand-700">{num(co.payAmount)}원</span>
+                <span className="price text-xl text-brand-600">{num(co.payAmount)}원</span>
               </div>
               {/* 고객이 본 금액. 주문 순간 금액이 달라졌으면(특가 소진·가격 변경) 주문을 막고 다시 확인하게 한다 */}
               <input type="hidden" name="expectedAmount" value={co.payAmount} />

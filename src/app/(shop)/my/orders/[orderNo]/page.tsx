@@ -48,19 +48,19 @@ export default async function OrderDetailPage({ params }: PageProps<"/my/orders/
         <MyNav active="orders" />
         <section className="min-w-0 flex-1 space-y-4 text-sm">
           <div>
-            <h1 className="text-xl font-bold">주문 상세</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight">주문 상세</h1>
             <p className="mt-1 text-gray-500">
               <span>{fmtDateTime(o.ordered_at)}</span> 주문 · 주문번호 <span className="font-mono">{o.order_no}</span>
-              {o.subscription_id != null && <Link href="/my/subscriptions" className="badge ml-1 bg-emerald-50 text-emerald-700">정기배송 주문</Link>}
-              {g && <span className="badge ml-1 bg-rose-50 text-rose-700">🎁 선물</span>}
+              {o.subscription_id != null && <Link href="/my/subscriptions" className="badge ml-1 bg-fresh/10 text-fresh">정기배송 주문</Link>}
+              {g && <span className="badge ml-1 bg-brand-50 text-brand-700">🎁 선물</span>}
             </p>
           </div>
 
           {/* 선물: 받는 분 배송지 입력 대기 */}
           {g && g.status === "WAITING" && giftWaiting && (
-            <div className="rounded-lg border border-rose-200 bg-rose-50 p-4">
-              <p className="font-bold text-rose-800">받는 분이 배송지를 입력하면 출고돼요</p>
-              <p className="mt-1 text-xs text-rose-700">
+            <div className="rounded-lg border border-brand-200 bg-brand-50 p-4">
+              <p className="font-bold text-brand-800">받는 분이 배송지를 입력하면 출고돼요</p>
+              <p className="mt-1 text-xs text-brand-700">
                 {g.recipient_name}님({maskedGiftPhone(g.recipient_phone)})께 문자로 링크를 보냈다고 가정해요 (모의). {fmtDateTime(g.expires_at)}까지 입력하지 않으면 자동으로 취소·환불돼요
               </p>
               <div className="mt-3 flex gap-2">
@@ -71,11 +71,11 @@ export default async function OrderDetailPage({ params }: PageProps<"/my/orders/
           )}
 
           {/* 배송 진행 단계 */}
-          <div className="rounded-lg border border-gray-200 p-5">
+          <div className="card p-5">
             <p className={`text-lg font-bold ${s < 0 ? "text-gray-400" : "text-arrival"}`}>
               <span>{statusLabel(o.status)}</span>
               {s >= 1 && s < 5 && !giftWaiting && <span className="text-base font-semibold"> · {fmtDay(o.items[0]?.promised_date)} 도착 예정</span>}
-              {giftWaiting && s >= 1 && <span className="text-base font-semibold text-rose-700"> · 선물 배송지 입력 대기</span>}
+              {giftWaiting && s >= 1 && <span className="text-base font-semibold text-brand-700"> · 선물 배송지 입력 대기</span>}
             </p>
             {s >= 1 && (
               <ol className="mt-4 grid grid-cols-5 gap-1 text-center text-xs">
@@ -102,7 +102,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/my/orders/
                 const is = step(i.status);
                 return (
                   <li key={i.id} className="flex gap-3 px-4 py-3">
-                    <Link href={`/products/${i.product_id}`} className="h-16 w-16 shrink-0 overflow-hidden rounded bg-gray-100">
+                    <Link href={`/products/${i.product_id}`} className="h-16 w-16 shrink-0 overflow-hidden rounded-md bg-gray-100">
                       <img src={i.image_url ?? ""} alt="" className="h-full w-full object-cover" />
                     </Link>
                     <div className="min-w-0 flex-1">
@@ -121,22 +121,22 @@ export default async function OrderDetailPage({ params }: PageProps<"/my/orders/
                       </p>
                       <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
                         {(i.status === "PAID" || i.status === "PREPARING") && (
-                          <Link href={`/my/orders/${o.order_no}/claim?type=CANCEL&item=${i.id}`} className="rounded border border-gray-300 px-2 py-1 hover:bg-gray-50">주문 취소</Link>
+                          <Link href={`/my/orders/${o.order_no}/claim?type=CANCEL&item=${i.id}`} className="rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-50">주문 취소</Link>
                         )}
                         {(i.status === "DELIVERED" || i.status === "CONFIRMED") && (
-                          <Link href={`/my/reviews/new?orderItem=${i.id}`} className="rounded border border-brand-600 px-2 py-1 text-brand-700 hover:bg-brand-50">리뷰 쓰기</Link>
+                          <Link href={`/my/reviews/new?orderItem=${i.id}`} className="rounded-md border border-brand-600 px-2 py-1 text-brand-700 hover:bg-brand-50">리뷰 쓰기</Link>
                         )}
                         {i.status === "DELIVERED" && i.delivery_type !== "FRESH" && (
                           <>
-                            <Link href={`/my/orders/${o.order_no}/claim?type=RETURN&item=${i.id}`} className="rounded border border-gray-300 px-2 py-1 hover:bg-gray-50">반품 신청</Link>
+                            <Link href={`/my/orders/${o.order_no}/claim?type=RETURN&item=${i.id}`} className="rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-50">반품 신청</Link>
                             {i.option_text && (
-                              <Link href={`/my/orders/${o.order_no}/claim?type=EXCHANGE&item=${i.id}`} className="rounded border border-gray-300 px-2 py-1 hover:bg-gray-50">교환 신청</Link>
+                              <Link href={`/my/orders/${o.order_no}/claim?type=EXCHANGE&item=${i.id}`} className="rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-50">교환 신청</Link>
                             )}
                           </>
                         )}
                       </div>
                     </div>
-                    <b className="shrink-0">{num(i.line_amount)}원</b>
+                    <b className="price shrink-0">{num(i.line_amount)}원</b>
                   </li>
                 );
               })}
@@ -155,15 +155,15 @@ export default async function OrderDetailPage({ params }: PageProps<"/my/orders/
 
           <div className="grid gap-4 md:grid-cols-2">
             {/* 배송지 */}
-            <div className="rounded-lg border border-gray-200 p-4">
+            <div className="card p-4">
               <p className="mb-2 font-bold">
-                받는 사람 {g && <span className="text-xs font-normal text-rose-700">· 선물 {GIFT_STATUS_LABEL[g.status]}</span>}
+                받는 사람 {g && <span className="text-xs font-normal text-brand-700">· 선물 {GIFT_STATUS_LABEL[g.status]}</span>}
               </p>
               {g ? (
                 <>
                   <p>{g.recipient_name} · {maskedGiftPhone(g.recipient_phone)}</p>
                   {giftWaiting ? <p className="text-gray-500">받는 분이 배송지를 입력하기 전이에요</p> : <p className="text-gray-600">받는 분이 입력한 주소로 보내요 (보내는 분께는 주소를 보여 주지 않아요)</p>}
-                  {g.message && <p className="mt-1 rounded bg-gray-50 px-2 py-1 text-xs text-gray-600">“{g.message}”</p>}
+                  {g.message && <p className="mt-1 rounded-md bg-gray-50 px-2 py-1 text-xs text-gray-600">“{g.message}”</p>}
                 </>
               ) : (
                 <>
@@ -177,7 +177,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/my/orders/
               )}
             </div>
             {/* 결제 */}
-            <div className="rounded-lg border border-gray-200 p-4">
+            <div className="card p-4">
               <p className="mb-2 font-bold">결제 정보 <span className="text-xs font-normal text-gray-400">(모의 결제)</span></p>
               <dl className="space-y-1">
                 <div className="flex justify-between"><dt className="text-gray-500">상품금액</dt><dd>{num(o.total_product_amount)}원</dd></div>
@@ -191,7 +191,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/my/orders/
                   <div className="flex justify-between"><dt className="text-gray-500">양팡캐시</dt><dd className="text-sale">-{num(o.cash_used)}원</dd></div>
                 )}
                 <div className="flex justify-between"><dt className="text-gray-500">배송비</dt><dd>{num(o.shipping_fee)}원</dd></div>
-                <div className="flex justify-between border-t border-gray-100 pt-1 font-bold"><dt>결제금액</dt><dd>{num(o.paid_amount)}원</dd></div>
+                <div className="flex items-baseline justify-between border-t border-gray-100 pt-2 font-bold"><dt>결제금액</dt><dd className="price text-lg text-brand-600">{num(o.paid_amount)}원</dd></div>
                 {d.payment && (
                   <div className="flex justify-between text-xs text-gray-500"><dt>결제수단</dt><dd>{methodLabel(d.payment.method)}</dd></div>
                 )}
@@ -200,19 +200,19 @@ export default async function OrderDetailPage({ params }: PageProps<"/my/orders/
           </div>
 
           {o.install_date && (
-            <p className="rounded-lg border border-gray-200 px-4 py-3 text-xs text-gray-600">
+            <p className="card px-4 py-3 text-xs text-gray-600">
               🔧 방문 설치일 <b>{fmtDay(o.install_date)}</b> · 기사님이 방문해 조립·설치해요 (모의)
             </p>
           )}
           {o.customs_code && (
-            <p className="rounded-lg border border-gray-200 px-4 py-3 text-xs text-gray-600">
+            <p className="card px-4 py-3 text-xs text-gray-600">
               🌏 개인통관고유부호 <b className="font-mono">{maskCustomsCode(o.customs_code)}</b> · 해외 배송 상품은 통관 후 국내 배송돼요 (모의)
             </p>
           )}
 
           {/* 비즈: 세금계산서 (모의) */}
           {me.isBiz && (
-            <div className="rounded-lg border border-gray-200 p-4">
+            <div className="card p-4">
               <p className="mb-2 font-bold">세금계산서 <span className="text-xs font-normal text-gray-400">(비즈 회원 · 모의 발행)</span></p>
               {tax ? (
                 <dl className="space-y-1 text-xs">
@@ -236,7 +236,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/my/orders/
           )}
 
           {/* 상태 변경 이력 */}
-          <details className="rounded-lg border border-gray-200 p-4">
+          <details className="card p-4">
             <summary className="cursor-pointer font-bold">처리 이력</summary>
             <ul className="mt-3 space-y-1 text-xs text-gray-600">
               {d.events.map((e) => (

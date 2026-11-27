@@ -37,11 +37,11 @@ export function OpenChatButton() {
         const d = document.getElementById("chat-widget") as HTMLDetailsElement | null;
         if (d) d.open = true;
       }}
-      className="rounded-2xl bg-violet-50 p-4 text-left hover:ring-2 hover:ring-violet-200"
+      className="rounded-2xl bg-sea-50 p-4 text-left hover:ring-2 hover:ring-sea-200"
     >
       <p className="text-xl">✨</p>
-      <p className="mt-1 font-bold text-violet-900">AI 쇼핑 도우미</p>
-      <p className="text-xs text-violet-700">바로 답해요 · 틀릴 수 있어요</p>
+      <p className="mt-1 font-bold text-sea-900">AI 쇼핑 도우미</p>
+      <p className="text-xs text-sea-600">바로 답해요 · 틀릴 수 있어요</p>
     </button>
   );
 }

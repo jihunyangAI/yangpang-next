@@ -8,6 +8,7 @@ import { ProductCard } from "./ProductCard";
 import { FolderSelect } from "./client/MyClient";
 import { ReorderButton } from "./client/ReorderButton";
 import { clearRecentAction, createFolderAction, deleteFolderAction } from "@/app/actions/history";
+import { EmptyState } from "@/components/EmptyState";
 
 type Props = {
   mode: "wishlist" | "recent" | "frequent";
@@ -49,7 +50,7 @@ export function WishlistView({ mode, adultVerified, cards = [], folders = [], fo
                 ))}
                 <details className="relative shrink-0">
                   <summary className="cursor-pointer list-none rounded-full border border-dashed border-gray-300 px-3 py-1.5 text-gray-500">+ 폴더</summary>
-                  <form action={createFolderAction} className="absolute left-0 z-10 mt-1 flex gap-1 rounded-md border border-gray-200 bg-white p-2 shadow">
+                  <form action={createFolderAction} className="absolute left-0 z-10 mt-1 flex gap-1 rounded-lg border border-gray-200 bg-white p-2 shadow">
                     <input name="name" required maxLength={30} placeholder="예: 캠핑 준비" className="input h-8 w-36" />
                     <button className="btn-primary h-8 px-3">만들기</button>
                   </form>
@@ -82,16 +83,16 @@ export function WishlistView({ mode, adultVerified, cards = [], folders = [], fo
             </div>
           )}
           {mode !== "frequent" && cards.length === 0 && (
-            <p className="rounded-lg bg-gray-50 p-10 text-center text-gray-500">
+            <EmptyState icon={mode === "wishlist" ? "heart" : "search"} action={{ href: "/", label: "상품 둘러보기" }}>
               {mode === "wishlist" ? "찜한 상품이 없어요. 상품 상세의 ♡를 눌러 보세요" : "최근 본 상품이 없어요"}
-            </p>
+            </EmptyState>
           )}
 
           {mode === "frequent" && (
             <ul className="space-y-2">
               {items.map((f) => (
-                <li key={f.card.productId} className="flex items-center gap-3 rounded-lg border border-gray-200 p-3">
-                  <Link href={`/products/${f.card.productId}`} className="h-16 w-16 shrink-0 overflow-hidden rounded bg-gray-100">
+                <li key={f.card.productId} className="flex items-center gap-3 card p-3">
+                  <Link href={`/products/${f.card.productId}`} className="h-16 w-16 shrink-0 overflow-hidden rounded-md bg-gray-100">
                     <img src={f.card.imageUrl} alt="" className="h-full w-full object-cover" />
                   </Link>
                   <div className="min-w-0 flex-1">
@@ -104,7 +105,7 @@ export function WishlistView({ mode, adultVerified, cards = [], folders = [], fo
             </ul>
           )}
           {mode === "frequent" && items.length === 0 && (
-            <p className="rounded-lg bg-gray-50 p-10 text-center text-gray-500">아직 구매한 상품이 없어요</p>
+            <EmptyState action={{ href: "/", label: "상품 둘러보기" }}>아직 구매한 상품이 없어요</EmptyState>
           )}
         </section>
       </div>

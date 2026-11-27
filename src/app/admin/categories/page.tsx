@@ -36,17 +36,17 @@ export default async function AdminCategoriesPage() {
   const roots = await categoryRoots();
   return (
     <main className="max-w-3xl">
-      <h1 className="mb-1 text-xl font-bold">카테고리</h1>
+      <h1 className="mb-1 text-2xl font-extrabold tracking-tight">카테고리</h1>
       <p className="mb-4 text-xs text-gray-500">하위 추가는 상품이 없는 카테고리에서만 됩니다. 바꾼 내용은 쇼핑몰 메뉴에 바로 반영됩니다.</p>
 
-      <form action={addCategoryAction} className="mb-4 flex gap-2 rounded-lg bg-white p-4">
+      <form action={addCategoryAction} className="mb-4 flex gap-2 card p-4">
         <input name="name" required placeholder="새 대분류 이름" className="input" />
         <button className="btn-primary shrink-0">대분류 추가</button>
       </form>
 
       <div className="space-y-2">
         {roots.map((top) => (
-          <details key={top.id} className="rounded-lg bg-white">
+          <details key={top.id} className="card">
             <summary className="cursor-pointer px-4 py-3 font-bold">
               <span>{top.name}</span> <span className="font-normal text-gray-400">{"#" + top.id}</span>
             </summary>

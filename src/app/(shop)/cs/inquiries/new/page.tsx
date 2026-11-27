@@ -14,8 +14,8 @@ export default async function CsInquiryFormPage({ searchParams }: PageProps<"/cs
     <main className="flex-1">
       <div className="mx-auto w-full max-w-2xl px-4 py-6 text-sm md:py-8">
         <Link href="/cs" className="text-xs text-gray-500 hover:underline">‹ 고객센터</Link>
-        <h1 className="mb-4 mt-1 text-xl font-bold">1:1 문의하기</h1>
-        <form action={askCsAction} className="space-y-4 rounded-3xl bg-white p-5">
+        <h1 className="mb-4 mt-1 text-2xl font-extrabold tracking-tight">1:1 문의하기</h1>
+        <form action={askCsAction} className="space-y-4 card p-5">
           <label className="block">
             <span className="mb-1 block font-semibold">문의 유형</span>
             <select name="category" required className="input">

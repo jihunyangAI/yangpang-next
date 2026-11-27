@@ -50,13 +50,13 @@ export default async function NewSubscriptionPage({ searchParams }: PageProps<"/
   return (
     <main className="flex-1 py-6 md:py-10">
       <div className="mx-auto w-full max-w-xl px-4 text-sm">
-        <h1 className="mb-4 text-xl font-bold">정기배송 신청</h1>
+        <h1 className="mb-4 text-2xl font-extrabold tracking-tight">정기배송 신청</h1>
         <form action={subscribeAction} className="space-y-4">
           <input type="hidden" name="vendorItemId" value={vi.id} />
 
-          <section className="rounded-3xl bg-white p-5">
+          <section className="card p-5">
             <div className="flex gap-3">
-              <img src={productImage(vi.productId, 1, vi.categoryName)} alt="" className="h-16 w-16 rounded object-cover" />
+              <img src={productImage(vi.productId, 1, vi.categoryName)} alt="" className="h-16 w-16 rounded-md object-cover" />
               <div className="min-w-0">
                 <p className="line-clamp-2 font-semibold">{vi.productName}</p>
                 <p className="text-xs text-gray-500">{optionTextWithCondition(vi) ?? "기본"}</p>
@@ -88,21 +88,21 @@ export default async function NewSubscriptionPage({ searchParams }: PageProps<"/
             <p className="mt-2 text-xs text-gray-500">가격은 회차를 주문하는 날의 판매가로 다시 계산해요. 쿠폰·양팡캐시는 쓰지 않아요.</p>
           </section>
 
-          <section className="rounded-3xl bg-white p-5">
-            <h2 className="mb-3 font-bold">배송지</h2>
+          <section className="card p-5">
+            <h2 className="mb-3 font-extrabold tracking-tight">배송지</h2>
             {addresses.length === 0 && (
-              <div className="rounded-md bg-gray-50 p-4 text-center">
+              <div className="rounded-lg bg-gray-50 p-4 text-center">
                 <p className="text-gray-600">등록된 배송지가 없어요.</p>
                 <Link href="/my/addresses/new" className="btn-primary mt-3">배송지 추가하기</Link>
               </div>
             )}
             <div className="space-y-2">
               {addresses.map((a, i) => (
-                <label key={a.id} className="flex cursor-pointer gap-3 rounded-md border border-gray-200 p-3 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
+                <label key={a.id} className="flex cursor-pointer gap-3 rounded-lg border border-gray-200 p-3 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
                   <input type="radio" name="addressId" value={a.id} defaultChecked={i === 0} className="mt-1 accent-brand-600" />
                   <span className="min-w-0">
                     <b>{a.recipient}</b>
-                    {a.isDefault && <span className="ml-1 rounded bg-brand-100 px-1.5 text-xs text-brand-700">기본</span>}
+                    {a.isDefault && <span className="ml-1 rounded-md bg-brand-100 px-1.5 text-xs text-brand-700">기본</span>}
                     <span className="block text-gray-600">{a.address1 + " " + (a.address2 ?? "")}</span>
                   </span>
                 </label>
@@ -111,20 +111,20 @@ export default async function NewSubscriptionPage({ searchParams }: PageProps<"/
           </section>
 
           {vi.deliveryType === "GLOBAL" && (
-            <section className="rounded-3xl bg-white p-5">
-              <h2 className="mb-1 font-bold">🌏 개인통관고유부호</h2>
+            <section className="card p-5">
+              <h2 className="mb-1 font-extrabold tracking-tight">🌏 개인통관고유부호</h2>
               <p className="mb-3 text-xs text-gray-500">양팡직구 상품이라 필요해요. 회차마다 이 번호로 주문해요 (가짜 번호, 형식만 확인).</p>
               <input name="customsCode" required maxLength={15} pattern="[Pp][0-9]{12}" className="input font-mono" placeholder="P123456789012"
                 defaultValue={m?.customs_code ?? ""} aria-label="개인통관고유부호" />
             </section>
           )}
 
-          <section className="rounded-3xl bg-white p-5">
-            <h2 className="mb-1 font-bold">자동 결제수단 <span className="text-xs font-normal text-gray-400">(모의)</span></h2>
+          <section className="card p-5">
+            <h2 className="mb-1 font-extrabold tracking-tight">자동 결제수단 <span className="text-xs font-normal text-gray-400">(모의)</span></h2>
             <p className="mb-3 text-xs text-gray-500">회차마다 이 수단으로 자동 결제했다고 가정해요. 실제로 돈이 나가지 않아요. 무통장입금은 쓸 수 없어요.</p>
             <div className="grid grid-cols-3 gap-2">
               {METHODS.map(([k, label], i) => (
-                <label key={k} className="flex cursor-pointer items-center gap-2 rounded-md border border-gray-200 p-3 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
+                <label key={k} className="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 p-3 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
                   <input type="radio" name="method" value={k} defaultChecked={i === 0} className="accent-brand-600" />
                   <span>{label}</span>
                 </label>
@@ -132,7 +132,7 @@ export default async function NewSubscriptionPage({ searchParams }: PageProps<"/
             </div>
           </section>
 
-          <section className="rounded-3xl bg-white p-5 text-xs text-gray-600">
+          <section className="card p-5 text-xs text-gray-600">
             <ul className="list-disc space-y-1 pl-4">
               <li>
                 신청하면 첫 회차를 바로 주문·결제해요. <b>{dayText(pv.firstArrival, t)}</b>쯤 도착하고, 이후에는 <b>{pv.cycleWeeks + "주"}</b>마다 배송 예정일 이틀 전에 자동으로 주문해요.

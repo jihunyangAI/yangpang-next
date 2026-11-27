@@ -23,7 +23,7 @@ export function SelectAll({ checked, count }: { checked: boolean; count: number 
 export function DeleteSelected() {
   const { go } = useCart();
   return (
-    <button type="button" className="rounded-full bg-white px-3.5 py-1.5 text-xs text-gray-700 ring-1 ring-gray-200 hover:ring-gray-300"
+    <button type="button" className="rounded-lg bg-white px-3.5 py-1.5 text-xs text-gray-700 ring-1 ring-gray-200 hover:ring-gray-300"
       onClick={() => confirm("선택한 상품을 삭제할까요?") && go(() => cartDeleteSelected())}>
       선택삭제
     </button>
@@ -41,7 +41,7 @@ export function LineCheck({ id, checked }: { id: number; checked: boolean }) {
 export function LineQty({ id, quantity, max }: { id: number; quantity: number; max: number }) {
   const { go, pending } = useCart();
   return (
-    <div className="flex h-9 items-center rounded-full border border-gray-200 bg-white text-sm">
+    <div className="flex h-9 items-center rounded-lg border border-gray-200 bg-white text-sm">
       <button type="button" className="h-full w-8 text-gray-600 disabled:text-gray-300" disabled={pending || quantity <= 1} aria-label="수량 줄이기"
         onClick={() => go(() => cartQuantity(id, quantity - 1))}>−</button>
       <span className="w-7 text-center font-bold leading-9">{quantity}</span>

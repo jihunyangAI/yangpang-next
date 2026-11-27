@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/Logo";
+import { AuthFrame } from "@/components/AuthFrame";
 import { loginAction } from "@/app/actions/auth";
 
 export const metadata = { title: "로그인 - YangPang" };
@@ -18,16 +18,11 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const sp = await searchParams;
   const cont = typeof sp.continue === "string" ? sp.continue : null;
   return (
-    <main className="flex-1 py-10">
-      <div className="mx-auto w-full max-w-sm px-4">
-        <h1 className="mb-6 text-center text-3xl">
-          <Logo /> <span className="align-middle text-xl font-black text-gray-800">로그인</span>
-        </h1>
+    <AuthFrame title="로그인">
 
-        {sp.error !== undefined && <div className="mb-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">이메일 또는 비밀번호가 맞지 않습니다.</div>}
-        {sp.logout !== undefined && <div className="mb-4 rounded-md bg-gray-100 px-3 py-2 text-sm text-gray-700">로그아웃되었습니다.</div>}
-
-        <form action={loginAction} className="space-y-3 rounded-lg border border-gray-200 bg-white p-5">
+        <form action={loginAction} className="card space-y-3 p-6">
+          {sp.error !== undefined && <div className="rounded-lg bg-brand-50 px-3 py-2.5 text-sm font-medium text-brand-700">이메일 또는 비밀번호가 맞지 않습니다.</div>}
+          {sp.logout !== undefined && <div className="rounded-lg bg-gray-100 px-3 py-2.5 text-sm text-gray-700">로그아웃되었습니다.</div>}
           {cont && <input type="hidden" name="continue" value={cont} />}
           <label className="block">
             <span className="sr-only">이메일</span>
@@ -49,15 +44,15 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
         {/* 테스트 계정 빠른 로그인 (기획서 M-08, 연구용 편의 기능) */}
         {SHOW_TEST_LOGIN && (
-          <section className="mt-6 rounded-lg border border-dashed border-brand-500 bg-brand-50 p-4">
-            <p className="mb-3 text-sm font-bold text-brand-900">테스트 계정으로 바로 로그인</p>
+          <section className="mt-6 rounded-xl border border-dashed border-gray-300 bg-white/60 p-4">
+            <p className="mb-3 flex items-center gap-2 text-sm font-bold text-gray-900"><span className="badge bg-gray-900 text-white">TEST</span>테스트 계정으로 바로 로그인</p>
             <div className="space-y-2">
               {TEST_ACCOUNTS.map((acc) => (
                 <form key={acc.email} action={loginAction}>
                   <input type="hidden" name="email" value={acc.email} />
                   <input type="hidden" name="password" value={TEST_PASSWORD} />
                   {cont && <input type="hidden" name="continue" value={cont} />}
-                  <button type="submit" className="flex w-full items-center justify-between rounded-3xl bg-white px-3 py-2 text-left text-sm shadow-sm hover:ring-2 hover:ring-brand-500">
+                  <button type="submit" className="flex w-full items-center justify-between card bg-white px-3.5 py-2.5 text-left text-sm transition-colors hover:border-brand-600">
                     <span>
                       <b>{acc.label}</b>
                       <span className="block text-xs text-gray-500">{acc.email}</span>
@@ -72,7 +67,6 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
             </p>
           </section>
         )}
-      </div>
-    </main>
+    </AuthFrame>
   );
 }

@@ -18,28 +18,28 @@ export default async function AdminClaimsPage({ searchParams }: PageProps<"/admi
   return (
     <main>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-bold">
+        <h1 className="text-2xl font-extrabold tracking-tight">
           취소·반품·교환 <span className="text-base font-normal text-gray-500">{r.total}건</span>
         </h1>
         <div className="flex gap-2 text-sm">
-          <Link href="/admin/claims" className={`rounded px-3 py-1.5 ${!all ? "bg-gray-900 text-white" : "bg-white"}`}>
+          <Link href="/admin/claims" className={`rounded-full px-3 py-1.5 ${!all ? "bg-gray-900 font-semibold text-white" : "bg-white ring-1 ring-gray-200 hover:ring-gray-300"}`}>
             진행 중
           </Link>
-          <Link href="/admin/claims?all=true" className={`rounded px-3 py-1.5 ${all ? "bg-gray-900 text-white" : "bg-white"}`}>
+          <Link href="/admin/claims?all=true" className={`rounded-full px-3 py-1.5 ${all ? "bg-gray-900 font-semibold text-white" : "bg-white ring-1 ring-gray-200 hover:ring-gray-300"}`}>
             전체
           </Link>
         </div>
       </div>
-      <div className="overflow-x-auto rounded-lg bg-white">
+      <div className="card overflow-x-auto">
         <table className="w-full min-w-[860px] text-left">
-          <thead className="border-b border-gray-200 bg-gray-50 text-xs text-gray-500">
+          <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-500">
             <tr>
               <th className="px-4 py-2">신청번호</th>
               <th className="px-4 py-2">유형</th>
               <th className="px-4 py-2">주문</th>
               <th className="px-4 py-2">상품</th>
               <th className="px-4 py-2">사유</th>
-              <th className="px-4 py-2 text-right">환불</th>
+              <th className="px-4 py-2 text-right tabular-nums">환불</th>
               <th className="px-4 py-2">상태</th>
               <th></th>
             </tr>
@@ -56,11 +56,11 @@ export default async function AdminClaimsPage({ searchParams }: PageProps<"/admi
                 </td>
                 <td className="max-w-[220px] truncate px-4 py-2">{(c.products[0] ?? "") + (c.products.length > 1 ? ` 외 ${c.products.length - 1}` : "")}</td>
                 <td className="px-4 py-2">{`${reasonLabel(c.reason_code)} (${c.fault === "SELLER" ? "판매자" : "고객"})`}</td>
-                <td className="px-4 py-2 text-right">{num(c.refund_amount)}</td>
+                <td className="px-4 py-2 text-right tabular-nums">{num(c.refund_amount)}</td>
                 <td className="px-4 py-2">
-                  <span className="badge bg-brand-50 text-brand-700">{CLAIM_STATUS_LABEL[c.status] ?? c.status}</span>
+                  <span className="badge bg-sea-50 text-sea-700">{CLAIM_STATUS_LABEL[c.status] ?? c.status}</span>
                 </td>
-                <td className="px-4 py-2 text-right">
+                <td className="px-4 py-2 text-right tabular-nums">
                   {c.claim_type !== "CANCEL" && ONGOING_CLAIM.includes(c.status) && (
                     <form action={advanceClaimAction.bind(null, c.claim_no)}>
                       <button className="text-xs text-brand-700 hover:underline">다음 단계 ›</button>

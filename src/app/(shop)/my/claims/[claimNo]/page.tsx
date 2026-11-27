@@ -29,14 +29,14 @@ export default async function ClaimDetailPage({ params }: PageProps<"/my/claims/
         <MyNav active="claims" />
         <section className="min-w-0 max-w-2xl flex-1 space-y-4 text-sm">
           <div>
-            <h1 className="text-xl font-bold">{CLAIM_TYPE_LABEL[c.claim_type] + " 상세"}</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight">{CLAIM_TYPE_LABEL[c.claim_type] + " 상세"}</h1>
             <p className="mt-1 text-gray-500">
               신청번호 <span className="font-mono">{c.claim_no}</span> · <span>{fmtDateTime(c.requested_at)}</span> · 주문{" "}
               <Link href={`/my/orders/${d.orderNo}`} className="font-mono text-brand-700 underline">{d.orderNo}</Link>
             </p>
           </div>
 
-          <div className="rounded-lg border border-gray-200 p-5">
+          <div className="card p-5">
             <p className={`text-lg font-bold ${c.status === "COMPLETED" ? "text-gray-900" : "text-arrival"}`}>{CLAIM_STATUS_LABEL[c.status]}</p>
             {c.claim_type !== "CANCEL" && c.status !== "WITHDRAWN" && c.status !== "REJECTED" && (
               <ol className="mt-4 grid grid-cols-4 gap-1 text-center text-xs">
@@ -69,7 +69,7 @@ export default async function ClaimDetailPage({ params }: PageProps<"/my/claims/
             <ul className="divide-y divide-gray-100">
               {d.items.map((ci) => (
                 <li key={ci.id} className="flex items-center gap-3 px-4 py-3">
-                  <img src={ci.image_url ?? ""} alt="" className="h-12 w-12 rounded object-cover" />
+                  <img src={ci.image_url ?? ""} alt="" className="h-12 w-12 rounded-md object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-1">{ci.product_name}</p>
                     <p className="text-xs text-gray-500">{(ci.option_text ?? "단일 상품") + " · " + ci.quantity + "개"}</p>
@@ -80,7 +80,7 @@ export default async function ClaimDetailPage({ params }: PageProps<"/my/claims/
             </ul>
           </div>
 
-          <div className="rounded-lg border border-gray-200 p-4">
+          <div className="card p-4">
             <dl className="space-y-1">
               <div className="flex justify-between"><dt className="text-gray-500">사유</dt><dd>{reasonLabel(c.reason_code)}</dd></div>
               {c.reason_detail != null && (

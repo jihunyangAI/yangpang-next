@@ -33,7 +33,7 @@ export function SellerProductForm({ leaves }: { leaves: { id: number; path: stri
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5 rounded-lg bg-white p-6">
+    <form onSubmit={onSubmit} className="space-y-5 card p-6">
       <label className="block">
         <span className="mb-1 block font-semibold">카테고리 (소분류)</span>
         <select name="categoryId" className="input" onChange={onCategory} defaultValue="">
@@ -47,7 +47,7 @@ export function SellerProductForm({ leaves }: { leaves: { id: number; path: stri
       </label>
 
       {/* 카테고리 속성 입력칸 */}
-      <fieldset id="attributes" className="rounded-md border border-gray-200 p-4">
+      <fieldset id="attributes" className="rounded-lg border border-gray-200 p-4">
         <legend className="px-1 font-semibold">카테고리 속성</legend>
         {(attributes == null || attributes.length === 0) && <p className="text-xs text-gray-400">카테고리를 고르면 입력해야 할 속성이 나타나요</p>}
         {attributes != null && (
@@ -92,7 +92,7 @@ export function SellerProductForm({ leaves }: { leaves: { id: number; path: stri
         <span className="mb-1 block font-semibold">상품 설명</span>
         <textarea name="description" rows={3} className="input" />
       </label>
-      <fieldset className="rounded-md border border-gray-200 p-4">
+      <fieldset className="rounded-lg border border-gray-200 p-4">
         <legend className="px-1 font-semibold">
           옵션 <span className="font-normal text-gray-400">(비우면 단일 상품)</span>
         </legend>
@@ -117,7 +117,7 @@ export function SellerProductForm({ leaves }: { leaves: { id: number; path: stri
           <input name="stock" type="number" min={0} defaultValue={50} className="input" />
         </label>
       </div>
-      <button type="submit" disabled={pending} className="btn-primary w-full bg-indigo-700 hover:bg-indigo-800">
+      <button type="submit" disabled={pending} className="btn-primary w-full bg-sea-600 hover:bg-sea-700">
         등록하기
       </button>
     </form>

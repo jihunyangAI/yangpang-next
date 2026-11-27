@@ -25,7 +25,7 @@ export default async function AdminFaqPage() {
   return (
     <main className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold">
+        <h1 className="text-2xl font-extrabold tracking-tight">
           FAQ 관리 <span className="text-base font-normal text-gray-500">{faqs.length}개</span>
         </h1>
         <Link href="/admin/cs" className="text-sm text-gray-500 hover:underline">
@@ -33,7 +33,7 @@ export default async function AdminFaqPage() {
         </Link>
       </div>
 
-      <details className="rounded-lg bg-white p-4 text-sm">
+      <details className="card p-4 text-sm">
         <summary className="cursor-pointer font-bold">새 FAQ 추가</summary>
         <form action={saveFaqAction} className="mt-3 grid gap-2">
           <div className="flex gap-2">
@@ -47,7 +47,7 @@ export default async function AdminFaqPage() {
       </details>
 
       {faqs.map((f) => (
-        <details key={f.id} className="rounded-lg bg-white p-4 text-sm">
+        <details key={f.id} className="card p-4 text-sm">
           <summary className="cursor-pointer">
             <span className="badge mr-1 bg-gray-100 text-gray-600">{csCategoryLabel(f.category)}</span>
             <b>{f.question}</b> <span className="text-xs text-gray-400">· 본 수 {f.view_count}</span>
@@ -65,7 +65,7 @@ export default async function AdminFaqPage() {
             </div>
           </form>
           <form action={deleteFaqAction.bind(null, f.id)} className="mt-2">
-            <button className="text-xs text-rose-600 hover:underline">이 FAQ 지우기</button>
+            <button className="text-xs text-brand-600 hover:underline">이 FAQ 지우기</button>
           </form>
         </details>
       ))}

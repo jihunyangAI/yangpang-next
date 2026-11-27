@@ -44,7 +44,7 @@ export function ImageUpload() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-3xl bg-white p-5">
+    <form onSubmit={onSubmit} className="rounded-xl bg-white p-5">
       <p className="font-bold">사진 올리기</p>
       <p className="mt-1 text-xs text-gray-500">PNG·JPG·GIF, 5MB까지</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">

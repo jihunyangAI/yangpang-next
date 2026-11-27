@@ -33,13 +33,13 @@ export default async function MySubscriptionsPage() {
       <div className="container-page py-4 md:flex md:gap-10 md:py-8">
         <MyNav active="subscriptions" />
         <section className="min-w-0 flex-1 text-sm">
-          <h1 className="text-xl font-bold">정기배송</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">정기배송</h1>
           <p className="mb-4 mt-1 text-xs text-gray-500">
             {"상품 금액 " + p.SUBSCRIPTION_DISCOUNT_PERCENT + "% 할인 · 배송 예정일 이틀 전에 자동으로 주문하고 등록한 수단으로 결제해요 (모의 결제, 실제 청구 없음)"}
           </p>
 
           {rows.length === 0 && (
-            <div className="rounded-lg border border-gray-200 px-4 py-12 text-center text-gray-500">
+            <div className="card px-4 py-12 text-center text-gray-500">
               <p>정기배송 중인 상품이 없어요.</p>
               <p className="mt-1 text-xs">식품·생활용품·뷰티·유아동·반려동물·건강식품 상품 상세에서 &quot;정기배송&quot;을 고를 수 있어요.</p>
             </div>
@@ -49,12 +49,12 @@ export default async function MySubscriptionsPage() {
             {rows.map((s) => (
               <li key={s.id} className={`rounded-lg border bg-white p-4 ${s.active ? "border-gray-200" : "border-gray-100 opacity-60"}`}>
                 <div className="flex gap-3">
-                  <Link href={`/products/${s.productId}`} className="h-16 w-16 shrink-0 overflow-hidden rounded bg-gray-100">
+                  <Link href={`/products/${s.productId}`} className="h-16 w-16 shrink-0 overflow-hidden rounded-md bg-gray-100">
                     <img src={s.imageUrl} alt="" className="h-full w-full object-cover" />
                   </Link>
                   <div className="min-w-0 flex-1">
                     <p>
-                      <span className={`badge ${s.active ? "bg-emerald-50 text-emerald-700" : "bg-gray-100 text-gray-500"}`}>{s.active ? s.cycleWeeks + "주마다" : "해지됨"}</span>
+                      <span className={`badge ${s.active ? "bg-fresh/10 text-fresh" : "bg-gray-100 text-gray-500"}`}>{s.active ? s.cycleWeeks + "주마다" : "해지됨"}</span>
                       <Link href={`/products/${s.productId}`} className="ml-1 font-semibold hover:underline">{s.productName}</Link>
                     </p>
                     <p className="mt-0.5 text-xs text-gray-500">
@@ -66,14 +66,14 @@ export default async function MySubscriptionsPage() {
                     ) : (
                       <p className="mt-1 text-xs text-gray-500">{fmtDate(canceledAt.get(s.id) ?? null) + " 해지"}</p>
                     )}
-                    {s.active && s.soldOut && <p className="mt-1 text-xs font-bold text-rose-600">지금 품절이에요. 주문일까지 재입고되지 않으면 그 회차는 건너뛰어요</p>}
-                    {s.lastNote != null && <p className="mt-1 text-xs text-rose-600">{s.lastNote}</p>}
+                    {s.active && s.soldOut && <p className="mt-1 text-xs font-bold text-brand-700">지금 품절이에요. 주문일까지 재입고되지 않으면 그 회차는 건너뛰어요</p>}
+                    {s.lastNote != null && <p className="mt-1 text-xs text-brand-700">{s.lastNote}</p>}
                     <p className="mt-1 text-xs text-gray-400">{"지금까지 " + s.rounds + "회 주문 · 건너뜀 " + s.skipped + "회 · " + s.addressText}</p>
                   </div>
                 </div>
 
                 {s.active && (
-                  <div className="mt-3 grid gap-2 rounded-md bg-gray-50 p-3 text-xs md:grid-cols-2">
+                  <div className="mt-3 grid gap-2 rounded-lg bg-gray-50 p-3 text-xs md:grid-cols-2">
                     <form action={subCycleAction.bind(null, s.id)} className="flex items-center gap-2">
                       <span className="w-14 shrink-0 text-gray-500">주기</span>
                       <select name="cycle" className="input h-8 py-0 text-xs" aria-label="배송 주기" defaultValue={s.cycleWeeks}>
@@ -102,7 +102,7 @@ export default async function MySubscriptionsPage() {
                     </form>
                     <div className="flex gap-2 md:col-span-2">
                       <form action={subSkipAction.bind(null, s.id)}><button className="btn-outline h-8 bg-white px-3 text-xs">이번 회차 건너뛰기</button></form>
-                      <form action={subCancelAction.bind(null, s.id)}><button className="btn-outline h-8 bg-white px-3 text-xs text-rose-600">해지</button></form>
+                      <form action={subCancelAction.bind(null, s.id)}><button className="btn-outline h-8 bg-white px-3 text-xs text-brand-700">해지</button></form>
                     </div>
                   </div>
                 )}

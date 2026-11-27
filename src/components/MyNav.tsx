@@ -28,11 +28,16 @@ const MENU: [string, string, string][] = [
 /** 마이양팡 메뉴 */
 export async function MyNav({ active }: { active: string }) {
   const me = await getMe();
+  // 모바일: 가로 칩, PC: 왼쪽 카드 메뉴 (지금 위치는 레드 글자 + 왼쪽 막대 + 옅은 회색 바탕)
   const cls = (on: boolean) =>
-    `shrink-0 rounded-full border px-3 py-1.5 md:rounded-none md:border-0 md:px-0 md:py-2 ${on ? "border-brand-600 bg-brand-50 font-bold text-brand-700 md:bg-transparent" : "border-gray-200 text-gray-600 hover:text-gray-900"}`;
+    `shrink-0 rounded-full border px-3 py-1.5 transition-colors md:relative md:rounded-lg md:border-0 md:px-3 md:py-2 ${
+      on
+        ? "border-gray-900 bg-gray-900 font-bold text-white md:bg-gray-100 md:text-brand-600 md:before:absolute md:before:inset-y-2 md:before:left-0 md:before:w-[3px] md:before:rounded-full md:before:bg-brand-600"
+        : "border-gray-200 bg-white text-gray-600 hover:text-gray-900 md:bg-transparent md:hover:bg-gray-50"
+    }`;
   return (
-    <nav className="no-scrollbar mb-4 flex gap-2 overflow-x-auto text-sm md:mb-0 md:w-48 md:shrink-0 md:flex-col md:gap-0">
-      <p className="mb-3 hidden text-lg font-bold md:block">마이양팡</p>
+    <nav className="no-scrollbar mb-4 flex gap-2 overflow-x-auto text-sm md:card md:sticky md:top-40 md:mb-0 md:w-52 md:shrink-0 md:flex-col md:gap-0.5 md:self-start md:p-3">
+      <p className="mb-2 hidden px-3 pt-1 text-lg font-extrabold tracking-tight md:block">마이양팡</p>
       {MENU.map(([k, href, label]) => (
         <Link key={k} href={href} className={cls(active === k)}>{label}</Link>
       ))}
@@ -45,10 +50,10 @@ export async function MyNav({ active }: { active: string }) {
 export function OrderCard({ o }: { o: OrderWithItems }) {
   const s = step(o.status);
   return (
-    <div className="rounded-lg border border-gray-200 bg-white">
+    <div className="card overflow-hidden">
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3 text-sm">
-        <span><b>{fmtDate(o.ordered_at)}</b> 주문</span>
-        <Link href={`/my/orders/${o.order_no}`} className="text-brand-700 hover:underline">주문 상세 ›</Link>
+        <span><b className="tabular-nums">{fmtDate(o.ordered_at)}</b> 주문</span>
+        <Link href={`/my/orders/${o.order_no}`} className="font-medium text-gray-600 hover:text-gray-900">주문 상세 ›</Link>
       </div>
       <div className="px-4 py-3">
         <p className={`mb-2 text-sm font-bold ${s < 0 ? "text-gray-400" : s >= 5 ? "text-gray-900" : "text-arrival"}`}>
@@ -58,14 +63,14 @@ export function OrderCard({ o }: { o: OrderWithItems }) {
         <ul className="space-y-2">
           {o.items.slice(0, 2).map((i) => (
             <li key={i.id} className="flex gap-3">
-              <Link href={`/products/${i.product_id}`} className="h-14 w-14 shrink-0 overflow-hidden rounded bg-gray-100">
+              <Link href={`/products/${i.product_id}`} className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-gray-100 ring-1 ring-black/[0.04]">
                 <img src={i.image_url ?? ""} alt="" className="h-full w-full object-cover" />
               </Link>
               <div className="min-w-0 text-sm">
                 <p className="line-clamp-1">{i.product_name}</p>
                 <p className="text-xs text-gray-500">
                   {i.option_text && <span>{i.option_text} · </span>}
-                  <span>{num(i.line_amount)}원 · {i.quantity}개</span>
+                  <span className="tabular-nums">{num(i.line_amount)}원 · {i.quantity}개</span>
                 </p>
               </div>
             </li>
