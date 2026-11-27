@@ -1,13 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { MobileTabBar } from "@/components/client/NavLinks";
 import { ToastProvider } from "@/components/client/Toast";
 import { peekFlash } from "@/lib/flash";
 import { runSimulatorInBackground } from "@/lib/sim/background";
-import { ChatWidget } from "@/components/client/ChatWidget";
-import { aiEnabled } from "@/lib/ai/client";
 
 export const metadata: Metadata = {
   title: "YangPang - 연구용 쇼핑몰 데모",
@@ -39,12 +34,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <span className="md:hidden">연구용 데모 · 판매·결제 없음 · 모든 정보는 가짜</span>
             <span className="hidden md:inline">연구용 데모 서비스입니다 · 실제로 판매하거나 결제하지 않으며 모든 정보는 가짜입니다</span>
           </div>
-          <Header />
+          {/* 쇼핑 화면의 머리말·꼬리말은 (shop)/layout.tsx, 셀러센터·관리자는 각자의 layout */}
           {children}
-          <Footer />
-          <MobileTabBar />
-          {/* AI 쇼핑 도우미 (API 키가 있을 때만) */}
-          {aiEnabled() && <ChatWidget />}
         </ToastProvider>
       </body>
     </html>
