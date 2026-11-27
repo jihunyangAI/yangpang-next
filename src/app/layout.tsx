@@ -6,6 +6,8 @@ import { MobileTabBar } from "@/components/client/NavLinks";
 import { ToastProvider } from "@/components/client/Toast";
 import { peekFlash } from "@/lib/flash";
 import { runSimulatorInBackground } from "@/lib/sim/background";
+import { ChatWidget } from "@/components/client/ChatWidget";
+import { aiEnabled } from "@/lib/ai/client";
 
 export const metadata: Metadata = {
   title: "YangPang - 연구용 쇼핑몰 데모",
@@ -41,6 +43,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Footer />
           <MobileTabBar />
+          {/* AI 쇼핑 도우미 (API 키가 있을 때만) */}
+          {aiEnabled() && <ChatWidget />}
         </ToastProvider>
       </body>
     </html>
