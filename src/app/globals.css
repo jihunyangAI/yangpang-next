@@ -324,3 +324,49 @@ html[data-season="holiday"] .yp-footer .yp-logo .yp-yang { color: #ff6a5e; }
 @media (max-width: 767px) { .yp-valance { height: 22px; background-size: 24px 24px, 100% 10px; background-position: 0 9px, top; } .yp-valance::after { top: 8px; } }
 
 @media (prefers-reduced-motion: reduce) { .yp-curtain { animation: none; } }
+
+/*
+ * ===== 함박눈 (홈 히어로 전용, 2026-11-28 사용자 요청: 눈을 크고 많이) =====
+ * 크기가 다른 눈송이 세 겹이 서로 다른 속도·방향으로 내린다. 가까운 겹은 크고 빠르고 살짝 흐리게(원근감).
+ * 다른 화면의 .yp-snow(은은한 눈)는 그대로.
+ */
+.yp-snow-heavy { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+.yp-snow-heavy i { position: absolute; inset: -100% -10% 0 -10%; display: block; }
+/* 먼 눈: 작고 촘촘, 느리게 */
+.yp-snow-heavy i:nth-child(1) {
+  background-image:
+    radial-gradient(2.5px 2.5px at 12px 20px, #fff 60%, transparent 62%),
+    radial-gradient(2px 2px at 64px 90px, #fff 60%, transparent 62%),
+    radial-gradient(3px 3px at 110px 40px, rgba(255,255,255,.9) 60%, transparent 62%),
+    radial-gradient(2px 2px at 150px 130px, #fff 60%, transparent 62%),
+    radial-gradient(2.5px 2.5px at 36px 150px, rgba(255,255,255,.85) 60%, transparent 62%),
+    radial-gradient(2px 2px at 90px 60px, #fff 60%, transparent 62%),
+    radial-gradient(3px 3px at 130px 100px, #fff 60%, transparent 62%);
+  background-size: 170px 170px; opacity: .75; animation: yp-fall-a 16s linear infinite; }
+/* 중간 눈 */
+.yp-snow-heavy i:nth-child(2) {
+  background-image:
+    radial-gradient(4.5px 4.5px at 30px 40px, #fff 60%, transparent 62%),
+    radial-gradient(3.5px 3.5px at 150px 120px, #fff 60%, transparent 62%),
+    radial-gradient(5px 5px at 230px 30px, rgba(255,255,255,.95) 60%, transparent 62%),
+    radial-gradient(4px 4px at 90px 210px, #fff 60%, transparent 62%),
+    radial-gradient(5px 5px at 200px 160px, rgba(255,255,255,.9) 60%, transparent 62%),
+    radial-gradient(3.5px 3.5px at 20px 120px, #fff 60%, transparent 62%),
+    radial-gradient(4.5px 4.5px at 120px 20px, #fff 60%, transparent 62%);
+  background-size: 260px 260px; opacity: .85; animation: yp-fall-b 11s linear infinite; }
+/* 가까운 함박눈: 크고 빠르게, 살짝 흐림 */
+.yp-snow-heavy i:nth-child(3) {
+  background-image:
+    radial-gradient(8px 8px at 60px 60px, rgba(255,255,255,.95) 55%, transparent 62%),
+    radial-gradient(10px 10px at 260px 200px, rgba(255,255,255,.85) 55%, transparent 62%),
+    radial-gradient(7px 7px at 180px 330px, #fff 55%, transparent 62%),
+    radial-gradient(11px 11px at 330px 40px, rgba(255,255,255,.8) 55%, transparent 62%),
+    radial-gradient(9px 9px at 120px 250px, rgba(255,255,255,.9) 55%, transparent 62%),
+    radial-gradient(8px 8px at 20px 330px, #fff 55%, transparent 62%),
+    radial-gradient(12px 12px at 230px 110px, rgba(255,255,255,.75) 55%, transparent 62%);
+  background-size: 380px 380px; opacity: .8; filter: blur(.6px); animation: yp-fall-c 8s linear infinite; }
+@keyframes yp-fall-a { from { transform: translate(0, 0); } to { transform: translate(-30px, 50%); } }
+@keyframes yp-fall-b { from { transform: translate(0, 0); } to { transform: translate(40px, 50%); } }
+@keyframes yp-fall-c { from { transform: translate(0, 0); } to { transform: translate(-60px, 50%); } }
+@media (max-width: 767px) { .yp-snow-heavy i:nth-child(3) { background-size: 300px 300px; } }
+@media (prefers-reduced-motion: reduce) { .yp-snow-heavy i { animation: none; } }

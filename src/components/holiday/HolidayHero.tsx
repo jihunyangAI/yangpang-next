@@ -15,7 +15,8 @@ export function HolidayHero({ pics, days, millis }: { pics: string[]; days: numb
       <div className="yp-curtain yp-curtain-l" aria-hidden="true" />
       <div className="yp-curtain yp-curtain-r" aria-hidden="true" />
       <div className="yp-valance" aria-hidden="true" />
-      <div className="yp-snow" aria-hidden="true" />
+      {/* 함박눈: 크기가 다른 세 겹 (글자보다 앞이지만 클릭은 통과) */}
+      <div className="yp-snow-heavy" aria-hidden="true"><i /><i /><i /></div>
       <div className="yp-sleigh" aria-hidden="true">
         <div className="yp-sleigh-bob">
           <SantaSleigh />
