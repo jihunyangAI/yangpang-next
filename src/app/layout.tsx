@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { headers } from "next/headers";
 import { ToastProvider } from "@/components/client/Toast";
 import { peekFlash } from "@/lib/flash";
 import { runSimulatorInBackground } from "@/lib/sim/background";
@@ -16,6 +17,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const flash = await peekFlash();
   // 서버가 늘 켜져 있지 않으므로, 화면을 열 때마다(최대 수 초에 한 번) 밀린 시뮬레이터 작업을 뒤에서 따라잡는다
   runSimulatorInBackground();
+  const isAdmin = ((await headers()).get("x-yp-path") ?? "").startsWith("/admin");
   return (
     <html lang="ko">
       <head>
@@ -30,10 +32,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-screen flex-col">
         <ToastProvider initial={flash}>
           {/* 연구용 데모 안내 (기획서 11장: 모든 화면 상시 노출) */}
-          <div className="bg-gray-900 py-1.5 text-center text-xs text-gray-200">
+          {/* Java처럼 관리자 화면에는 안내 띠를 두지 않는다 */}
+          {!isAdmin && <div className="bg-gray-900 py-1.5 text-center text-xs text-gray-200">
             <span className="md:hidden">연구용 데모 · 판매·결제 없음 · 모든 정보는 가짜</span>
             <span className="hidden md:inline">연구용 데모 서비스입니다 · 실제로 판매하거나 결제하지 않으며 모든 정보는 가짜입니다</span>
-          </div>
+          </div>}
           {/* 쇼핑 화면의 머리말·꼬리말은 (shop)/layout.tsx, 셀러센터·관리자는 각자의 layout */}
           {children}
         </ToastProvider>

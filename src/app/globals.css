@@ -60,6 +60,8 @@
   /* 화면 제목은 명조 (관리자·셀러센터는 body.font-plain 으로 고딕 유지) */
   h1, h2 { font-family: var(--font-serif); letter-spacing: -0.01em; }
   body.font-plain h1, body.font-plain h2 { font-family: var(--font-sans); letter-spacing: normal; }
+  /* Next.js: body는 루트 layout 하나라서 관리자·셀러센터는 감싸는 div에 font-plain을 단다 */
+  .font-plain h1, .font-plain h2 { font-family: var(--font-sans); letter-spacing: normal; }
 }
 
 /* 공통 컴포넌트 클래스 (Tailwind v4: @utility로 정의해야 서로 @apply 가능) */
