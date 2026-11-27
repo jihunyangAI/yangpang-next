@@ -19,7 +19,7 @@ export function Fan({ urls, size }: { urls: string[]; size: "lg" | "md" }) {
   return (
     <div className={`pointer-events-none relative ${lg ? "h-[250px] w-[340px]" : "h-[170px] w-[250px]"}`} aria-hidden="true">
       {urls.slice(0, 3).map((u, i) => (
-        <img key={i} src={u} alt="" loading="lazy" className={`absolute rounded-[22px] object-cover shadow-xl ring-4 ring-white/80 ${cls(i)}`} />
+        <img key={i} src={u} alt="" loading="lazy" className={`absolute rounded-xl object-cover shadow-xl ring-4 ring-white/80 ${cls(i)}`} />
       ))}
     </div>
   );

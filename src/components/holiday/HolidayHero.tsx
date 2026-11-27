@@ -1,0 +1,67 @@
+/* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
+import { Countdown } from "@/components/client/Countdown";
+
+/**
+ * 홈 홀리데이 히어로 (design_yangpang.md 5.2). 상록 바탕 + 흰 글자 + 금색 선 + 레드 버튼.
+ * 오른쪽 사진 3장은 금색 리본을 두른 선물 상자처럼 겹쳐 놓는다. 눈 내림은 CSS(.yp-snow), reduced-motion이면 멈춤.
+ */
+export function HolidayHero({ pics, days, millis }: { pics: string[]; days: number; millis: number }) {
+  return (
+    <section className="relative isolate overflow-hidden bg-evergreen-900 text-white" aria-labelledby="holiday-hero">
+      {/* 은은한 빛 번짐 */}
+      <div aria-hidden="true" className="absolute -left-40 -top-40 h-[480px] w-[480px] rounded-full bg-evergreen-700/60 blur-3xl" />
+      <div aria-hidden="true" className="absolute -right-24 bottom-[-180px] h-[420px] w-[420px] rounded-full bg-brand-700/25 blur-3xl" />
+      <div className="yp-snow" aria-hidden="true" />
+
+      <div className="container-page relative grid items-center gap-10 py-10 md:grid-cols-[1.1fr_1fr] md:py-16">
+        <div>
+          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-holly md:text-[13px]">
+            <span aria-hidden="true">✦</span> HOLIDAY EDITION 2026
+          </p>
+          <h1 id="holiday-hero" className="mt-4 text-[34px] font-extrabold leading-[1.15] tracking-tight md:text-[56px]">
+            올해의 선물,
+            <br />
+            양팡에서 고르세요
+          </h1>
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/75 md:text-base">
+            받는 사람별 선물 가이드와 매일 바뀌는 연말 특가. 크리스마스 전 도착 보장 상품만 골라 담았어요.
+          </p>
+
+          <div className="mt-7 inline-flex items-stretch overflow-hidden rounded-xl ring-1 ring-holly/50">
+            <div className="flex flex-col justify-center bg-holly px-4 py-2.5 text-evergreen-900">
+              <span className="text-[11px] font-bold leading-none">크리스마스까지</span>
+              <span className="mt-1 text-2xl font-extrabold leading-none tabular-nums">D-{days}</span>
+            </div>
+            <div className="flex flex-col justify-center bg-white/5 px-4 py-2.5">
+              <span className="text-[11px] leading-none text-white/60">남은 시간</span>
+              <span className="mt-1 text-lg font-bold leading-none tabular-nums text-white">
+                <Countdown millis={millis} />
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/holiday" className="btn-primary h-12 px-7 text-[15px]">선물 고르기</Link>
+            <Link href="/deals" className="btn h-12 border border-white/40 px-7 text-[15px] text-white hover:bg-white/10">연말 특가 보기</Link>
+          </div>
+        </div>
+
+        {/* 선물 상자 사진 3장 */}
+        <div className="relative mx-auto hidden h-[360px] w-[440px] md:block" aria-hidden="true">
+          {pics.slice(0, 3).map((u, i) => {
+            const pos = ["left-0 top-12 h-48 w-48 -rotate-6", "left-[150px] top-0 z-10 h-60 w-60 rotate-3", "left-[70px] top-[190px] z-20 h-40 w-40 -rotate-2"][i];
+            return (
+              <div key={i} className={`absolute overflow-hidden rounded-xl shadow-xl ring-1 ring-white/20 ${pos}`}>
+                <img src={u} alt="" className="h-full w-full object-cover" />
+                <span className="yp-gift-ribbon inset-0" />
+                <span className="absolute left-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-sm bg-holly shadow" />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <div className="yp-gold-rule" aria-hidden="true" />
+    </section>
+  );
+}

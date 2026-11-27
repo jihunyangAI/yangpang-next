@@ -11,8 +11,13 @@ import { bestSellers, cardsByIds, searchProducts } from "@/lib/catalog";
 import { categoryVisual, exhibitionPhotos, forLink } from "@/lib/visuals";
 import { forYou } from "@/lib/reco";
 import { sql } from "@/lib/db";
+import { currentSeason, daysUntilChristmas } from "@/lib/season";
+import { giftGuide } from "@/lib/holiday";
+import { HolidayHero } from "@/components/holiday/HolidayHero";
+import { GiftGuide } from "@/components/holiday/GiftGuide";
 import { num } from "@/lib/format";
 
+const GIFT_SHORTCUT: [string, string, string] = ["선물 가이드", "/holiday", "M4 11h16v9H4z M3 7h18v4H3z M12 7v13 M12 7c-2-4-6-3-5 0 M12 7c2-4 6-3 5 0"];
 const SHORTCUTS: [string, string, string][] = [
   ["양팡배송", "/search?delivery=YANGPANG", "M3 7h11v9H3z M14 10h4l3 3v3h-7 M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"],
   ["양팡프레시", "/fresh", "M5 19c0-8 6-14 15-14 0 9-6 15-14 15 M5 19l7-7"],
@@ -29,6 +34,8 @@ export default async function HomePage() {
   const { me, roots, policy } = await layoutData();
   const adult = me?.adultVerified ?? false;
   const sections = await homeSections();
+  const holiday = (await currentSeason()) === "holiday";
+  const [guide, xmas] = holiday ? await Promise.all([giftGuide(10), daysUntilChristmas()]) : [null, null];
   const kinds = new Set(sections.map((s) => s.kind));
 
   const [banners, deals, endsIn, exhibitions, ranking, fresh, best, fy, recent] = await Promise.all([
@@ -51,11 +58,15 @@ export default async function HomePage() {
   const exPics = await Promise.all(exhibitions.map((e) => exhibitionPhotos(e.id, 3)));
 
   return (
-    <main className="flex-1 pt-4 md:pt-8">
+    <main className="flex-1">
+      {holiday && xmas && (
+        <HolidayHero pics={[guide?.[1]?.cards[0], guide?.[2]?.cards[0], guide?.[0]?.cards[0]].filter((c) => c != null).map((c) => c!.imageUrl)} days={xmas.days} millis={xmas.christmasAt.getTime() - xmas.now.getTime()} />
+      )}
+      <div className={holiday ? "pt-8 md:pt-12" : "pt-4 md:pt-8"}>
       {sections.map((s) => {
         switch (s.kind) {
           case "BANNER":
-            return banners.length === 0 ? null : (
+            return banners.length === 0 || holiday ? null : (
               <section key={s.kind} className="container-page mb-10 md:mb-14">
                 <div className="grid gap-4 md:grid-cols-[7fr_5fr] md:gap-6">
                   <Carousel count={banners.length}>
@@ -71,11 +82,11 @@ export default async function HomePage() {
                           </div>
                           {bannerPics[i].length > 0 && (
                             <img src={bannerPics[i][0]} alt="" aria-hidden="true" loading="lazy"
-                              className="absolute -right-4 -top-3 h-32 w-32 rotate-6 rounded-[22px] object-cover opacity-95 shadow-xl ring-4 ring-white/70 lg:hidden" />
+                              className="absolute -right-4 -top-3 h-32 w-32 rotate-6 rounded-xl object-cover opacity-95 shadow-xl ring-4 ring-white/70 lg:hidden" />
                           )}
                           <div className="relative max-w-[62%] lg:max-w-[48%]">
                             {b.caption && <p className="text-xs font-medium tracking-[0.15em] opacity-90 md:text-sm">{b.caption}</p>}
-                            <p className="mt-2 font-serif text-[26px] font-bold leading-snug md:text-[42px]">{b.title}</p>
+                            <p className="mt-2 text-[26px] font-extrabold leading-tight tracking-tight md:text-[42px]">{b.title}</p>
                             {b.subtitle && <p className="mt-2 text-sm opacity-90 md:text-base">{b.subtitle}</p>}
                           </div>
                         </Link>
@@ -83,22 +94,22 @@ export default async function HomePage() {
                     )}
                   </Carousel>
                   <div className="hidden grid-rows-2 gap-6 md:grid">
-                    <Link href="/deals" className="group relative flex flex-col justify-end overflow-hidden rounded-[28px] bg-brand-100 p-8 hover:bg-brand-200/60">
+                    <Link href="/deals" className="group relative flex flex-col justify-end overflow-hidden rounded-xl bg-brand-50 p-8 ring-1 ring-brand-100 transition-colors hover:bg-brand-100">
                       {dealPics.map((u, i) => (
                         <img key={i} src={u} alt="" aria-hidden="true" loading="lazy"
-                          className={`absolute hidden h-28 w-28 rounded-[20px] object-cover shadow-lg ring-4 ring-white transition group-hover:rotate-0 lg:block ${i === 0 ? "right-24 top-6 -rotate-6" : "right-6 top-10 rotate-6"}`} />
+                          className={`absolute hidden h-28 w-28 rounded-xl object-cover shadow-lg ring-4 ring-white transition group-hover:rotate-0 lg:block ${i === 0 ? "right-24 top-6 -rotate-6" : "right-6 top-10 rotate-6"}`} />
                       ))}
                       <span className="relative text-sm font-bold text-brand-700">매일 아침 7시, 20개 한정</span>
-                      <span className="relative mt-1 font-serif text-[26px] font-bold text-gray-900">오늘의 특가</span>
+                      <span className="relative mt-1 text-[26px] font-extrabold tracking-tight text-gray-900">오늘의 특가</span>
                       <span className="relative mt-1 text-sm text-gray-600">수량이 다 팔리면 끝나요 ›</span>
                     </Link>
-                    <Link href="/plus" className="group relative flex flex-col justify-end overflow-hidden rounded-[28px] bg-sea-100 p-8 hover:bg-sea-200/60">
+                    <Link href="/plus" className="group relative flex flex-col justify-end overflow-hidden rounded-xl bg-sea-50 p-8 ring-1 ring-sea-100 transition-colors hover:bg-sea-100">
                       {plusPics.map((u, i) => (
                         <img key={i} src={u} alt="" aria-hidden="true" loading="lazy"
-                          className={`absolute hidden h-28 w-28 rounded-[20px] object-cover shadow-lg ring-4 ring-white transition group-hover:rotate-0 lg:block ${i === 0 ? "right-24 top-6 -rotate-6" : "right-6 top-10 rotate-6"}`} />
+                          className={`absolute hidden h-28 w-28 rounded-xl object-cover shadow-lg ring-4 ring-white transition group-hover:rotate-0 lg:block ${i === 0 ? "right-24 top-6 -rotate-6" : "right-6 top-10 rotate-6"}`} />
                       ))}
                       <span className="relative text-sm font-bold text-sea-700">양팡플러스</span>
-                      <span className="relative mt-1 font-serif text-[26px] font-bold text-gray-900">무료배송 + 회원가</span>
+                      <span className="relative mt-1 text-[26px] font-extrabold tracking-tight text-gray-900">무료배송 + 회원가</span>
                       <span className="relative mt-1 text-sm text-gray-600">한 달 무료로 써 보기 ›</span>
                     </Link>
                   </div>
@@ -108,12 +119,13 @@ export default async function HomePage() {
 
           case "SHORTCUTS":
             return (
-              <section key={s.kind} className="container-page mb-10 md:mb-14" aria-label="바로가기">
+              <div key={s.kind}>
+              <section className="container-page mb-10 md:mb-14" aria-label="바로가기">
                 <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-8 md:gap-4 md:px-0">
-                  {SHORTCUTS.map(([label, href, d]) => (
+                  {(holiday ? [GIFT_SHORTCUT, ...SHORTCUTS.slice(0, 7)] : SHORTCUTS).map(([label, href, d]) => (
                     <Link key={href} href={href} className="flex w-[68px] shrink-0 flex-col items-center gap-2 md:w-auto">
-                      <span className="flex h-[60px] w-[60px] items-center justify-center rounded-[20px] bg-white text-brand-600 ring-1 ring-gray-200 transition hover:ring-brand-300 md:h-16 md:w-16">
-                        <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <span className={`flex h-[60px] w-[60px] items-center justify-center rounded-xl bg-white shadow-sm ring-1 transition hover:-translate-y-0.5 hover:shadow-md md:h-16 md:w-16 ${href === "/holiday" ? "text-evergreen-700 ring-holly" : "text-gray-800 ring-gray-200"}`}>
+                        <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d={d} />
                         </svg>
                       </span>
@@ -122,38 +134,73 @@ export default async function HomePage() {
                   ))}
                 </div>
               </section>
+              {holiday && guide && (
+                <section className="container-page mb-12 md:mb-16" aria-labelledby="home-gift">
+                  <div className="mb-5 flex items-end justify-between">
+                    <div>
+                      <p className="text-xs font-bold tracking-wide text-evergreen-700 md:text-[13px]">✦ HOLIDAY GIFT GUIDE</p>
+                      <h2 id="home-gift" className="section-title mt-1">누구에게 선물하세요?</h2>
+                    </div>
+                    <Link href="/holiday" className="text-sm font-medium text-gray-600 hover:text-gray-900">전체 보기 ›</Link>
+                  </div>
+                  <GiftGuide guide={guide} adult={adult} />
+                </section>
+              )}
+              </div>
             );
 
           case "DEALS":
             return deals.length === 0 ? null : (
-              <section key={s.kind} className="container-page mb-12 md:mb-16" aria-labelledby="home-deals">
-                <div className="mb-4 flex items-end gap-3 md:mb-5">
-                  <div>
-                    <p className="text-xs font-bold text-brand-600 md:text-sm">매일 아침 7시, 수량 한정</p>
-                    <h2 id="home-deals" className="section-title">{s.title}</h2>
-                  </div>
-                  <span className="mb-1 text-sm font-bold tabular-nums text-sea-600">
-                    <Countdown millis={endsIn} /> 남음
-                  </span>
-                  <Link href="/deals" className="mb-1 ml-auto text-sm text-gray-600 underline-offset-4 hover:underline">전체 보기</Link>
-                </div>
-                <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:gap-6 md:px-0">
-                  {deals.map((d) => (
-                    <Link key={d.dealId} href={`/products/${d.productId}?item=${d.itemId}`} className="group w-40 shrink-0 md:w-[270px]">
-                      <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-gray-100 md:rounded-3xl">
-                        <img src={d.imageUrl} alt={d.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" />
-                        <span className="off-badge absolute right-3 top-3 md:h-14 md:w-14 md:text-base">{d.discountRate}%</span>
-                        <span className="absolute bottom-3 left-3 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-sea-600">{d.remaining}개 남음</span>
+              <div key={s.kind}>
+                <section
+                  className={holiday ? "mb-12 bg-evergreen-900 py-10 text-white md:mb-16 md:py-12" : "container-page mb-12 md:mb-16"}
+                  aria-labelledby="home-deals">
+                  <div className={holiday ? "container-page" : ""}>
+                    <div className="mb-5 flex flex-wrap items-end gap-x-4 gap-y-2">
+                      <div>
+                        <p className={holiday ? "text-xs font-bold tracking-wide text-holly md:text-[13px]" : "section-kicker"}>
+                          {holiday ? "✦ 연말 한정 · 매일 아침 7시 교체" : "매일 아침 7시, 수량 한정"}
+                        </p>
+                        <h2 id="home-deals" className="section-title mt-1">{s.title}</h2>
                       </div>
-                      <p className="mt-2.5 line-clamp-2 text-sm leading-snug md:text-[15px]">{d.name}</p>
-                      <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
-                        <b className="text-[17px] md:text-xl">{num(d.dealPrice)}원</b>
-                        <del className="text-xs text-gray-500 md:text-sm">{num(d.salePrice)}원</del>
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </section>
+                      <span className={`mb-0.5 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-bold tabular-nums ${holiday ? "bg-white/10 text-white" : "bg-gray-900 text-white"}`}>
+                        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M9 2h6" /></svg>
+                        <Countdown millis={endsIn} /> 남음
+                      </span>
+                      <Link href="/deals" className={`mb-1 ml-auto text-sm font-medium ${holiday ? "text-white/80 hover:text-white" : "text-gray-600 hover:text-gray-900"}`}>전체 보기 ›</Link>
+                    </div>
+                    <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:gap-5 md:px-0">
+                      {deals.map((d) => {
+                        const soldPct = d.quantity > 0 ? Math.round((d.sold * 100) / d.quantity) : 0;
+                        return (
+                          <Link key={d.dealId} href={`/products/${d.productId}?item=${d.itemId}`}
+                            className={`yp-lift group w-44 shrink-0 overflow-hidden rounded-xl md:w-[236px] ${holiday ? "bg-white text-gray-900" : "card"}`}>
+                            <div className="relative aspect-square overflow-hidden bg-gray-100">
+                              <img src={d.imageUrl} alt={d.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" loading="lazy" />
+                              <span className="off-badge absolute left-3 top-0">{d.discountRate}%</span>
+                            </div>
+                            <div className="p-3.5">
+                              <p className="line-clamp-2 min-h-[2.6em] text-[13px] leading-[1.3] md:text-sm">{d.name}</p>
+                              <p className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5">
+                                <span className="price text-[15px] text-sale md:text-base">{d.discountRate}%</span>
+                                <span className="price text-[17px] md:text-lg">{num(d.dealPrice)}<span className="text-[13px] font-bold">원</span></span>
+                              </p>
+                              <del className="text-xs tabular-nums text-gray-400">{num(d.salePrice)}원</del>
+                              <div className="mt-2.5">
+                                <div className="h-1.5 overflow-hidden rounded-full bg-gray-100">
+                                  <div className="h-full rounded-full bg-brand-600" style={{ width: `${Math.max(6, soldPct)}%` }} />
+                                </div>
+                                <p className="mt-1 flex justify-between text-[11px] font-bold"><span className="text-brand-700">{soldPct}% 판매</span><span className="text-gray-500">{d.remaining}개 남음</span></p>
+                              </div>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </section>
+
+              </div>
             );
 
           case "CATEGORIES":
@@ -164,7 +211,7 @@ export default async function HomePage() {
                 <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-8 md:gap-x-4 md:gap-y-6 md:px-0">
                   {roots.map((top, i) => (
                     <Link key={top.id} href={`/category/${top.id}`} className="group flex w-[76px] shrink-0 flex-col items-center gap-2 md:w-auto">
-                      <span className="block aspect-square w-full overflow-hidden rounded-[22px] bg-gray-100 ring-1 ring-gray-200 transition group-hover:ring-2 group-hover:ring-brand-400">
+                      <span className="block aspect-square w-full overflow-hidden rounded-xl bg-gray-100 ring-1 ring-gray-200 transition group-hover:ring-2 group-hover:ring-brand-400">
                         {catPics[i] && <img src={catPics[i]!} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110" />}
                       </span>
                       <span className="text-center text-xs font-medium leading-tight text-gray-800 group-hover:text-brand-700 md:text-sm">{top.name}</span>
@@ -179,14 +226,14 @@ export default async function HomePage() {
               <section key={s.kind} className="container-page mb-12 md:mb-16" aria-labelledby="home-events">
                 <div className="mb-4 flex items-end justify-between md:mb-5">
                   <h2 id="home-events" className="section-title">{s.title}</h2>
-                  <Link href="/events" className="text-sm text-gray-600 underline-offset-4 hover:underline">전체 보기</Link>
+                  <Link href="/events" className="text-sm font-medium text-gray-600 hover:text-gray-900">전체 보기 ›</Link>
                 </div>
                 <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:px-0">
                   {exhibitions.map((e, i) => (
-                    <Link key={e.id} href={`/events/${e.slug}`} className="group flex w-64 shrink-0 flex-col overflow-hidden rounded-3xl text-white transition hover:-translate-y-0.5 hover:shadow-lg md:w-auto">
+                    <Link key={e.id} href={`/events/${e.slug}`} className="yp-lift group flex w-64 shrink-0 flex-col overflow-hidden rounded-xl text-white md:w-auto">
                       <Strip urls={exPics[i]} height="h-28 md:h-32" />
                       <div className={`flex-1 bg-gradient-to-r p-5 ${themeGradient(e.theme)}`}>
-                        <b className="line-clamp-2 font-serif text-xl leading-snug">{e.title}</b>
+                        <b className="line-clamp-2 text-xl leading-snug">{e.title}</b>
                         <p className="mt-1.5 line-clamp-1 text-xs opacity-90">{e.subtitle}</p>
                       </div>
                     </Link>
@@ -224,7 +271,7 @@ export default async function HomePage() {
               <section key={s.kind} className="container-page mb-12 md:mb-16" aria-labelledby="home-recent">
                 <div className="mb-4 flex items-end justify-between md:mb-5">
                   <h2 id="home-recent" className="section-title">{s.title}</h2>
-                  <Link href="/my/recent" className="text-sm text-gray-600 underline-offset-4 hover:underline">전체 보기</Link>
+                  <Link href="/my/recent" className="text-sm font-medium text-gray-600 hover:text-gray-900">전체 보기 ›</Link>
                 </div>
                 <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:gap-5 md:px-0">
                   {recent.map((c) => (
@@ -242,7 +289,7 @@ export default async function HomePage() {
                 <div className="card grid gap-4 p-5 md:grid-cols-[280px_1fr] md:gap-10 md:p-10">
                   <div className="flex items-end justify-between md:flex-col md:items-start md:justify-start md:gap-3">
                     <div>
-                      <p className="text-xs font-bold text-sea-600 md:text-sm">10분마다 새로 매기는</p>
+                      <p className="section-kicker">{holiday ? "✦ 연말 결산 · 10분마다 갱신" : "10분마다 새로 매기는"}</p>
                       <h2 id="home-ranking" className="section-title md:text-3xl md:leading-snug">{s.title}</h2>
                       <p className="mt-3 hidden text-sm leading-relaxed text-gray-600 md:block">판매량·리뷰·배송 속도를 함께 따져 정한 순위예요.</p>
                     </div>
@@ -252,7 +299,7 @@ export default async function HomePage() {
                     {ranking.map((card, i) => (
                       <li key={card.productId} className={`border-b border-gray-100 last:border-0 md:[&:nth-last-child(2)]:border-0 ${i + 1 > 5 ? "hidden md:block" : ""}`}>
                         <Link href={`/products/${card.productId}`} className="group flex items-center gap-4 py-3">
-                          <span className={`w-7 shrink-0 font-serif text-2xl font-bold ${i + 1 <= 3 ? "text-brand-600" : "text-sea-600"}`}>{i + 1}</span>
+                          <span className={`w-7 shrink-0 text-center text-2xl font-extrabold tabular-nums ${i + 1 <= 3 ? "text-gold" : "text-gray-300"}`}>{i + 1}</span>
                           <img src={card.imageUrl} alt={card.name} loading="lazy" className="h-16 w-16 shrink-0 rounded-2xl bg-gray-100 object-cover md:h-[72px] md:w-[72px]" />
                           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                             <span className="truncate text-sm group-hover:underline">{card.name}</span>
@@ -279,10 +326,10 @@ export default async function HomePage() {
               <section key={s.kind} className="container-page mb-12 md:mb-16" aria-labelledby="home-fresh">
                 <div className="mb-4 flex items-end justify-between md:mb-5">
                   <div>
-                    <p className="text-xs font-bold text-fresh md:text-sm">밤에 주문하면 새벽에</p>
+                    <p className="text-xs font-bold tracking-wide text-fresh md:text-[13px]">밤에 주문하면 새벽에</p>
                     <h2 id="home-fresh" className="section-title">{s.title}</h2>
                   </div>
-                  <Link href="/fresh" className="text-sm text-gray-600 underline-offset-4 hover:underline">전체 보기</Link>
+                  <Link href="/fresh" className="text-sm font-medium text-gray-600 hover:text-gray-900">전체 보기 ›</Link>
                 </div>
                 <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:gap-5 md:px-0">
                   {fresh.map((c) => (
@@ -299,7 +346,7 @@ export default async function HomePage() {
               <section key={s.kind} className="container-page mb-12 md:mb-16" aria-labelledby="home-best">
                 <div className="mb-4 flex items-end justify-between md:mb-5">
                   <h2 id="home-best" className="section-title">{s.title}</h2>
-                  <Link href="/search?sort=sales" className="text-sm text-gray-600 underline-offset-4 hover:underline">더 보기</Link>
+                  <Link href="/search?sort=sales" className="text-sm font-medium text-gray-600 hover:text-gray-900">더 보기 ›</Link>
                 </div>
                 <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 md:grid-cols-4 md:gap-x-5 lg:grid-cols-5">
                   {best.map((c) => (
@@ -313,6 +360,7 @@ export default async function HomePage() {
             return null;
         }
       })}
+      </div>
     </main>
   );
 }

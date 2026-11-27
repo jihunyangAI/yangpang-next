@@ -23,6 +23,7 @@ export const POLICY_DEFAULTS = {
   ATTENDANCE_STREAK_BONUS: 300,
   INVITE_REWARD_CASH: 3_000,
   INVITE_MONTHLY_LIMIT: 10,
+  SEASON_THEME: 0, // 0 자동(11/20~12/26 07시) · 1 홀리데이 켜기 · 2 끄기 (lib/season.ts)
 } as const;
 
 export type PolicyKey = keyof typeof POLICY_DEFAULTS;

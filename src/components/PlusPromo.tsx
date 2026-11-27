@@ -28,7 +28,7 @@ export function PlusPromo({ b, pics, fee }: { b: Banner; pics: string[]; fee: nu
       {/* 모바일: 사진 한 장 (다른 슬라이드와 같은 자리) */}
       {pics.length > 0 && (
         <img src={pics[0]} alt="" aria-hidden="true" loading="lazy"
-          className="absolute -right-4 -top-3 h-32 w-32 rotate-6 rounded-[22px] object-cover opacity-95 shadow-xl ring-4 ring-white/70 lg:hidden" />
+          className="absolute -right-4 -top-3 h-32 w-32 rotate-6 rounded-xl object-cover opacity-95 shadow-xl ring-4 ring-white/70 lg:hidden" />
       )}
       <div className="relative max-w-[62%] lg:max-w-[48%]">
         <p className="text-xs font-medium tracking-[0.15em] opacity-90 md:text-sm">{b.caption ?? "양팡플러스"}</p>

@@ -2,80 +2,101 @@
 
 
 /*
- * ===== Yangpang 디자인 토큰 — 시안 C "따뜻한 에디토리얼" (2026-11-20, yangpang.md 11장) =====
- * 크림 바탕 + 테라코타 다홍(brand) + 청회색(sea), 제목은 명조, 큰 둥근 모서리.
- * gray·white도 따뜻한 톤으로 덮어써서 기존 화면이 저절로 같은 분위기가 되게 한다.
+ * ===== YangPang 디자인 토큰 v2 — "대형 커머스 + 시즌 레이어" (2026-11-28, design_yangpang.md) =====
+ * 기본: 밝은 쿨그레이 바탕, 크랜베리 레드 주색, 네이비 보조, 고딕(Pretendard) 하나, 12px 카드 / 8px 버튼.
+ * 기존 클래스 이름(brand·sea·gray·cream·font-serif)을 그대로 두고 값만 바꿔서 모든 화면이 한 번에 바뀌게 한다.
+ * 시즌(성탄) 장식은 아래 html[data-season="holiday"] 블록에서만 켜진다.
  */
 @theme {
-  --font-sans: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
-  --font-serif: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
+  --font-sans: "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  /* 명조 제목을 없앤다: font-serif 클래스도 같은 고딕을 쓰게 한다 */
+  --font-serif: var(--font-sans);
 
-  /* 주색: 테라코타 다홍 (버튼·로고·할인) */
-  --color-brand-50: #fbf1ec;
-  --color-brand-100: #f3e1d8;
-  --color-brand-200: #e8c3b3;
-  --color-brand-300: #da9c84;
-  --color-brand-400: #cb7258;
-  --color-brand-500: #c0573a;
-  --color-brand-600: #b8432a;
-  --color-brand-700: #8e3420;
-  --color-brand-800: #6e2918;
-  --color-brand-900: #4a1c10;
+  /* 주색: 크랜베리 레드 */
+  --color-brand-50: #fdeef0;
+  --color-brand-100: #fbd9dd;
+  --color-brand-200: #f6b1b9;
+  --color-brand-300: #ef8290;
+  --color-brand-400: #e5546a;
+  --color-brand-500: #dc3a4f;
+  --color-brand-600: #d6283b;
+  --color-brand-700: #b01e30;
+  --color-brand-800: #8a1726;
+  --color-brand-900: #5e101a;
 
-  /* 보조색: 청회색 (장바구니·배송·보조 버튼) */
-  --color-sea-50: #eef2f7;
-  --color-sea-100: #dee5ee;
-  --color-sea-200: #c1cfdf;
-  --color-sea-500: #4f6d8f;
-  --color-sea-600: #3e5a7e;
-  --color-sea-700: #2f4865;
-  --color-sea-900: #1e2f44;
+  /* 보조색: 네이비 (장바구니·배송·플러스) */
+  --color-sea-50: #eef3fa;
+  --color-sea-100: #dbe5f3;
+  --color-sea-200: #b9cbe6;
+  --color-sea-500: #3a5d96;
+  --color-sea-600: #1f3a68;
+  --color-sea-700: #172d52;
+  --color-sea-900: #0d1b33;
 
-  /* 따뜻한 회색 (글자·선·면) */
-  --color-gray-50: #faf6f0;
-  --color-gray-100: #f3ece3;
-  --color-gray-200: #e4d9cb;
-  --color-gray-300: #d3c6b6;
-  --color-gray-400: #a3968a;
-  --color-gray-500: #73685e;
-  --color-gray-600: #6a615a;
-  --color-gray-700: #4e4640;
-  --color-gray-800: #3a332e;
-  --color-gray-900: #2a2522;
-  --color-white: #fffdf9;
-  --color-cream: #f6f0e8;       /* 페이지 바탕 */
+  /* 중립 잉크 회색 */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f2f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111418;
+  --color-white: #ffffff;
+  --color-cream: #f5f6f8;       /* 페이지 바탕 (이름은 예전 그대로) */
 
-  --color-sale: #b8432a;        /* 할인율 */
-  --color-arrival: #3e5a7e;     /* 도착 보장 문구 */
-  --color-plus: #2f4865;        /* 양팡플러스 */
-  --color-fresh: #4f7350;       /* 양팡프레시 */
-  --color-star: #d9822b;        /* 별점 */
+  --color-sale: #d6283b;        /* 할인율 */
+  --color-arrival: #1f3a68;     /* 도착 보장 문구 */
+  --color-plus: #1f3a68;        /* 양팡플러스 */
+  --color-fresh: #1e6b4a;       /* 양팡프레시 */
+  --color-star: #f2a516;        /* 별점 */
+  --color-gold: #c9a13b;        /* 멤버십·랭킹 1~3위·시즌 포인트 */
 
-  --radius-card: 1.5rem;
+  /* 시즌(성탄) 색 — 장식에만 */
+  --color-evergreen-900: #0e2a20;
+  --color-evergreen-800: #123526;
+  --color-evergreen-700: #174a37;
+  --color-evergreen-100: #e3eee8;
+  --color-holly: #d4af5a;
+
+  /* 모서리: 카드 12px, 버튼·입력 8px (Tailwind 단계 값도 덮어써 화면 전체를 맞춘다) */
+  --radius-card: 0.75rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.875rem;
+
+  /* 그림자 3단계 */
+  --shadow-sm: 0 1px 2px rgb(17 20 24 / 0.05), 0 1px 1px rgb(17 20 24 / 0.03);
+  --shadow-md: 0 6px 16px -4px rgb(17 20 24 / 0.10), 0 2px 4px rgb(17 20 24 / 0.04);
+  --shadow-lg: 0 18px 40px -12px rgb(17 20 24 / 0.22);
+  --shadow-xl: 0 24px 56px -16px rgb(17 20 24 / 0.28);
 }
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-cream text-gray-900 antialiased; }
-  /* 화면 제목은 명조 (관리자·셀러센터는 body.font-plain 으로 고딕 유지) */
-  h1, h2 { font-family: var(--font-serif); letter-spacing: -0.01em; }
-  body.font-plain h1, body.font-plain h2 { font-family: var(--font-sans); letter-spacing: normal; }
-  /* Next.js: body는 루트 layout 하나라서 관리자·셀러센터는 감싸는 div에 font-plain을 단다 */
-  .font-plain h1, .font-plain h2 { font-family: var(--font-sans); letter-spacing: normal; }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; }
+  ::selection { background: var(--color-brand-100); }
 }
 
 /* 공통 컴포넌트 클래스 (Tailwind v4: @utility로 정의해야 서로 @apply 가능) */
-@utility container-page { @apply mx-auto w-full max-w-[1200px] px-4; }
-@utility btn { @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold transition-colors; }
-@utility btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
-@utility btn-secondary { @apply btn border-[1.5px] border-sea-600 bg-white text-sea-600 hover:bg-sea-50; }
-@utility btn-outline { @apply btn border border-gray-200 bg-white text-gray-800 hover:bg-gray-50; }
-@utility input { @apply w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
-@utility badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold leading-none; }
-@utility card { @apply rounded-3xl bg-white; }
-@utility section-title { @apply font-serif text-xl font-bold md:text-2xl; }
-/* 할인율 동그라미 배지 (상품 사진 오른쪽 위) */
-@utility off-badge { @apply flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-[13px] font-bold text-white; }
+@utility container-page { @apply mx-auto w-full max-w-[1280px] px-4; }
+@utility btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-5 py-2.5 text-sm font-bold transition-colors duration-150; }
+@utility btn-primary { @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700 disabled:bg-gray-300; }
+@utility btn-secondary { @apply btn border border-sea-600 bg-white text-sea-600 hover:bg-sea-50; }
+@utility btn-outline { @apply btn border border-gray-300 bg-white text-gray-800 hover:border-gray-400 hover:bg-gray-50; }
+@utility input { @apply w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-100; }
+@utility badge { @apply inline-flex items-center rounded px-1.5 py-[3px] text-[11px] font-bold leading-none; }
+@utility card { @apply rounded-xl border border-gray-200 bg-white shadow-sm; }
+@utility section-title { @apply text-xl font-extrabold tracking-tight md:text-2xl; }
+@utility section-kicker { @apply text-xs font-bold tracking-wide text-brand-600 md:text-[13px]; }
+@utility price { @apply font-extrabold tabular-nums tracking-tight; }
+/* 할인율 배지 (상품 사진 왼쪽 위. 시즌에는 리본 모양) */
+@utility off-badge { @apply flex h-7 min-w-11 items-center justify-center rounded-md bg-brand-600 px-1.5 text-[13px] font-extrabold tabular-nums text-white shadow-sm; }
 
 /* 별점: 연한 별 위에 진한 별을 너비만큼 겹친다 */
 .stars { position: relative; display: inline-block; font-size: 12px; letter-spacing: 1px; color: #e4d9cb; line-height: 1; }
@@ -158,3 +179,63 @@
   .yp-fee-new { opacity: 1; }
   .yp-truck { transform: translateX(96px); }
 }
+
+/* ===== 카드 공통 움직임 (기본) ===== */
+.yp-lift { transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1); }
+.yp-lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/*
+ * ===== 시즌 레이어: 홀리데이 에디션 (html[data-season="holiday"]) =====
+ * 넓은 면은 상록, 레드는 점(버튼·배지)으로만, 금색은 가는 선. 셀러센터·관리자에는 쓰지 않는다.
+ */
+html[data-season="holiday"] .yp-topbar { background: var(--color-evergreen-900); color: #e9f1ec; }
+html[data-season="holiday"] .yp-topbar::before,
+html[data-season="holiday"] .yp-topbar::after { content: "✦"; color: var(--color-holly); margin: 0 .6em; font-size: .9em; }
+
+/* 할인 배지 → 리본 꼬리 */
+html[data-season="holiday"] .off-badge { height: 2.1rem; padding-bottom: .3rem; border-radius: .25rem .25rem 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); box-shadow: none; }
+
+/* 로고: 첫 글자 Y 위에 작은 눈 모자 (직접 그린 SVG) */
+html[data-season="holiday"] .yp-logo .yp-yang i:first-child { position: relative; }
+html[data-season="holiday"] .yp-logo .yp-yang i:first-child::before {
+  content: ""; position: absolute; left: -.18em; top: -.42em; width: .78em; height: .6em; transform: rotate(-16deg);
+  background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M4 24 C8 10 18 3 30 6 C27 10 27 15 30 19 Z' fill='%23d6283b'/%3E%3Crect x='2' y='21' width='30' height='7' rx='3.5' fill='%23fff'/%3E%3Ccircle cx='33' cy='19' r='4' fill='%23fff'/%3E%3C/svg%3E");
+  pointer-events: none; }
+
+/* 눈 내림: 배경 점 세 겹을 서로 다른 속도로 내린다 (화면 위쪽 장식 영역 안에서만) */
+.yp-snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.yp-snow::before, .yp-snow::after { content: ""; position: absolute; inset: -100% 0 0 0; }
+.yp-snow::before {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 140px 80px, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(3px 3px at 90px 150px, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(2px 2px at 200px 200px, #fff 50%, transparent 51%);
+  background-size: 240px 240px; opacity: .7; animation: yp-snow 18s linear infinite; }
+.yp-snow::after {
+  background-image:
+    radial-gradient(3px 3px at 60px 60px, rgba(255,255,255,.85) 50%, transparent 51%),
+    radial-gradient(4px 4px at 250px 170px, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(2px 2px at 170px 280px, #fff 50%, transparent 51%);
+  background-size: 320px 320px; opacity: .55; animation: yp-snow 28s linear infinite; }
+@keyframes yp-snow { from { transform: translateY(0); } to { transform: translateY(50%); } }
+
+/* 금색 가는 테두리·리본 선 */
+.yp-gold-rule { background: linear-gradient(90deg, transparent, var(--color-holly), transparent); height: 1px; }
+.yp-gift-ribbon { position: absolute; pointer-events: none; }
+.yp-gift-ribbon::before, .yp-gift-ribbon::after { content: ""; position: absolute; background: var(--color-holly); opacity: .9; }
+.yp-gift-ribbon::before { left: 50%; top: 0; bottom: 0; width: 6px; transform: translateX(-50%); }
+.yp-gift-ribbon::after { top: 50%; left: 0; right: 0; height: 6px; transform: translateY(-50%); }
+
+/* 꼬리말: 상록 바탕 + 아주 옅은 눈 결정 무늬 */
+html[data-season="holiday"] .yp-footer { background-color: var(--color-evergreen-900); color: #b9cdc2; border-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21.5 21.5l17 17M38.5 21.5l-17 17'/%3E%3Cpath d='M90 78v24M78 90h24M81.5 81.5l17 17M98.5 81.5l-17 17'/%3E%3C/g%3E%3C/svg%3E"); }
+html[data-season="holiday"] .yp-footer a, html[data-season="holiday"] .yp-footer .yp-footer-strong { color: #eef5f1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .yp-snow::before, .yp-snow::after { animation: none; }
+  .yp-lift, .yp-lift:hover { transition: none; transform: none; }
+}
+html[data-season="holiday"] .yp-footer .yp-logo .yp-pang { color: #8fb2ff; }
+html[data-season="holiday"] .yp-footer .yp-logo .yp-yang { color: #ff6a5e; }

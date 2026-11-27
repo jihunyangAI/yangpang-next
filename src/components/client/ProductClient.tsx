@@ -14,7 +14,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
   const [main, setMain] = useState(images[0]);
   return (
     <section data-gallery>
-      <div className="-mx-4 aspect-square overflow-hidden bg-gray-100 md:mx-0 md:rounded-[32px]">
+      <div className="-mx-4 aspect-square overflow-hidden bg-gray-100 md:mx-0 md:rounded-xl">
         <img src={main} alt={name} className="h-full w-full object-cover" data-gallery-main />
       </div>
       <div className="mt-3 flex gap-2">

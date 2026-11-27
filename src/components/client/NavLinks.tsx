@@ -16,20 +16,23 @@ const MENU: [string, string][] = [
 ];
 
 /** PC 메뉴 줄 (지금 위치 표시) */
-export function MenuBar() {
+export function MenuBar({ holiday = false }: { holiday?: boolean }) {
   const path = usePathname();
+  const menu: [string, string][] = holiday ? [["홀리데이 기프트", "/holiday"], ...MENU] : MENU;
   return (
     <nav className="hidden md:block" aria-label="주요 메뉴">
       <div className="container-page flex h-11 items-center gap-7 text-[15px] font-medium">
-        {MENU.map(([label, href]) => (
+        {menu.map(([label, href]) => (
           <Link
             key={href}
             href={href}
-            className={`flex h-full items-center border-b-2 hover:text-brand-600 ${
+            className={`flex h-full items-center gap-1.5 border-b-2 hover:text-brand-600 ${
               path.startsWith(href) ? "border-brand-600 font-bold text-brand-600" : "border-transparent text-gray-800"
-            }`}
+            } ${href === "/holiday" && !path.startsWith(href) ? "font-bold text-evergreen-700" : ""}`}
           >
+            {href === "/holiday" && <span aria-hidden="true">🎁</span>}
             {label}
+            {href === "/holiday" && <span className="h-1.5 w-1.5 rounded-full bg-brand-600" aria-hidden="true" />}
           </Link>
         ))}
       </div>

@@ -113,7 +113,7 @@ export default async function CartPage() {
 
               {/* 결제 예정 금액 */}
               <aside className="mt-5 md:sticky md:top-44 md:mt-0 md:w-[360px]">
-                <div className="rounded-[28px] bg-white p-6 text-[15px] md:p-7">
+                <div className="rounded-xl bg-white p-6 text-[15px] md:p-7">
                   <h2 className="mb-4 text-xl font-bold">결제 예정 금액</h2>
                   <dl className="space-y-3">
                     <div className="flex justify-between"><dt className="text-gray-500">상품금액</dt><dd>{num(cart.listAmount)}원</dd></div>
